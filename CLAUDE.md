@@ -1,4 +1,65 @@
-# octimemo
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+octimemo is a single-screen Flutter (Android-first) memo app: an always-visible
+input field, swipe-to-edit / swipe-to-delete with undo, filtering by search query
+and creation date, JSON export/import, sqlite persistence. Scaffolded from Very
+Good CLI.
+
+## Commands
+
+Flutter is the machine install; ignore `flake.nix`.
+
+```sh
+flutter pub get                                   # also regenerates lib/l10n (generate: true)
+flutter analyze                                   # very_good_analysis 6.0.0 rules
+flutter test                                      # app tests
+flutter test test/path/to/file_test.dart --plain-name '<test name>'   # single test
+(cd packages/notes_repository && flutter test)    # package tests run per package
+flutter run --flavor development -t lib/main_development.dart
+flutter build apk --release --flavor production -t lib/main_production.dart
+```
+
+Flavors (`development`, `staging`, `production`) are Android product flavors;
+each has its own `lib/main_<flavor>.dart` entry point, so `--flavor` and `-t`
+must match.
+
+## Architecture
+
+Three layers, wired with `get_it` in `lib/service_locator/service_locator.dart`
+(called from each `main_*.dart` before `bootstrap`):
+
+- `packages/note_sqflite_api` — owns the sqflite `notes` table and the `Note`
+  model. It keeps an in-memory `BehaviorSubject<IList<Note>>` mirror: writes
+  update the DB *and* patch the subject directly; the DB is only re-read at
+  startup (`initializeDb` → `fetchNotes`). A write path that skips the subject
+  will not reach the UI. Operations return fpdart `Task`s, so callers must
+  `.run()` them.
+- `packages/notes_repository` — thin pass-through over the API; re-exports
+  `Note`.
+- `lib/notes_overview` — the only feature. `NotesOverviewViewModel` (a lazy
+  singleton, not bloc despite `bloc_test` in dev deps) exposes state as
+  `ValueNotifier`s and one-shot UI side effects as a broadcast
+  `Stream<NotesOverviewEffect?>` (snackbars, focus, filling the input). The
+  page listens to that stream in `_processEffect`; widgets rebuild via the
+  helpers in `lib/common/` (`multi_builder`, `composed_builder`,
+  `selected_builder`). Filtering is a set of `NoteFilter`s (`QueryFilter`,
+  `DateFilter`) in `FilterManager`, applied client-side to the full list.
+- Note ids are generated client-side (`Note.newId()`, time-based); undo
+  re-inserts the deleted note with `rotateId()`.
+
+Localization: ARB files in `lib/l10n/arb/` (template `app_en.arb`); generated
+`app_localizations*.dart` are committed in `lib/l10n/`. Access strings via
+`context.l10n`. Some view-model messages are still hard-coded English.
+
+## Known state
+
+- `test/counter/**` and `test/app/view/app_test.dart` still target the removed
+  Very Good CLI counter template and do not compile; `flutter test` at the root
+  fails until they are replaced.
+- `.github/workflows/main.yaml` triggers on `main`, but the branch is `master`,
+  so CI does not run.
 
 ## Repo overrides
 
