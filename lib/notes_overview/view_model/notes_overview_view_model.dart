@@ -301,7 +301,7 @@ class NotesOverviewViewModel {
     final timeStamp = '${now.year}-${now.month}-${now.day}';
     final fileName = 'notes_export_$timeStamp.json';
 
-    await FilePicker.platform.saveFile(
+    await FilePicker.saveFile(
       dialogTitle: 'Select a folder to export csv with notes',
       fileName: fileName,
       initialDirectory: 'Download',
@@ -311,15 +311,15 @@ class NotesOverviewViewModel {
   }
 
   Future<void> importNotes() async {
-    final filePaths = await FilePicker.platform.pickFiles(
+    final file = await FilePicker.pickFile(
       dialogTitle: 'Select the notes backup to import',
       type: FileType.custom,
       allowedExtensions: ['json'],
     );
 
-    if (filePaths == null) return;
+    if (file == null) return;
 
-    final filePath = filePaths.paths[0];
+    final filePath = file.path;
     if (filePath == null) {
       _effect.add(const ShowMessageEvent('File path is empty'));
       return;

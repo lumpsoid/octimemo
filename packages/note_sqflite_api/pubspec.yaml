@@ -8,15 +8,15 @@ environment:
   flutter: "^3.19.0"
 
 dependencies:
-  equatable: ^2.0.7
-  fast_immutable_collections: ^11.0.0
+  equatable: ^3.0.0
+  fast_immutable_collections: ^12.0.2
   flutter:
     sdk: flutter
-  fpdart: ^1.1.0
+  fpdart: ^1.2.0
   rxdart: ^0.28.0
-  sqflite: ^2.4.1
+  sqflite: ^2.4.6
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  very_good_analysis: ^7.0.0
+  very_good_analysis: ^11.0.0
