@@ -48,26 +48,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get overviewExportOptionText => 'Exportar';
 
   @override
-  String get overviewNotificationExported => 'Notas exportadas';
-
-  @override
-  String overviewNotificationImported(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Se importaron $count notas',
-      one: 'Se importó 1 nota',
-      zero: 'No hay notas nuevas para importar',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get overviewNotificationBackupMalformed =>
+  String get transferFailedBackupMalformed =>
       'Este archivo no es una copia de seguridad de notas';
 
   @override
-  String get overviewNotificationBackupUnsupported =>
+  String get transferFailedBackupUnsupported =>
       'Esta copia de seguridad se creó con una versión más reciente de la aplicación';
 
   @override
@@ -93,9 +78,50 @@ class AppLocalizationsEs extends AppLocalizations {
       'No se pudieron cargar las notas anteriores. Toca para reintentar.';
 
   @override
-  String get overviewNotificationNotAllLoaded =>
+  String get transferFailedNotLoaded =>
       'No se pudieron cargar todas las notas, así que no se hizo nada. Inténtalo de nuevo.';
 
   @override
   String get overviewNoMatchesText => 'No hay notas que coincidan';
+
+  @override
+  String get transferExportTitle => 'Exportar notas';
+
+  @override
+  String get transferImportTitle => 'Importar notas';
+
+  @override
+  String get transferExportWaitingHint =>
+      'La exportación continuará cuando terminen de cargarse.';
+
+  @override
+  String get transferImportWaitingHint =>
+      'La importación continuará cuando terminen de cargarse.';
+
+  @override
+  String get transferImportingText => 'Importando notas…';
+
+  @override
+  String get transferExportedText => 'Notas exportadas';
+
+  @override
+  String get transferImportedText => 'Importación terminada';
+
+  @override
+  String get transferStatFile => 'Archivo';
+
+  @override
+  String get transferStatNotesSaved => 'Notas guardadas';
+
+  @override
+  String get transferStatNotesInFile => 'Notas en el archivo';
+
+  @override
+  String get transferStatNotesAdded => 'Notas nuevas añadidas';
+
+  @override
+  String get transferStatNotesSkipped => 'Ya estaban, omitidas';
+
+  @override
+  String get transferDoneButton => 'Listo';
 }

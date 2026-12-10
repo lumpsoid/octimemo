@@ -48,27 +48,11 @@ class AppLocalizationsRu extends AppLocalizations {
   String get overviewExportOptionText => 'Экспорт';
 
   @override
-  String get overviewNotificationExported => 'Заметки экспортированы';
-
-  @override
-  String overviewNotificationImported(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Импортировано $count заметок',
-      few: 'Импортировано $count заметки',
-      one: 'Импортирована $count заметка',
-      zero: 'Нет новых заметок для импорта',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get overviewNotificationBackupMalformed =>
+  String get transferFailedBackupMalformed =>
       'Этот файл не является резервной копией заметок';
 
   @override
-  String get overviewNotificationBackupUnsupported =>
+  String get transferFailedBackupUnsupported =>
       'Эта резервная копия создана более новой версией приложения';
 
   @override
@@ -94,9 +78,50 @@ class AppLocalizationsRu extends AppLocalizations {
       'Не удалось загрузить старые заметки. Нажмите, чтобы повторить.';
 
   @override
-  String get overviewNotificationNotAllLoaded =>
+  String get transferFailedNotLoaded =>
       'Не удалось загрузить все заметки, поэтому ничего не сделано. Попробуйте ещё раз.';
 
   @override
   String get overviewNoMatchesText => 'Нет подходящих заметок';
+
+  @override
+  String get transferExportTitle => 'Экспорт заметок';
+
+  @override
+  String get transferImportTitle => 'Импорт заметок';
+
+  @override
+  String get transferExportWaitingHint =>
+      'Экспорт продолжится, когда они загрузятся.';
+
+  @override
+  String get transferImportWaitingHint =>
+      'Импорт продолжится, когда они загрузятся.';
+
+  @override
+  String get transferImportingText => 'Импорт заметок…';
+
+  @override
+  String get transferExportedText => 'Заметки экспортированы';
+
+  @override
+  String get transferImportedText => 'Импорт завершён';
+
+  @override
+  String get transferStatFile => 'Файл';
+
+  @override
+  String get transferStatNotesSaved => 'Сохранено заметок';
+
+  @override
+  String get transferStatNotesInFile => 'Заметок в файле';
+
+  @override
+  String get transferStatNotesAdded => 'Добавлено новых';
+
+  @override
+  String get transferStatNotesSkipped => 'Уже есть, пропущено';
+
+  @override
+  String get transferDoneButton => 'Готово';
 }

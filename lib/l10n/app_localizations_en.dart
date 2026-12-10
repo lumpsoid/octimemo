@@ -48,26 +48,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get overviewExportOptionText => 'Export';
 
   @override
-  String get overviewNotificationExported => 'Notes exported';
+  String get transferFailedBackupMalformed => 'This file is not a notes backup';
 
   @override
-  String overviewNotificationImported(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Imported $count notes',
-      one: 'Imported 1 note',
-      zero: 'No new notes to import',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get overviewNotificationBackupMalformed =>
-      'This file is not a notes backup';
-
-  @override
-  String get overviewNotificationBackupUnsupported =>
+  String get transferFailedBackupUnsupported =>
       'This backup was made by a newer version of the app';
 
   @override
@@ -91,9 +75,50 @@ class AppLocalizationsEn extends AppLocalizations {
       'Couldn\'t load older notes. Tap to retry.';
 
   @override
-  String get overviewNotificationNotAllLoaded =>
+  String get transferFailedNotLoaded =>
       'Couldn\'t load all notes, so nothing changed. Try again.';
 
   @override
   String get overviewNoMatchesText => 'No matching notes';
+
+  @override
+  String get transferExportTitle => 'Export notes';
+
+  @override
+  String get transferImportTitle => 'Import notes';
+
+  @override
+  String get transferExportWaitingHint =>
+      'The export will continue once they are loaded.';
+
+  @override
+  String get transferImportWaitingHint =>
+      'The import will continue once they are loaded.';
+
+  @override
+  String get transferImportingText => 'Importing notes…';
+
+  @override
+  String get transferExportedText => 'Notes exported';
+
+  @override
+  String get transferImportedText => 'Import finished';
+
+  @override
+  String get transferStatFile => 'File';
+
+  @override
+  String get transferStatNotesSaved => 'Notes saved';
+
+  @override
+  String get transferStatNotesInFile => 'Notes in the file';
+
+  @override
+  String get transferStatNotesAdded => 'New notes added';
+
+  @override
+  String get transferStatNotesSkipped => 'Already here, skipped';
+
+  @override
+  String get transferDoneButton => 'Done';
 }

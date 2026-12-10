@@ -48,24 +48,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get overviewExportOptionText => 'エクスポート';
 
   @override
-  String get overviewNotificationExported => 'メモをエクスポートしました';
+  String get transferFailedBackupMalformed => 'このファイルはメモのバックアップではありません';
 
   @override
-  String overviewNotificationImported(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count 件のメモをインポートしました',
-      zero: 'インポートする新しいメモはありません',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get overviewNotificationBackupMalformed => 'このファイルはメモのバックアップではありません';
-
-  @override
-  String get overviewNotificationBackupUnsupported =>
+  String get transferFailedBackupUnsupported =>
       'このバックアップは新しいバージョンのアプリで作成されています';
 
   @override
@@ -87,9 +73,48 @@ class AppLocalizationsJa extends AppLocalizations {
   String get overviewOlderFailedText => '古いメモを読み込めませんでした。タップして再試行してください。';
 
   @override
-  String get overviewNotificationNotAllLoaded =>
+  String get transferFailedNotLoaded =>
       '一部のメモを読み込めなかったため、何も実行されませんでした。もう一度お試しください。';
 
   @override
   String get overviewNoMatchesText => '一致するメモはありません';
+
+  @override
+  String get transferExportTitle => 'メモをエクスポート';
+
+  @override
+  String get transferImportTitle => 'メモをインポート';
+
+  @override
+  String get transferExportWaitingHint => '読み込みが終わるとエクスポートを続けます。';
+
+  @override
+  String get transferImportWaitingHint => '読み込みが終わるとインポートを続けます。';
+
+  @override
+  String get transferImportingText => 'メモをインポートしています…';
+
+  @override
+  String get transferExportedText => 'メモをエクスポートしました';
+
+  @override
+  String get transferImportedText => 'インポートが完了しました';
+
+  @override
+  String get transferStatFile => 'ファイル';
+
+  @override
+  String get transferStatNotesSaved => '保存したメモ';
+
+  @override
+  String get transferStatNotesInFile => 'ファイル内のメモ';
+
+  @override
+  String get transferStatNotesAdded => '追加した新しいメモ';
+
+  @override
+  String get transferStatNotesSkipped => '既にあるためスキップ';
+
+  @override
+  String get transferDoneButton => '完了';
 }

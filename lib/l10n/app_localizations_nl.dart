@@ -48,26 +48,11 @@ class AppLocalizationsNl extends AppLocalizations {
   String get overviewExportOptionText => 'Exporteren';
 
   @override
-  String get overviewNotificationExported => 'Notities geëxporteerd';
-
-  @override
-  String overviewNotificationImported(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count notities geïmporteerd',
-      one: '1 notitie geïmporteerd',
-      zero: 'Geen nieuwe notities om te importeren',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get overviewNotificationBackupMalformed =>
+  String get transferFailedBackupMalformed =>
       'Dit bestand is geen notitieback-up';
 
   @override
-  String get overviewNotificationBackupUnsupported =>
+  String get transferFailedBackupUnsupported =>
       'Deze back-up is gemaakt met een nieuwere versie van de app';
 
   @override
@@ -93,9 +78,50 @@ class AppLocalizationsNl extends AppLocalizations {
       'Kan oudere notities niet laden. Tik om opnieuw te proberen.';
 
   @override
-  String get overviewNotificationNotAllLoaded =>
+  String get transferFailedNotLoaded =>
       'Niet alle notities konden worden geladen, dus er is niets gedaan. Probeer het opnieuw.';
 
   @override
   String get overviewNoMatchesText => 'Geen overeenkomende notities';
+
+  @override
+  String get transferExportTitle => 'Notities exporteren';
+
+  @override
+  String get transferImportTitle => 'Notities importeren';
+
+  @override
+  String get transferExportWaitingHint =>
+      'De export gaat verder zodra ze geladen zijn.';
+
+  @override
+  String get transferImportWaitingHint =>
+      'De import gaat verder zodra ze geladen zijn.';
+
+  @override
+  String get transferImportingText => 'Notities importeren…';
+
+  @override
+  String get transferExportedText => 'Notities geëxporteerd';
+
+  @override
+  String get transferImportedText => 'Import voltooid';
+
+  @override
+  String get transferStatFile => 'Bestand';
+
+  @override
+  String get transferStatNotesSaved => 'Opgeslagen notities';
+
+  @override
+  String get transferStatNotesInFile => 'Notities in het bestand';
+
+  @override
+  String get transferStatNotesAdded => 'Nieuwe notities toegevoegd';
+
+  @override
+  String get transferStatNotesSkipped => 'Al aanwezig, overgeslagen';
+
+  @override
+  String get transferDoneButton => 'Klaar';
 }

@@ -28,7 +28,6 @@ class _NotesOverviewScreenState extends State<NotesOverviewScreen> {
     controller = OverviewController(
       notes: deps.notes,
       copyText: deps.copyText,
-      files: deps.files,
       now: deps.now,
     );
     unawaited(controller.load());
@@ -60,21 +59,6 @@ class _NotesOverviewScreenState extends State<NotesOverviewScreen> {
       case NoteCopied():
         message = l10n.overviewNotificationNoteCopied;
         action = null;
-      case NotesExported():
-        message = l10n.overviewNotificationExported;
-        action = null;
-      case NotesImported(:final count):
-        message = l10n.overviewNotificationImported(count);
-        action = null;
-      case BackupMalformed():
-        message = l10n.overviewNotificationBackupMalformed;
-        action = null;
-      case BackupUnsupported():
-        message = l10n.overviewNotificationBackupUnsupported;
-        action = null;
-      case NotesNotLoaded():
-        message = l10n.overviewNotificationNotAllLoaded;
-        action = null;
       case ActionFailed():
         message = l10n.overviewNotificationActionFailed;
         action = null;
@@ -94,6 +78,18 @@ class _NotesOverviewScreenState extends State<NotesOverviewScreen> {
       );
   }
 
+  /// Closes the options sheet and opens the export or import page.
+  void _openTransfer(BuildContext sheetContext, TransferKind kind) {
+    Navigator.pop(sheetContext);
+    unawaited(
+      Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (_) => TransferPage(kind: kind, overview: controller),
+        ),
+      ),
+    );
+  }
+
   void _showOptionsBottomSheet() {
     final l10n = context.l10n;
 
@@ -110,26 +106,12 @@ class _NotesOverviewScreenState extends State<NotesOverviewScreen> {
               ListTile(
                 leading: const Icon(Icons.download),
                 title: Text(l10n.overviewImportOptionText),
-                onTap: () async {
-                  Navigator.pop(sheetContext);
-                  _report(
-                    await controller.import(
-                      dialogTitle: l10n.overviewImportDialogTitle,
-                    ),
-                  );
-                },
+                onTap: () => _openTransfer(sheetContext, TransferKind.import),
               ),
               ListTile(
                 leading: const Icon(Icons.upload),
                 title: Text(l10n.overviewExportOptionText),
-                onTap: () async {
-                  Navigator.pop(sheetContext);
-                  _report(
-                    await controller.export(
-                      dialogTitle: l10n.overviewExportDialogTitle,
-                    ),
-                  );
-                },
+                onTap: () => _openTransfer(sheetContext, TransferKind.export),
               ),
             ],
           ),

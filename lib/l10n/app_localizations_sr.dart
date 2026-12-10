@@ -48,27 +48,11 @@ class AppLocalizationsSr extends AppLocalizations {
   String get overviewExportOptionText => 'Извези';
 
   @override
-  String get overviewNotificationExported => 'Белешке су извезене';
-
-  @override
-  String overviewNotificationImported(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Увезено је $count белешки',
-      few: 'Увезене су $count белешке',
-      one: 'Увезена је $count белешка',
-      zero: 'Нема нових белешки за увоз',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get overviewNotificationBackupMalformed =>
+  String get transferFailedBackupMalformed =>
       'Ова датотека није резервна копија белешки';
 
   @override
-  String get overviewNotificationBackupUnsupported =>
+  String get transferFailedBackupUnsupported =>
       'Ова резервна копија је направљена новијом верзијом апликације';
 
   @override
@@ -94,9 +78,50 @@ class AppLocalizationsSr extends AppLocalizations {
       'Није могуће учитати старије белешке. Додирните да покушате поново.';
 
   @override
-  String get overviewNotificationNotAllLoaded =>
+  String get transferFailedNotLoaded =>
       'Није могуће учитати све белешке, па ништа није промењено. Покушајте поново.';
 
   @override
   String get overviewNoMatchesText => 'Нема одговарајућих белешки';
+
+  @override
+  String get transferExportTitle => 'Извоз белешки';
+
+  @override
+  String get transferImportTitle => 'Увоз белешки';
+
+  @override
+  String get transferExportWaitingHint =>
+      'Извоз ће се наставити када се учитају.';
+
+  @override
+  String get transferImportWaitingHint =>
+      'Увоз ће се наставити када се учитају.';
+
+  @override
+  String get transferImportingText => 'Увоз белешки…';
+
+  @override
+  String get transferExportedText => 'Белешке су извезене';
+
+  @override
+  String get transferImportedText => 'Увоз је завршен';
+
+  @override
+  String get transferStatFile => 'Датотека';
+
+  @override
+  String get transferStatNotesSaved => 'Сачувано белешки';
+
+  @override
+  String get transferStatNotesInFile => 'Белешки у датотеци';
+
+  @override
+  String get transferStatNotesAdded => 'Додато нових';
+
+  @override
+  String get transferStatNotesSkipped => 'Већ постоје, прескочено';
+
+  @override
+  String get transferDoneButton => 'Готово';
 }

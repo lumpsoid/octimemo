@@ -48,29 +48,11 @@ class AppLocalizationsAr extends AppLocalizations {
   String get overviewExportOptionText => 'تصدير';
 
   @override
-  String get overviewNotificationExported => 'تم تصدير الملاحظات';
-
-  @override
-  String overviewNotificationImported(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'تم استيراد $count ملاحظة',
-      many: 'تم استيراد $count ملاحظة',
-      few: 'تم استيراد $count ملاحظات',
-      two: 'تم استيراد ملاحظتين',
-      one: 'تم استيراد ملاحظة واحدة',
-      zero: 'لا توجد ملاحظات جديدة للاستيراد',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get overviewNotificationBackupMalformed =>
+  String get transferFailedBackupMalformed =>
       'هذا الملف ليس نسخة احتياطية للملاحظات';
 
   @override
-  String get overviewNotificationBackupUnsupported =>
+  String get transferFailedBackupUnsupported =>
       'تم إنشاء هذه النسخة الاحتياطية بإصدار أحدث من التطبيق';
 
   @override
@@ -95,9 +77,49 @@ class AppLocalizationsAr extends AppLocalizations {
       'تعذر تحميل الملاحظات الأقدم. اضغط لإعادة المحاولة.';
 
   @override
-  String get overviewNotificationNotAllLoaded =>
+  String get transferFailedNotLoaded =>
       'تعذر تحميل جميع الملاحظات، لذا لم يتم تنفيذ أي إجراء. يرجى المحاولة مرة أخرى.';
 
   @override
   String get overviewNoMatchesText => 'لا توجد ملاحظات مطابقة';
+
+  @override
+  String get transferExportTitle => 'تصدير الملاحظات';
+
+  @override
+  String get transferImportTitle => 'استيراد الملاحظات';
+
+  @override
+  String get transferExportWaitingHint => 'سيستمر التصدير بعد اكتمال تحميلها.';
+
+  @override
+  String get transferImportWaitingHint =>
+      'سيستمر الاستيراد بعد اكتمال تحميلها.';
+
+  @override
+  String get transferImportingText => 'جارٍ استيراد الملاحظات…';
+
+  @override
+  String get transferExportedText => 'تم تصدير الملاحظات';
+
+  @override
+  String get transferImportedText => 'اكتمل الاستيراد';
+
+  @override
+  String get transferStatFile => 'الملف';
+
+  @override
+  String get transferStatNotesSaved => 'الملاحظات المحفوظة';
+
+  @override
+  String get transferStatNotesInFile => 'الملاحظات في الملف';
+
+  @override
+  String get transferStatNotesAdded => 'الملاحظات الجديدة المضافة';
+
+  @override
+  String get transferStatNotesSkipped => 'موجودة مسبقًا، تم تخطيها';
+
+  @override
+  String get transferDoneButton => 'تم';
 }

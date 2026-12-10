@@ -28,29 +28,33 @@
     "overviewNoNotesText": "No notes",
     "overviewImportOptionText": "Import",
     "overviewExportOptionText": "Export",
-    "overviewNotificationExported": "Notes exported",
-    "overviewNotificationImported": "{count, plural, =0{No new notes to import} =1{Imported 1 note} other{Imported {count} notes}}",
-    "@overviewNotificationImported": {
-        "placeholders": {
-            "count": {
-                "type": "int"
-            }
-        }
-    },
-    "overviewNotificationBackupMalformed": "This file is not a notes backup",
-    "overviewNotificationBackupUnsupported": "This backup was made by a newer version of the app",
+    "transferFailedBackupMalformed": "This file is not a notes backup",
+    "transferFailedBackupUnsupported": "This backup was made by a newer version of the app",
     "overviewNotificationActionFailed": "Something went wrong. Please try again.",
     "overviewLoadFailedText": "Couldn't load notes",
     "overviewExportDialogTitle": "Choose where to save the backup",
     "overviewImportDialogTitle": "Choose a notes backup to import",
     "overviewLoadingOlderText": "Loading older notes…",
     "overviewOlderFailedText": "Couldn't load older notes. Tap to retry.",
-    "overviewNotificationNotAllLoaded": "Couldn't load all notes, so nothing changed. Try again.",
+    "transferFailedNotLoaded": "Couldn't load all notes, so nothing changed. Try again.",
     "@overviewNoNotesText": {
         "description": "Shown in place of the list when there are no notes at all"
     },
     "overviewNoMatchesText": "No matching notes",
     "@overviewNoMatchesText": {
         "description": "Shown in place of the list when a search or date filter matches no note"
-    }
+    },
+    "transferExportTitle": "Export notes",
+    "transferImportTitle": "Import notes",
+    "transferExportWaitingHint": "The export will continue once they are loaded.",
+    "transferImportWaitingHint": "The import will continue once they are loaded.",
+    "transferImportingText": "Importing notes…",
+    "transferExportedText": "Notes exported",
+    "transferImportedText": "Import finished",
+    "transferStatFile": "File",
+    "transferStatNotesSaved": "Notes saved",
+    "transferStatNotesInFile": "Notes in the file",
+    "transferStatNotesAdded": "New notes added",
+    "transferStatNotesSkipped": "Already here, skipped",
+    "transferDoneButton": "Done"
 }
