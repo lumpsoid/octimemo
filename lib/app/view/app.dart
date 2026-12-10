@@ -12,7 +12,6 @@ class App extends StatelessWidget {
     return MaterialApp(
       theme: NotesTheme.light, // Light theme
       darkTheme: NotesTheme.dark, // Dark theme
-      themeMode: ThemeMode.system, // Use system preference
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       builder: (context, child) {

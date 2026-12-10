@@ -15,7 +15,7 @@ class SelectedBuilder<A, B> extends StatefulWidget {
   /// The first [ValueListenable] to observe.
   final ValueListenable<A> valueListenable;
 
-  /// A function that selects the values from listenable into a single result value.
+  /// Selects the part of the listenable's value this builder depends on.
   final B Function(A) selector;
 
   /// A builder function which builds a widget depending on the selected value.
