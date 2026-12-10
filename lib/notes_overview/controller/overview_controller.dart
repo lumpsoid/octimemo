@@ -1,7 +1,7 @@
+import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter/foundation.dart';
 import 'package:logging/logging.dart';
 import 'package:octimemo/io/clipboard_io.dart';
-import 'package:octimemo/io/files_io.dart';
 import 'package:octimemo/io/notes_store.dart';
 import 'package:octimemo/models/note.dart';
 import 'package:octimemo/notes_overview/controller/overview_outcome.dart';
@@ -22,16 +22,13 @@ final class OverviewController {
   OverviewController({
     required NotesStore notes,
     required CopyText copyText,
-    required FilesIo files,
     required DateTime Function() now,
   })  : _notes = notes,
         _copyText = copyText,
-        _files = files,
         _now = now;
 
   final NotesStore _notes;
   final CopyText _copyText;
-  final FilesIo _files;
   final DateTime Function() _now;
 
   static final _log = Logger('OverviewController');
@@ -96,13 +93,6 @@ final class OverviewController {
     }
   }
 
-  /// Waits until every note is loaded, trying the older notes once more if
-  /// they failed; false when they still did not load.
-  Future<bool> _everyNoteLoaded() async {
-    await retryOlder();
-    return _current.load is AllLoaded;
-  }
-
   // Input
 
   void changeInput(String text) => _current = _current.withInputText(text);
@@ -159,49 +149,25 @@ final class OverviewController {
 
   // Backup
 
-  Future<OverviewOutcome> export({required String dialogTitle}) async {
-    if (!await _everyNoteLoaded()) return const NotesNotLoaded();
-    try {
-      final saved = await _files.saveBytes(
-        dialogTitle: dialogTitle,
-        fileName: exportFileName(_now()),
-        bytes: encodeNotesExport(_current.notes),
-      );
-      return saved ? const NotesExported() : const Done();
-    } on Exception catch (error, stack) {
-      _log.severe('Exporting notes failed', error, stack);
-      return const ActionFailed();
-    }
+  /// Every note, once loaded: waits for the older notes, trying them once
+  /// more if they failed. `null` when they still did not load.
+  Future<IList<Note>?> everyNote() async {
+    await retryOlder();
+    return _current.hasEveryNote ? _current.notes : null;
   }
 
-  Future<OverviewOutcome> import({required String dialogTitle}) async {
-    final String? content;
-    try {
-      content = await _files.pickText(
-        dialogTitle: dialogTitle,
-        extensions: ['json'],
-      );
-    } on Exception catch (error, stack) {
-      _log.severe('Reading the backup failed', error, stack);
-      return const ActionFailed();
+  /// Stores the notes of [incoming] that are not stored yet (see
+  /// [notesNotIn]) and returns how many; `null` when the store failed.
+  /// Call it once [everyNote] gave the notes: it checks [incoming] only
+  /// against the loaded ones.
+  Future<int?> importNotes(List<Note> incoming) async {
+    assert(_current.hasEveryNote, 'importNotes before every note loaded');
+    final fresh = notesNotIn(incoming, _current.notes);
+    if (!await _attempt('Importing notes', () => _notes.insertAll(fresh))) {
+      return null;
     }
-    if (content == null) return const Done();
-    // Checked after the picker: the user picks while the notes load.
-    if (!await _everyNoteLoaded()) return const NotesNotLoaded();
-
-    switch (decodeNotesExport(content)) {
-      case MalformedExport():
-        return const BackupMalformed();
-      case UnsupportedExportVersion():
-        return const BackupUnsupported();
-      case DecodedNotes(:final notes):
-        final fresh = notesNotIn(notes, _current.notes);
-        if (!await _attempt('Importing notes', () => _notes.insertAll(fresh))) {
-          return const ActionFailed();
-        }
-        _current = _current.withSavedAll(fresh);
-        return NotesImported(fresh.length);
-    }
+    _current = _current.withSavedAll(fresh);
+    return fresh.length;
   }
 
   // Filters and search

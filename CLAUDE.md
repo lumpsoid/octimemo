@@ -68,6 +68,13 @@ its widgets by constructor; widgets never touch `Deps`. Tests call
     that load first. Read `_current` after an `await`, never in the same
     expression (`_current = _current.x(await …)` applies `x` to a stale
     state).
+  - Export and import run on their own page (`view/transfer_page.dart`),
+    pushed from the options sheet with the overview controller.
+    `TransferController` sequences one transfer and publishes a sealed
+    `TransferStep` (waiting for older notes, file dialog, importing, a
+    result with counts, a failure); the notes stay the overview
+    controller's (`everyNote`, `importNotes`). Leaving the page stops the
+    transfer before its next step.
   - `view/`: the page builds the controller from `Deps.current` in
     `initState`, disposes it, and passes it plus a `ReportOutcome` callback
     to widgets by constructor. `_report` is the only place outcomes become

@@ -81,36 +81,42 @@ final class FakeClipboard {
   }
 }
 
-/// Returns [pickedText] from [pickText] (null = user cancelled) and records
-/// saved files; [cancelSave] makes the save dialog cancel. Set [fail] to make
-/// every call throw.
+/// Returns [pickedText] as the file [pickedName] from [pickText] (null text =
+/// user cancelled) and records saved files; [cancelSave] makes the save
+/// dialog cancel. Set [fail] to make every call throw. While [holdPick] is
+/// set, [pickText] waits for it.
 final class FakeFiles implements FilesIo {
   FakeFiles({this.pickedText});
 
   String? pickedText;
+  String pickedName = 'backup.json';
+  Future<void>? holdPick;
   bool cancelSave = false;
   bool fail = false;
   final saved = <({String fileName, Uint8List bytes})>[];
 
   @override
-  Future<String?> pickText({
+  Future<PickedText?> pickText({
     required String dialogTitle,
     required List<String> extensions,
   }) async {
+    await holdPick;
     if (fail) throw const FileSystemException('fake failure');
-    return pickedText;
+    final text = pickedText;
+    return text == null ? null : (name: pickedName, text: text);
   }
 
+  /// Returns the asked-for name, as a real save does when the name is free.
   @override
-  Future<bool> saveBytes({
+  Future<String?> saveBytes({
     required String dialogTitle,
     required String fileName,
     required Uint8List bytes,
   }) async {
     if (fail) throw const FileSystemException('fake failure');
-    if (cancelSave) return false;
+    if (cancelSave) return null;
     saved.add((fileName: fileName, bytes: bytes));
-    return true;
+    return fileName;
   }
 }
 

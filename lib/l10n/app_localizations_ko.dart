@@ -48,25 +48,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get overviewExportOptionText => '내보내기';
 
   @override
-  String get overviewNotificationExported => '메모를 내보냈습니다';
+  String get transferFailedBackupMalformed => '이 파일은 메모 백업이 아닙니다';
 
   @override
-  String overviewNotificationImported(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '메모 $count개를 가져왔습니다',
-      zero: '가져올 새 메모가 없습니다',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get overviewNotificationBackupMalformed => '이 파일은 메모 백업이 아닙니다';
-
-  @override
-  String get overviewNotificationBackupUnsupported =>
-      '이 백업은 최신 버전의 앱에서 만들어졌습니다';
+  String get transferFailedBackupUnsupported => '이 백업은 최신 버전의 앱에서 만들어졌습니다';
 
   @override
   String get overviewNotificationActionFailed => '문제가 발생했습니다. 다시 시도해 주세요.';
@@ -87,9 +72,48 @@ class AppLocalizationsKo extends AppLocalizations {
   String get overviewOlderFailedText => '이전 메모를 불러올 수 없습니다. 탭하여 다시 시도하세요.';
 
   @override
-  String get overviewNotificationNotAllLoaded =>
+  String get transferFailedNotLoaded =>
       '일부 메모를 불러올 수 없어 아무 작업도 하지 않았습니다. 다시 시도해 주세요.';
 
   @override
   String get overviewNoMatchesText => '일치하는 메모가 없습니다';
+
+  @override
+  String get transferExportTitle => '메모 내보내기';
+
+  @override
+  String get transferImportTitle => '메모 가져오기';
+
+  @override
+  String get transferExportWaitingHint => '불러오기가 끝나면 내보내기를 계속합니다.';
+
+  @override
+  String get transferImportWaitingHint => '불러오기가 끝나면 가져오기를 계속합니다.';
+
+  @override
+  String get transferImportingText => '메모를 가져오는 중…';
+
+  @override
+  String get transferExportedText => '메모를 내보냈습니다';
+
+  @override
+  String get transferImportedText => '가져오기 완료';
+
+  @override
+  String get transferStatFile => '파일';
+
+  @override
+  String get transferStatNotesSaved => '저장한 메모';
+
+  @override
+  String get transferStatNotesInFile => '파일의 메모';
+
+  @override
+  String get transferStatNotesAdded => '추가된 새 메모';
+
+  @override
+  String get transferStatNotesSkipped => '이미 있어 건너뜀';
+
+  @override
+  String get transferDoneButton => '완료';
 }

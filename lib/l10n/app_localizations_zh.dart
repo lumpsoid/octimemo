@@ -48,24 +48,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get overviewExportOptionText => '导出';
 
   @override
-  String get overviewNotificationExported => '笔记已导出';
+  String get transferFailedBackupMalformed => '此文件不是笔记备份';
 
   @override
-  String overviewNotificationImported(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '已导入 $count 条笔记',
-      zero: '没有可导入的新笔记',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get overviewNotificationBackupMalformed => '此文件不是笔记备份';
-
-  @override
-  String get overviewNotificationBackupUnsupported => '此备份由更新版本的应用创建';
+  String get transferFailedBackupUnsupported => '此备份由更新版本的应用创建';
 
   @override
   String get overviewNotificationActionFailed => '出了点问题，请重试。';
@@ -86,8 +72,47 @@ class AppLocalizationsZh extends AppLocalizations {
   String get overviewOlderFailedText => '无法加载较早的笔记。点按以重试。';
 
   @override
-  String get overviewNotificationNotAllLoaded => '无法加载全部笔记，因此未执行任何操作。请重试。';
+  String get transferFailedNotLoaded => '无法加载全部笔记，因此未执行任何操作。请重试。';
 
   @override
   String get overviewNoMatchesText => '没有匹配的笔记';
+
+  @override
+  String get transferExportTitle => '导出笔记';
+
+  @override
+  String get transferImportTitle => '导入笔记';
+
+  @override
+  String get transferExportWaitingHint => '加载完成后将继续导出。';
+
+  @override
+  String get transferImportWaitingHint => '加载完成后将继续导入。';
+
+  @override
+  String get transferImportingText => '正在导入笔记…';
+
+  @override
+  String get transferExportedText => '笔记已导出';
+
+  @override
+  String get transferImportedText => '导入完成';
+
+  @override
+  String get transferStatFile => '文件';
+
+  @override
+  String get transferStatNotesSaved => '已保存的笔记';
+
+  @override
+  String get transferStatNotesInFile => '文件中的笔记';
+
+  @override
+  String get transferStatNotesAdded => '新增笔记';
+
+  @override
+  String get transferStatNotesSkipped => '已存在，已跳过';
+
+  @override
+  String get transferDoneButton => '完成';
 }

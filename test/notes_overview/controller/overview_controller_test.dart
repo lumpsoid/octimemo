@@ -1,10 +1,8 @@
 import 'dart:async';
-import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:octimemo/models/note.dart';
 import 'package:octimemo/notes_overview/controller/controller.dart';
-import 'package:octimemo/notes_overview/core/notes_codec.dart';
 import 'package:octimemo/notes_overview/models/models.dart';
 
 import '../../helpers/fakes.dart';
@@ -20,7 +18,6 @@ void main() {
 
   late FakeNotesStore store;
   late FakeClipboard clipboard;
-  late FakeFiles files;
   late OverviewController controller;
 
   OverviewState state() => controller.state.value;
@@ -28,11 +25,9 @@ void main() {
   setUp(() async {
     store = FakeNotesStore([a, b]);
     clipboard = FakeClipboard();
-    files = FakeFiles();
     controller = OverviewController(
       notes: store,
       copyText: clipboard.copy,
-      files: files,
       now: () => now,
     );
     await controller.load();
@@ -62,7 +57,6 @@ void main() {
       controller = OverviewController(
         notes: store,
         copyText: clipboard.copy,
-        files: files,
         now: () => now,
       );
     });
@@ -115,43 +109,25 @@ void main() {
       expect(state().notes, many);
     });
 
-    test('export waits for the older notes', () async {
+    test('everyNote waits for the older notes', () async {
       final release = Completer<void>();
       await loadNewest(release);
-      final exported = controller.export(dialogTitle: 't');
+      final every = controller.everyNote();
       release.complete();
-      expect(await exported, isA<NotesExported>());
-      expect(
-        decodeNotesExport(utf8.decode(files.saved.single.bytes)),
-        isA<DecodedNotes>().having((d) => d.notes, 'notes', many),
-      );
+      expect(await every, many);
     });
 
-    test('export retries the older notes once they failed', () async {
+    test('everyNote retries the older notes once they failed', () async {
       store.failOlder = true;
       await controller.load();
       store.failOlder = false;
-      expect(
-        await controller.export(dialogTitle: 't'),
-        isA<NotesExported>(),
-      );
+      expect(await controller.everyNote(), many);
     });
 
-    test('export and import do nothing without every note', () async {
+    test('everyNote is null when the older notes still fail', () async {
       store.failOlder = true;
       await controller.load();
-      expect(
-        await controller.export(dialogTitle: 't'),
-        isA<NotesNotLoaded>(),
-      );
-      expect(files.saved, isEmpty);
-
-      files.pickedText = utf8.decode(encodeNotesExport([_note(0, 'new')]));
-      expect(
-        await controller.import(dialogTitle: 't'),
-        isA<NotesNotLoaded>(),
-      );
-      expect(store.stored, many);
+      expect(await controller.everyNote(), isNull);
     });
   });
 
@@ -254,74 +230,18 @@ void main() {
     });
   });
 
-  group('export', () {
-    test('saves every note in the export format', () async {
-      controller.changeQuery('beta'); // filters do not narrow export
-      expect(
-        await controller.export(dialogTitle: 't'),
-        isA<NotesExported>(),
-      );
-      expect(files.saved.single.fileName, exportFileName(now));
-      expect(
-        decodeNotesExport(utf8.decode(files.saved.single.bytes)),
-        isA<DecodedNotes>().having((d) => d.notes, 'notes', [a, b]),
-      );
-    });
-
-    test('cancelled', () async {
-      files.cancelSave = true;
-      expect(await controller.export(dialogTitle: 't'), isA<Done>());
-    });
-
-    test('failure', () async {
-      files.fail = true;
-      expect(await controller.export(dialogTitle: 't'), isA<ActionFailed>());
-    });
-  });
-
-  group('import', () {
+  group('importNotes', () {
     final c = _note(3, 'gamma');
 
     test('stores only notes not already there', () async {
-      files.pickedText = utf8.decode(encodeNotesExport([a, c]));
-      expect(
-        await controller.import(dialogTitle: 't'),
-        isA<NotesImported>().having((i) => i.count, 'count', 1),
-      );
+      expect(await controller.importNotes([a, c, c]), 1);
       expect(store.stored, [a, b, c]);
       expect(state().notes, [a, b, c]);
     });
 
-    test('cancelled', () async {
-      expect(await controller.import(dialogTitle: 't'), isA<Done>());
-    });
-
-    test('malformed file', () async {
-      files.pickedText = 'not json';
-      expect(
-        await controller.import(dialogTitle: 't'),
-        isA<BackupMalformed>(),
-      );
-      expect(store.stored, [a, b]);
-    });
-
-    test('unsupported version', () async {
-      files.pickedText = '{"version":99,"notes":[]}';
-      expect(
-        await controller.import(dialogTitle: 't'),
-        isA<BackupUnsupported>(),
-      );
-    });
-
-    test('unreadable file', () async {
-      files.fail = true;
-      expect(await controller.import(dialogTitle: 't'), isA<ActionFailed>());
-    });
-
-    test('failed write keeps state', () async {
-      files.pickedText = utf8.decode(encodeNotesExport([c]));
+    test('a failed write keeps state', () async {
       store.failWrites = true;
-      expect(await controller.import(dialogTitle: 't'), isA<ActionFailed>());
+      expect(await controller.importNotes([c]), isNull);
       expect(state().notes, [a, b]);
     });
   });
@@ -348,7 +268,6 @@ void main() {
     controller = OverviewController(
       notes: store,
       copyText: clipboard.copy,
-      files: files,
       now: () => now,
     );
   });

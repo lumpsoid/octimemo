@@ -202,29 +202,17 @@ abstract class AppLocalizations {
   /// **'Export'**
   String get overviewExportOptionText;
 
-  /// No description provided for @overviewNotificationExported.
-  ///
-  /// In en, this message translates to:
-  /// **'Notes exported'**
-  String get overviewNotificationExported;
-
-  /// No description provided for @overviewNotificationImported.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =0{No new notes to import} =1{Imported 1 note} other{Imported {count} notes}}'**
-  String overviewNotificationImported(int count);
-
-  /// No description provided for @overviewNotificationBackupMalformed.
+  /// No description provided for @transferFailedBackupMalformed.
   ///
   /// In en, this message translates to:
   /// **'This file is not a notes backup'**
-  String get overviewNotificationBackupMalformed;
+  String get transferFailedBackupMalformed;
 
-  /// No description provided for @overviewNotificationBackupUnsupported.
+  /// No description provided for @transferFailedBackupUnsupported.
   ///
   /// In en, this message translates to:
   /// **'This backup was made by a newer version of the app'**
-  String get overviewNotificationBackupUnsupported;
+  String get transferFailedBackupUnsupported;
 
   /// No description provided for @overviewNotificationActionFailed.
   ///
@@ -262,17 +250,95 @@ abstract class AppLocalizations {
   /// **'Couldn\'t load older notes. Tap to retry.'**
   String get overviewOlderFailedText;
 
-  /// No description provided for @overviewNotificationNotAllLoaded.
+  /// No description provided for @transferFailedNotLoaded.
   ///
   /// In en, this message translates to:
   /// **'Couldn\'t load all notes, so nothing changed. Try again.'**
-  String get overviewNotificationNotAllLoaded;
+  String get transferFailedNotLoaded;
 
   /// Shown in place of the list when a search or date filter matches no note
   ///
   /// In en, this message translates to:
   /// **'No matching notes'**
   String get overviewNoMatchesText;
+
+  /// No description provided for @transferExportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Export notes'**
+  String get transferExportTitle;
+
+  /// No description provided for @transferImportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Import notes'**
+  String get transferImportTitle;
+
+  /// No description provided for @transferExportWaitingHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The export will continue once they are loaded.'**
+  String get transferExportWaitingHint;
+
+  /// No description provided for @transferImportWaitingHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The import will continue once they are loaded.'**
+  String get transferImportWaitingHint;
+
+  /// No description provided for @transferImportingText.
+  ///
+  /// In en, this message translates to:
+  /// **'Importing notes…'**
+  String get transferImportingText;
+
+  /// No description provided for @transferExportedText.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes exported'**
+  String get transferExportedText;
+
+  /// No description provided for @transferImportedText.
+  ///
+  /// In en, this message translates to:
+  /// **'Import finished'**
+  String get transferImportedText;
+
+  /// No description provided for @transferStatFile.
+  ///
+  /// In en, this message translates to:
+  /// **'File'**
+  String get transferStatFile;
+
+  /// No description provided for @transferStatNotesSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes saved'**
+  String get transferStatNotesSaved;
+
+  /// No description provided for @transferStatNotesInFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes in the file'**
+  String get transferStatNotesInFile;
+
+  /// No description provided for @transferStatNotesAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'New notes added'**
+  String get transferStatNotesAdded;
+
+  /// No description provided for @transferStatNotesSkipped.
+  ///
+  /// In en, this message translates to:
+  /// **'Already here, skipped'**
+  String get transferStatNotesSkipped;
+
+  /// No description provided for @transferDoneButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get transferDoneButton;
 }
 
 class _AppLocalizationsDelegate

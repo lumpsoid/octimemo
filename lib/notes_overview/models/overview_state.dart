@@ -38,6 +38,9 @@ final class OverviewState extends Equatable {
   /// The notes to show: [notes] narrowed by [filters], oldest first.
   IList<Note> get visibleNotes => filters.apply(notes);
 
+  /// Whether [notes] holds every stored note.
+  bool get hasEveryNote => load is AllLoaded;
+
   Note? noteById(int id) {
     final i = _lowerBound(id);
     return i < notes.length && notes[i].id == id ? notes[i] : null;

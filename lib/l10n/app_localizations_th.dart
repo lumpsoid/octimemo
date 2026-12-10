@@ -48,25 +48,11 @@ class AppLocalizationsTh extends AppLocalizations {
   String get overviewExportOptionText => 'ส่งออก';
 
   @override
-  String get overviewNotificationExported => 'ส่งออกบันทึกแล้ว';
-
-  @override
-  String overviewNotificationImported(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'นำเข้าบันทึก $count รายการแล้ว',
-      zero: 'ไม่มีบันทึกใหม่ให้นำเข้า',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get overviewNotificationBackupMalformed =>
+  String get transferFailedBackupMalformed =>
       'ไฟล์นี้ไม่ใช่ข้อมูลสำรองของบันทึก';
 
   @override
-  String get overviewNotificationBackupUnsupported =>
+  String get transferFailedBackupUnsupported =>
       'ข้อมูลสำรองนี้สร้างจากแอปเวอร์ชันที่ใหม่กว่า';
 
   @override
@@ -91,9 +77,48 @@ class AppLocalizationsTh extends AppLocalizations {
       'โหลดบันทึกที่เก่ากว่าไม่ได้ แตะเพื่อลองอีกครั้ง';
 
   @override
-  String get overviewNotificationNotAllLoaded =>
+  String get transferFailedNotLoaded =>
       'โหลดบันทึกได้ไม่ครบ จึงไม่มีการดำเนินการใดๆ โปรดลองอีกครั้ง';
 
   @override
   String get overviewNoMatchesText => 'ไม่พบบันทึกที่ตรงกัน';
+
+  @override
+  String get transferExportTitle => 'ส่งออกโน้ต';
+
+  @override
+  String get transferImportTitle => 'นำเข้าโน้ต';
+
+  @override
+  String get transferExportWaitingHint => 'การส่งออกจะดำเนินต่อเมื่อโหลดเสร็จ';
+
+  @override
+  String get transferImportWaitingHint => 'การนำเข้าจะดำเนินต่อเมื่อโหลดเสร็จ';
+
+  @override
+  String get transferImportingText => 'กำลังนำเข้าโน้ต…';
+
+  @override
+  String get transferExportedText => 'ส่งออกโน้ตแล้ว';
+
+  @override
+  String get transferImportedText => 'นำเข้าเสร็จแล้ว';
+
+  @override
+  String get transferStatFile => 'ไฟล์';
+
+  @override
+  String get transferStatNotesSaved => 'โน้ตที่บันทึก';
+
+  @override
+  String get transferStatNotesInFile => 'โน้ตในไฟล์';
+
+  @override
+  String get transferStatNotesAdded => 'โน้ตใหม่ที่เพิ่ม';
+
+  @override
+  String get transferStatNotesSkipped => 'มีอยู่แล้ว ข้ามไป';
+
+  @override
+  String get transferDoneButton => 'เสร็จ';
 }
