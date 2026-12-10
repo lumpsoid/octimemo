@@ -105,6 +105,24 @@ Localization: ARB files in `lib/l10n/arb/` (template `app_en.arb`); generated
   together with that migration, never implicitly. The pin appears in
   `main.yaml` and twice in `release.yaml`; bump all three together.
 
+## Launcher icon
+
+The icon is a sumi-ink octopus holding a brush, an adaptive icon whose two
+layers are SVGs in `android/app/src/<set>/launcher_icon/` (`background.svg`
+paper, `foreground.svg` ink and seal, both on the 108x108dp canvas). Every
+flavour has its own pair, marked so a screenshot alone tells the build:
+production (`main`) cream paper and red octopus seal, staging blue paper and
+blue `S` seal, development dark indigo paper, pale ink and a `D` seal. The
+adaptive-icon XML lives only in `main`; flavours override just the bitmaps.
+The look depends on SVG filters that VectorDrawable can't express, so the
+layers ship as webp: edit an SVG, then run
+`android/app/render_launcher_icons.sh` (needs chromium and ImageMagick) to
+regenerate every source set's `mipmap-*` bitmaps and
+`ic_launcher-playstore.png`. The themed-icon layer is its own
+`monochrome.svg`: the foreground with the seal's glyph cut out, because
+Android reads only its alpha and a painted glyph would fill in. Keep it in
+step with `foreground.svg`. Keep the drawing inside the 66dp safe zone.
+
 ## Releasing
 
 Pushing a tag `vX.Y.Z` runs `.github/workflows/release.yaml`. It checks that
