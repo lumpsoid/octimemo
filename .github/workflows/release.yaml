@@ -121,7 +121,7 @@ jobs:
             --build-number "$BUILD_NUMBER"
           mv build/app/outputs/flutter-apk/app-production-release.apk "$APK"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.abi }}
           path: ${{ env.APK }}
