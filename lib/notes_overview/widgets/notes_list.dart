@@ -1,15 +1,27 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:octimemo/common/selected_builder.dart';
 import 'package:octimemo/l10n/l10n.dart';
 import 'package:octimemo/notes_overview/notes_overview.dart';
+import 'package:octimemo/settings/models/models.dart';
 
 class NotesList extends StatefulWidget {
-  const NotesList({required this.controller, required this.report, super.key});
+  const NotesList({
+    required this.controller,
+    required this.settings,
+    required this.now,
+    required this.report,
+    super.key,
+  });
 
   final OverviewController controller;
+  final ValueListenable<Settings> settings;
+
+  /// The clock, for dates that read relative to now.
+  final DateTime Function() now;
   final ReportOutcome report;
 
   @override
@@ -101,14 +113,18 @@ class _NotesListState extends State<NotesList> {
 
   @override
   Widget build(BuildContext context) {
-    return SelectedBuilder<OverviewState, NotesLoad>(
-      valueListenable: widget.controller.state,
-      selector: (state) => state.load,
-      builder: (context, load, _) => _list(context, load),
+    return ValueListenableBuilder<Settings>(
+      valueListenable: widget.settings,
+      builder: (context, settings, _) =>
+          SelectedBuilder<OverviewState, NotesLoad>(
+        valueListenable: widget.controller.state,
+        selector: (state) => state.load,
+        builder: (context, load, _) => _list(context, load, settings),
+      ),
     );
   }
 
-  Widget _list(BuildContext context, NotesLoad load) {
+  Widget _list(BuildContext context, NotesLoad load, Settings settings) {
     final pass = _pass;
     final olderPending = load is LoadingOlder || load is OlderFailed;
     if (pass.isDone && pass.length == 0 && !olderPending) {
@@ -133,6 +149,8 @@ class _NotesListState extends State<NotesList> {
           delegate: SliverChildBuilderDelegate(
             (context, index) => NoteCard(
               note: pass.newest(index),
+              settings: settings,
+              now: widget.now,
               controller: widget.controller,
               report: widget.report,
             ),

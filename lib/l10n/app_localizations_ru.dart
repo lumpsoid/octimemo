@@ -124,4 +124,117 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get transferDoneButton => 'Готово';
+
+  @override
+  String get overviewSettingsOptionText => 'Настройки';
+
+  @override
+  String get settingsTitle => 'Настройки';
+
+  @override
+  String get settingsAppearanceSection => 'Оформление';
+
+  @override
+  String get settingsThemeTitle => 'Тема';
+
+  @override
+  String get settingsThemeSystem => 'Как в системе';
+
+  @override
+  String get settingsThemeLight => 'Светлая';
+
+  @override
+  String get settingsThemeDark => 'Тёмная';
+
+  @override
+  String get settingsThemeBlack => 'Чёрная';
+
+  @override
+  String get settingsSaveFailedText => 'Не удалось сохранить настройку';
+
+  @override
+  String get settingsLanguageTitle => 'Язык';
+
+  @override
+  String get settingsLanguageSystem => 'Язык системы';
+
+  @override
+  String get settingsNotesSection => 'Заметки';
+
+  @override
+  String get settingsDateTitle => 'Формат даты';
+
+  @override
+  String get settingsDateIso => 'ISO';
+
+  @override
+  String get settingsDateRegional => 'Региональный';
+
+  @override
+  String get settingsDateRelative => 'Относительный';
+
+  @override
+  String get dateJustNow => 'только что';
+
+  @override
+  String dateMinutesAgo(int count) {
+    return '$count мин. назад';
+  }
+
+  @override
+  String dateHoursAgo(int count) {
+    return '$count ч. назад';
+  }
+
+  @override
+  String dateDaysAgo(int count) {
+    return '$count дн. назад';
+  }
+
+  @override
+  String get settingsSwipeTitle => 'Действия при смахивании';
+
+  @override
+  String get settingsSwipeEditTowardEnd => 'Вправо — изменить, влево — удалить';
+
+  @override
+  String get settingsSwipeEditTowardStart =>
+      'Влево — изменить, вправо — удалить';
+
+  @override
+  String get settingsConfirmDeleteTitle => 'Спрашивать перед удалением';
+
+  @override
+  String get deleteNoteQuestion => 'Удалить эту заметку?';
+
+  @override
+  String get deleteNoteButton => 'Удалить';
+
+  @override
+  String get settingsEnterSendsTitle => 'Enter сохраняет заметку';
+
+  @override
+  String get settingsEnterSendsSubtitle =>
+      'Если выключено, Enter начинает новую строку';
+
+  @override
+  String get settingsTextSizeTitle => 'Размер текста';
+
+  @override
+  String get settingsTextSizeSmall => 'Мелкий';
+
+  @override
+  String get settingsTextSizeNormal => 'Обычный';
+
+  @override
+  String get settingsTextSizeLarge => 'Крупный';
+
+  @override
+  String get settingsTextSizeLargest => 'Самый крупный';
+
+  @override
+  String get settingsCompactListTitle => 'Компактный список';
+
+  @override
+  String get settingsCompactListSubtitle => 'Меньше места между заметками';
 }

@@ -22,9 +22,11 @@ import 'package:octimemo/deps.dart';
 import 'package:octimemo/io/clipboard_io.dart';
 import 'package:octimemo/io/files_io.dart';
 import 'package:octimemo/io/sqflite_notes_store.dart';
+import 'package:octimemo/io/sqflite_settings_store.dart';
 import 'package:octimemo/models/note.dart';
 import 'package:octimemo/notes_overview/notes_overview.dart';
 import 'package:octimemo/notes_overview/widgets/action_row.dart';
+import 'package:octimemo/settings/settings.dart';
 import 'package:path/path.dart';
 import 'package:sqflite/sqflite.dart';
 
@@ -154,6 +156,9 @@ void main() {
         store = await SqfliteNotesStore.open(path: path);
         Deps.current = Deps(
           notes: store,
+          settings: await SqfliteSettingsStore.open(
+            path: inMemoryDatabasePath,
+          ),
           copyText: copyToSystemClipboard,
           files: const PickerFiles(),
           now: DateTime.now,
@@ -164,7 +169,7 @@ void main() {
         // On a device the real keyboard owns the text input channel, so
         // enterText would type into nothing; route it through the fake.
         tester.testTextInput.register();
-        await tester.pumpWidget(const App());
+        await tester.pumpWidget(const App(settings: Settings()));
         // Wait with the engine driving frames, as in the app, so a stalled
         // main isolate shows as a gap between the spinner's frames.
         final gaps = _FrameGaps(sw)..start();

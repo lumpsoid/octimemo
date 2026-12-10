@@ -124,4 +124,117 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get transferDoneButton => 'Klaar';
+
+  @override
+  String get overviewSettingsOptionText => 'Instellingen';
+
+  @override
+  String get settingsTitle => 'Instellingen';
+
+  @override
+  String get settingsAppearanceSection => 'Weergave';
+
+  @override
+  String get settingsThemeTitle => 'Thema';
+
+  @override
+  String get settingsThemeSystem => 'Systeemstandaard';
+
+  @override
+  String get settingsThemeLight => 'Licht';
+
+  @override
+  String get settingsThemeDark => 'Donker';
+
+  @override
+  String get settingsThemeBlack => 'Zwart';
+
+  @override
+  String get settingsSaveFailedText => 'Kan de instelling niet opslaan';
+
+  @override
+  String get settingsLanguageTitle => 'Taal';
+
+  @override
+  String get settingsLanguageSystem => 'Systeemtaal';
+
+  @override
+  String get settingsNotesSection => 'Notities';
+
+  @override
+  String get settingsDateTitle => 'Datumnotatie';
+
+  @override
+  String get settingsDateIso => 'ISO';
+
+  @override
+  String get settingsDateRegional => 'Regionaal';
+
+  @override
+  String get settingsDateRelative => 'Relatief';
+
+  @override
+  String get dateJustNow => 'zojuist';
+
+  @override
+  String dateMinutesAgo(int count) {
+    return '$count min geleden';
+  }
+
+  @override
+  String dateHoursAgo(int count) {
+    return '$count u geleden';
+  }
+
+  @override
+  String dateDaysAgo(int count) {
+    return '$count d geleden';
+  }
+
+  @override
+  String get settingsSwipeTitle => 'Veegacties';
+
+  @override
+  String get settingsSwipeEditTowardEnd =>
+      'Naar rechts vegen om te bewerken, naar links om te verwijderen';
+
+  @override
+  String get settingsSwipeEditTowardStart =>
+      'Naar links vegen om te bewerken, naar rechts om te verwijderen';
+
+  @override
+  String get settingsConfirmDeleteTitle => 'Vragen voor verwijderen';
+
+  @override
+  String get deleteNoteQuestion => 'Deze notitie verwijderen?';
+
+  @override
+  String get deleteNoteButton => 'Verwijderen';
+
+  @override
+  String get settingsEnterSendsTitle => 'Enter-toets slaat de notitie op';
+
+  @override
+  String get settingsEnterSendsSubtitle => 'Uit: Enter begint een nieuwe regel';
+
+  @override
+  String get settingsTextSizeTitle => 'Tekstgrootte';
+
+  @override
+  String get settingsTextSizeSmall => 'Klein';
+
+  @override
+  String get settingsTextSizeNormal => 'Standaard';
+
+  @override
+  String get settingsTextSizeLarge => 'Groot';
+
+  @override
+  String get settingsTextSizeLargest => 'Zeer groot';
+
+  @override
+  String get settingsCompactListTitle => 'Compacte lijst';
+
+  @override
+  String get settingsCompactListSubtitle => 'Minder ruimte tussen notities';
 }

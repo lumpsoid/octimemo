@@ -121,4 +121,117 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get transferDoneButton => 'Done';
+
+  @override
+  String get overviewSettingsOptionText => 'Settings';
+
+  @override
+  String get settingsTitle => 'Settings';
+
+  @override
+  String get settingsAppearanceSection => 'Appearance';
+
+  @override
+  String get settingsThemeTitle => 'Theme';
+
+  @override
+  String get settingsThemeSystem => 'System default';
+
+  @override
+  String get settingsThemeLight => 'Light';
+
+  @override
+  String get settingsThemeDark => 'Dark';
+
+  @override
+  String get settingsThemeBlack => 'Black';
+
+  @override
+  String get settingsSaveFailedText => 'Couldn\'t save the setting';
+
+  @override
+  String get settingsLanguageTitle => 'Language';
+
+  @override
+  String get settingsLanguageSystem => 'System default';
+
+  @override
+  String get settingsNotesSection => 'Notes';
+
+  @override
+  String get settingsDateTitle => 'Date format';
+
+  @override
+  String get settingsDateIso => 'ISO';
+
+  @override
+  String get settingsDateRegional => 'Regional';
+
+  @override
+  String get settingsDateRelative => 'Relative';
+
+  @override
+  String get dateJustNow => 'just now';
+
+  @override
+  String dateMinutesAgo(int count) {
+    return '$count min ago';
+  }
+
+  @override
+  String dateHoursAgo(int count) {
+    return '$count h ago';
+  }
+
+  @override
+  String dateDaysAgo(int count) {
+    return '$count d ago';
+  }
+
+  @override
+  String get settingsSwipeTitle => 'Swipe actions';
+
+  @override
+  String get settingsSwipeEditTowardEnd =>
+      'Swipe right to edit, left to delete';
+
+  @override
+  String get settingsSwipeEditTowardStart =>
+      'Swipe left to edit, right to delete';
+
+  @override
+  String get settingsConfirmDeleteTitle => 'Ask before deleting';
+
+  @override
+  String get deleteNoteQuestion => 'Delete this note?';
+
+  @override
+  String get deleteNoteButton => 'Delete';
+
+  @override
+  String get settingsEnterSendsTitle => 'Enter key saves the note';
+
+  @override
+  String get settingsEnterSendsSubtitle => 'When off, Enter starts a new line';
+
+  @override
+  String get settingsTextSizeTitle => 'Text size';
+
+  @override
+  String get settingsTextSizeSmall => 'Small';
+
+  @override
+  String get settingsTextSizeNormal => 'Default';
+
+  @override
+  String get settingsTextSizeLarge => 'Large';
+
+  @override
+  String get settingsTextSizeLargest => 'Largest';
+
+  @override
+  String get settingsCompactListTitle => 'Compact list';
+
+  @override
+  String get settingsCompactListSubtitle => 'Less space between notes';
 }

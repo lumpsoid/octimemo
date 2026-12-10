@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:octimemo/models/note.dart';
 import 'package:octimemo/notes_overview/notes_overview.dart';
+import 'package:octimemo/settings/settings.dart';
 
 import '../../helpers/fakes.dart';
 import '../../helpers/helpers.dart';
@@ -16,7 +17,7 @@ void main() {
   testWidgets('shows the notes from Deps.current', (tester) async {
     useFakeDeps(notes: FakeNotesStore([note]));
 
-    await tester.pumpApp(const NotesOverviewScreen());
+    await tester.pumpApp(overviewScreen());
     await tester.pumpAndSettle();
 
     expect(find.text('stored note'), findsOneWidget);
@@ -26,7 +27,7 @@ void main() {
       (tester) async {
     useFakeDeps(notes: FakeNotesStore());
 
-    await tester.pumpApp(const NotesOverviewScreen());
+    await tester.pumpApp(overviewScreen());
     await tester.pumpAndSettle();
 
     expect(find.text('No notes'), findsOneWidget);
@@ -37,10 +38,10 @@ void main() {
       (tester) async {
     useFakeDeps(notes: FakeNotesStore([note]));
 
-    await tester.pumpApp(const NotesOverviewScreen());
+    await tester.pumpApp(overviewScreen());
     await tester.pumpAndSettle();
     await tester.pumpApp(const SizedBox());
-    await tester.pumpApp(const NotesOverviewScreen());
+    await tester.pumpApp(overviewScreen());
     await tester.pumpAndSettle();
 
     expect(find.text('stored note'), findsOneWidget);
@@ -50,7 +51,7 @@ void main() {
     final store = FakeNotesStore();
     final deps = useFakeDeps(notes: store);
 
-    await tester.pumpApp(const NotesOverviewScreen());
+    await tester.pumpApp(overviewScreen());
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField), 'hello');
     await tester.tap(find.byIcon(Icons.send));
@@ -67,7 +68,7 @@ void main() {
     final store = FakeNotesStore([note]);
     useFakeDeps(notes: store);
 
-    await tester.pumpApp(const NotesOverviewScreen());
+    await tester.pumpApp(overviewScreen());
     await tester.pumpAndSettle();
     await tester.drag(find.text('stored note'), const Offset(-500, 0));
     await tester.pumpAndSettle();
@@ -87,7 +88,7 @@ void main() {
       (tester) async {
     useFakeDeps(notes: FakeNotesStore([note]));
 
-    await tester.pumpApp(const NotesOverviewScreen());
+    await tester.pumpApp(overviewScreen());
     await tester.pumpAndSettle();
     await tester.drag(find.text('stored note'), const Offset(500, 0));
     await tester.pumpAndSettle();
@@ -101,7 +102,7 @@ void main() {
     final store = FakeNotesStore([note]);
     useFakeDeps(notes: store);
 
-    await tester.pumpApp(const NotesOverviewScreen());
+    await tester.pumpApp(overviewScreen());
     await tester.pumpAndSettle();
     await tester.fling(find.text('stored note'), const Offset(-80, 0), 3000);
     await tester.pumpAndSettle();
@@ -115,7 +116,7 @@ void main() {
       (tester) async {
     useFakeDeps(notes: FakeNotesStore([note]));
 
-    await tester.pumpApp(const NotesOverviewScreen());
+    await tester.pumpApp(overviewScreen());
     await tester.pumpAndSettle();
     await tester.fling(find.text('stored note'), const Offset(80, 0), 3000);
     await tester.pumpAndSettle();
@@ -129,7 +130,7 @@ void main() {
     final store = FakeNotesStore([note]);
     useFakeDeps(notes: store);
 
-    await tester.pumpApp(const NotesOverviewScreen());
+    await tester.pumpApp(overviewScreen());
     await tester.pumpAndSettle();
     await tester.fling(find.text('stored note'), const Offset(-500, 0), 3000);
     await tester.pumpAndSettle();
@@ -155,7 +156,7 @@ void main() {
     );
     useFakeDeps(notes: FakeNotesStore([note]));
 
-    await tester.pumpApp(const NotesOverviewScreen());
+    await tester.pumpApp(overviewScreen());
     await tester.pumpAndSettle();
     await tester.drag(find.text('stored note'), const Offset(-500, 0));
     await tester.pumpAndSettle();
@@ -172,7 +173,7 @@ void main() {
       ]),
     );
 
-    await tester.pumpApp(const NotesOverviewScreen());
+    await tester.pumpApp(overviewScreen());
     await tester.pumpAndSettle();
     await tester.tap(find.byIcon(Icons.search));
     await tester.pumpAndSettle();
@@ -186,7 +187,7 @@ void main() {
   testWidgets('sending an empty input says so', (tester) async {
     useFakeDeps();
 
-    await tester.pumpApp(const NotesOverviewScreen());
+    await tester.pumpApp(overviewScreen());
     await tester.pumpAndSettle();
     await tester.tap(find.byIcon(Icons.send));
     await tester.pump();
@@ -219,7 +220,7 @@ void main() {
       store.holdOlder = release.future;
       useFakeDeps(notes: store);
 
-      await tester.pumpApp(const NotesOverviewScreen());
+      await tester.pumpApp(overviewScreen());
       // The row's spinner never settles; pump instead.
       await tester.pump();
       await tester.pump();
@@ -238,7 +239,7 @@ void main() {
       final store = FakeNotesStore(many)..failOlder = true;
       useFakeDeps(notes: store);
 
-      await tester.pumpApp(const NotesOverviewScreen());
+      await tester.pumpApp(overviewScreen());
       await tester.pumpAndSettle();
       await searchForNothing(tester);
       const failed = "Couldn't load older notes. Tap to retry.";
@@ -250,5 +251,162 @@ void main() {
       expect(find.text(failed), findsNothing);
       expect(find.text('No matching notes'), findsOneWidget);
     });
+  });
+
+  testWidgets('the options sheet opens the settings', (tester) async {
+    useFakeDeps();
+
+    await tester.pumpApp(overviewScreen());
+    await tester.pumpAndSettle();
+    await tester.tap(find.byIcon(Icons.menu));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Settings'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Theme'), findsOneWidget);
+  });
+
+  testWidgets('dates read in the chosen style', (tester) async {
+    final created = DateTime(2026, 12, 10, 7, 5);
+    final micros = created.microsecondsSinceEpoch;
+    useFakeDeps(
+      notes: FakeNotesStore([
+        Note(id: micros, body: 'b', dateCreated: micros, dateModified: micros),
+      ]),
+      now: created.add(const Duration(hours: 2)),
+    );
+
+    await tester.pumpApp(overviewScreen());
+    await tester.pumpAndSettle();
+    expect(find.text('2026-12-10 07:05'), findsOneWidget);
+
+    await tester.pumpApp(
+      overviewScreen(const Settings(dateStyle: DateStyle.relative)),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('2 h ago'), findsOneWidget);
+  });
+
+  group('with the swipe directions swapped', () {
+    const swapped = Settings(swipe: SwipeLayout.editTowardStart);
+
+    testWidgets('swipe left edits', (tester) async {
+      final store = FakeNotesStore([note]);
+      useFakeDeps(notes: store);
+
+      await tester.pumpApp(overviewScreen(swapped));
+      await tester.pumpAndSettle();
+      await tester.drag(find.text('stored note'), const Offset(-500, 0));
+      await tester.pumpAndSettle();
+
+      final field = tester.widget<TextField>(find.byType(TextField).first);
+      expect(field.controller!.text, 'stored note');
+      expect(store.stored, [note]);
+    });
+
+    testWidgets('swipe right deletes', (tester) async {
+      final store = FakeNotesStore([note]);
+      useFakeDeps(notes: store);
+
+      await tester.pumpApp(overviewScreen(swapped));
+      await tester.pumpAndSettle();
+      await tester.drag(find.text('stored note'), const Offset(500, 0));
+      await tester.pumpAndSettle();
+
+      expect(store.stored, isEmpty);
+      expect(find.text('Note deleted'), findsOneWidget);
+    });
+  });
+
+  group('asking before delete', () {
+    const asking = Settings(confirmDelete: true);
+
+    Future<void> swipeToDelete(WidgetTester tester) async {
+      await tester.pumpApp(overviewScreen(asking));
+      await tester.pumpAndSettle();
+      await tester.drag(find.text('stored note'), const Offset(-500, 0));
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('cancel keeps the note', (tester) async {
+      final store = FakeNotesStore([note]);
+      useFakeDeps(notes: store);
+
+      await swipeToDelete(tester);
+      expect(find.text('Delete this note?'), findsOneWidget);
+      await tester.tap(find.text('Cancel'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('stored note'), findsOneWidget);
+      expect(store.stored, [note]);
+    });
+
+    testWidgets('delete deletes', (tester) async {
+      final store = FakeNotesStore([note]);
+      useFakeDeps(notes: store);
+
+      await swipeToDelete(tester);
+      await tester.tap(find.text('Delete'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('stored note'), findsNothing);
+      expect(store.stored, isEmpty);
+    });
+  });
+
+  testWidgets('Enter saves the note when set to', (tester) async {
+    final store = FakeNotesStore();
+    final deps = useFakeDeps(notes: store);
+
+    await tester.pumpApp(overviewScreen(const Settings(enterSends: true)));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'hello');
+    await tester.testTextInput.receiveAction(TextInputAction.send);
+    await tester.pumpAndSettle();
+
+    expect(store.stored, [Note.create(body: 'hello', now: deps.now())]);
+    final field = tester.widget<TextField>(find.byType(TextField));
+    expect(field.controller!.text, isEmpty);
+    expect(field.focusNode!.hasFocus, isTrue);
+  });
+
+  testWidgets('Enter starts a new line by default', (tester) async {
+    useFakeDeps();
+
+    await tester.pumpApp(overviewScreen());
+    await tester.pumpAndSettle();
+
+    final field = tester.widget<TextField>(find.byType(TextField));
+    expect(field.textInputAction, TextInputAction.newline);
+    expect(field.keyboardType, TextInputType.multiline);
+  });
+
+  testWidgets('text size scales the notes on top of the phone setting',
+      (tester) async {
+    useFakeDeps(notes: FakeNotesStore([note]));
+    tester.platformDispatcher.textScaleFactorTestValue = 2;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+
+    await tester
+        .pumpApp(overviewScreen(const Settings(textSize: TextSize.largest)));
+    await tester.pumpAndSettle();
+
+    final scaler = MediaQuery.textScalerOf(
+      tester.element(find.text('stored note')),
+    );
+    expect(scaler.scale(10), closeTo(26, 0.001));
+  });
+
+  testWidgets('a compact list puts the notes closer', (tester) async {
+    useFakeDeps(notes: FakeNotesStore([note]));
+    double height() => tester.getSize(find.byType(NoteCard)).height;
+
+    await tester.pumpApp(overviewScreen());
+    await tester.pumpAndSettle();
+    final comfortable = height();
+    await tester.pumpApp(overviewScreen(const Settings(compactList: true)));
+    await tester.pumpAndSettle();
+
+    expect(height(), comfortable - 14);
   });
 }

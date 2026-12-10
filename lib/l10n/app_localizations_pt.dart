@@ -124,4 +124,118 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get transferDoneButton => 'Concluído';
+
+  @override
+  String get overviewSettingsOptionText => 'Configurações';
+
+  @override
+  String get settingsTitle => 'Configurações';
+
+  @override
+  String get settingsAppearanceSection => 'Aparência';
+
+  @override
+  String get settingsThemeTitle => 'Tema';
+
+  @override
+  String get settingsThemeSystem => 'Padrão do sistema';
+
+  @override
+  String get settingsThemeLight => 'Claro';
+
+  @override
+  String get settingsThemeDark => 'Escuro';
+
+  @override
+  String get settingsThemeBlack => 'Preto';
+
+  @override
+  String get settingsSaveFailedText => 'Não foi possível salvar a configuração';
+
+  @override
+  String get settingsLanguageTitle => 'Idioma';
+
+  @override
+  String get settingsLanguageSystem => 'Idioma do sistema';
+
+  @override
+  String get settingsNotesSection => 'Notas';
+
+  @override
+  String get settingsDateTitle => 'Formato de data';
+
+  @override
+  String get settingsDateIso => 'ISO';
+
+  @override
+  String get settingsDateRegional => 'Regional';
+
+  @override
+  String get settingsDateRelative => 'Relativo';
+
+  @override
+  String get dateJustNow => 'agora mesmo';
+
+  @override
+  String dateMinutesAgo(int count) {
+    return 'há $count min';
+  }
+
+  @override
+  String dateHoursAgo(int count) {
+    return 'há $count h';
+  }
+
+  @override
+  String dateDaysAgo(int count) {
+    return 'há $count d';
+  }
+
+  @override
+  String get settingsSwipeTitle => 'Ações de deslizar';
+
+  @override
+  String get settingsSwipeEditTowardEnd =>
+      'Deslize para a direita para editar e para a esquerda para excluir';
+
+  @override
+  String get settingsSwipeEditTowardStart =>
+      'Deslize para a esquerda para editar e para a direita para excluir';
+
+  @override
+  String get settingsConfirmDeleteTitle => 'Perguntar antes de excluir';
+
+  @override
+  String get deleteNoteQuestion => 'Excluir esta nota?';
+
+  @override
+  String get deleteNoteButton => 'Excluir';
+
+  @override
+  String get settingsEnterSendsTitle => 'A tecla Enter salva a nota';
+
+  @override
+  String get settingsEnterSendsSubtitle =>
+      'Desativado, Enter começa uma nova linha';
+
+  @override
+  String get settingsTextSizeTitle => 'Tamanho do texto';
+
+  @override
+  String get settingsTextSizeSmall => 'Pequeno';
+
+  @override
+  String get settingsTextSizeNormal => 'Padrão';
+
+  @override
+  String get settingsTextSizeLarge => 'Grande';
+
+  @override
+  String get settingsTextSizeLargest => 'Muito grande';
+
+  @override
+  String get settingsCompactListTitle => 'Lista compacta';
+
+  @override
+  String get settingsCompactListSubtitle => 'Menos espaço entre as notas';
 }

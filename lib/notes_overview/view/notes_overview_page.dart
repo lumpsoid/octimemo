@@ -1,18 +1,23 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:octimemo/common/selected_builder.dart';
 import 'package:octimemo/deps.dart';
 import 'package:octimemo/l10n/l10n.dart';
 import 'package:octimemo/notes_overview/notes_overview.dart';
 import 'package:octimemo/notes_overview/widgets/action_row.dart';
+import 'package:octimemo/settings/settings.dart';
 
 /// Shows an [OverviewOutcome] to the user. Widgets call it with whatever a
 /// controller method returned.
 typedef ReportOutcome = void Function(OverviewOutcome outcome);
 
 class NotesOverviewScreen extends StatefulWidget {
-  const NotesOverviewScreen({super.key});
+  const NotesOverviewScreen({required this.settings, super.key});
+
+  /// The app's settings: what the notes look like, and the settings page.
+  final SettingsController settings;
 
   @override
   State<NotesOverviewScreen> createState() => _NotesOverviewScreenState();
@@ -20,11 +25,13 @@ class NotesOverviewScreen extends StatefulWidget {
 
 class _NotesOverviewScreenState extends State<NotesOverviewScreen> {
   late final OverviewController controller;
+  late final DateTime Function() _now;
 
   @override
   void initState() {
     super.initState();
     final deps = Deps.current;
+    _now = deps.now;
     controller = OverviewController(
       notes: deps.notes,
       copyText: deps.copyText,
@@ -90,6 +97,18 @@ class _NotesOverviewScreenState extends State<NotesOverviewScreen> {
     );
   }
 
+  /// Closes the options sheet and opens the settings page.
+  void _openSettings(BuildContext sheetContext) {
+    Navigator.pop(sheetContext);
+    unawaited(
+      Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (_) => SettingsPage(settings: widget.settings, now: _now),
+        ),
+      ),
+    );
+  }
+
   void _showOptionsBottomSheet() {
     final l10n = context.l10n;
 
@@ -112,6 +131,11 @@ class _NotesOverviewScreenState extends State<NotesOverviewScreen> {
                 leading: const Icon(Icons.upload),
                 title: Text(l10n.overviewExportOptionText),
                 onTap: () => _openTransfer(sheetContext, TransferKind.export),
+              ),
+              ListTile(
+                leading: const Icon(Icons.settings_outlined),
+                title: Text(l10n.overviewSettingsOptionText),
+                onTap: () => _openSettings(sheetContext),
               ),
             ],
           ),
@@ -164,7 +188,15 @@ class _NotesOverviewScreenState extends State<NotesOverviewScreen> {
         Expanded(
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 6),
-            child: NotesList(controller: controller, report: _report),
+            child: _SizedText(
+              settings: widget.settings.state,
+              child: NotesList(
+                controller: controller,
+                settings: widget.settings.state,
+                now: _now,
+                report: _report,
+              ),
+            ),
           ),
         ),
         Container(
@@ -178,7 +210,14 @@ class _NotesOverviewScreenState extends State<NotesOverviewScreen> {
             ),
           ),
         ),
-        GlobalInputField(controller: controller, report: _report),
+        _SizedText(
+          settings: widget.settings.state,
+          child: GlobalInputField(
+            controller: controller,
+            settings: widget.settings.state,
+            report: _report,
+          ),
+        ),
         DecoratedBox(
           decoration: BoxDecoration(
             color: ColorScheme.of(context).surfaceContainerLow,
@@ -194,6 +233,30 @@ class _NotesOverviewScreenState extends State<NotesOverviewScreen> {
           ),
         ),
       ],
+    );
+  }
+}
+
+/// Scales the text in [child] by the text size setting, on top of the
+/// phone's own.
+class _SizedText extends StatelessWidget {
+  const _SizedText({required this.settings, required this.child});
+
+  final ValueListenable<Settings> settings;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return SelectedBuilder<Settings, TextSize>(
+      valueListenable: settings,
+      selector: (settings) => settings.textSize,
+      builder: (context, size, child) => MediaQuery(
+        data: MediaQuery.of(context).copyWith(
+          textScaler: size.scale(MediaQuery.textScalerOf(context)),
+        ),
+        child: child!,
+      ),
+      child: child,
     );
   }
 }

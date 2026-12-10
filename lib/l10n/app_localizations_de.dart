@@ -124,4 +124,119 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get transferDoneButton => 'Fertig';
+
+  @override
+  String get overviewSettingsOptionText => 'Einstellungen';
+
+  @override
+  String get settingsTitle => 'Einstellungen';
+
+  @override
+  String get settingsAppearanceSection => 'Darstellung';
+
+  @override
+  String get settingsThemeTitle => 'Design';
+
+  @override
+  String get settingsThemeSystem => 'Systemstandard';
+
+  @override
+  String get settingsThemeLight => 'Hell';
+
+  @override
+  String get settingsThemeDark => 'Dunkel';
+
+  @override
+  String get settingsThemeBlack => 'Schwarz';
+
+  @override
+  String get settingsSaveFailedText =>
+      'Die Einstellung konnte nicht gespeichert werden';
+
+  @override
+  String get settingsLanguageTitle => 'Sprache';
+
+  @override
+  String get settingsLanguageSystem => 'Systemsprache';
+
+  @override
+  String get settingsNotesSection => 'Notizen';
+
+  @override
+  String get settingsDateTitle => 'Datumsformat';
+
+  @override
+  String get settingsDateIso => 'ISO';
+
+  @override
+  String get settingsDateRegional => 'Regional';
+
+  @override
+  String get settingsDateRelative => 'Relativ';
+
+  @override
+  String get dateJustNow => 'gerade eben';
+
+  @override
+  String dateMinutesAgo(int count) {
+    return 'vor $count Min.';
+  }
+
+  @override
+  String dateHoursAgo(int count) {
+    return 'vor $count Std.';
+  }
+
+  @override
+  String dateDaysAgo(int count) {
+    return 'vor $count T.';
+  }
+
+  @override
+  String get settingsSwipeTitle => 'Wischgesten';
+
+  @override
+  String get settingsSwipeEditTowardEnd =>
+      'Nach rechts wischen zum Bearbeiten, nach links zum Löschen';
+
+  @override
+  String get settingsSwipeEditTowardStart =>
+      'Nach links wischen zum Bearbeiten, nach rechts zum Löschen';
+
+  @override
+  String get settingsConfirmDeleteTitle => 'Vor dem Löschen fragen';
+
+  @override
+  String get deleteNoteQuestion => 'Diese Notiz löschen?';
+
+  @override
+  String get deleteNoteButton => 'Löschen';
+
+  @override
+  String get settingsEnterSendsTitle => 'Eingabetaste speichert die Notiz';
+
+  @override
+  String get settingsEnterSendsSubtitle =>
+      'Wenn aus, beginnt die Eingabetaste eine neue Zeile';
+
+  @override
+  String get settingsTextSizeTitle => 'Textgröße';
+
+  @override
+  String get settingsTextSizeSmall => 'Klein';
+
+  @override
+  String get settingsTextSizeNormal => 'Standard';
+
+  @override
+  String get settingsTextSizeLarge => 'Groß';
+
+  @override
+  String get settingsTextSizeLargest => 'Sehr groß';
+
+  @override
+  String get settingsCompactListTitle => 'Kompakte Liste';
+
+  @override
+  String get settingsCompactListSubtitle => 'Weniger Abstand zwischen Notizen';
 }

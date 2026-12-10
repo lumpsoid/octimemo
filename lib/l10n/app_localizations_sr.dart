@@ -124,4 +124,118 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get transferDoneButton => 'Готово';
+
+  @override
+  String get overviewSettingsOptionText => 'Подешавања';
+
+  @override
+  String get settingsTitle => 'Подешавања';
+
+  @override
+  String get settingsAppearanceSection => 'Изглед';
+
+  @override
+  String get settingsThemeTitle => 'Тема';
+
+  @override
+  String get settingsThemeSystem => 'Као у систему';
+
+  @override
+  String get settingsThemeLight => 'Светла';
+
+  @override
+  String get settingsThemeDark => 'Тамна';
+
+  @override
+  String get settingsThemeBlack => 'Црна';
+
+  @override
+  String get settingsSaveFailedText => 'Подешавање није сачувано';
+
+  @override
+  String get settingsLanguageTitle => 'Језик';
+
+  @override
+  String get settingsLanguageSystem => 'Језик система';
+
+  @override
+  String get settingsNotesSection => 'Белешке';
+
+  @override
+  String get settingsDateTitle => 'Формат датума';
+
+  @override
+  String get settingsDateIso => 'ISO';
+
+  @override
+  String get settingsDateRegional => 'Регионални';
+
+  @override
+  String get settingsDateRelative => 'Релативни';
+
+  @override
+  String get dateJustNow => 'управо';
+
+  @override
+  String dateMinutesAgo(int count) {
+    return 'пре $count мин';
+  }
+
+  @override
+  String dateHoursAgo(int count) {
+    return 'пре $count ч';
+  }
+
+  @override
+  String dateDaysAgo(int count) {
+    return 'пре $count д';
+  }
+
+  @override
+  String get settingsSwipeTitle => 'Радње превлачења';
+
+  @override
+  String get settingsSwipeEditTowardEnd =>
+      'Превуци удесно за измену, улево за брисање';
+
+  @override
+  String get settingsSwipeEditTowardStart =>
+      'Превуци улево за измену, удесно за брисање';
+
+  @override
+  String get settingsConfirmDeleteTitle => 'Питај пре брисања';
+
+  @override
+  String get deleteNoteQuestion => 'Обрисати ову белешку?';
+
+  @override
+  String get deleteNoteButton => 'Обриши';
+
+  @override
+  String get settingsEnterSendsTitle => 'Тастер Enter чува белешку';
+
+  @override
+  String get settingsEnterSendsSubtitle =>
+      'Када је искључено, Enter почиње нови ред';
+
+  @override
+  String get settingsTextSizeTitle => 'Величина текста';
+
+  @override
+  String get settingsTextSizeSmall => 'Мала';
+
+  @override
+  String get settingsTextSizeNormal => 'Подразумевана';
+
+  @override
+  String get settingsTextSizeLarge => 'Велика';
+
+  @override
+  String get settingsTextSizeLargest => 'Највећа';
+
+  @override
+  String get settingsCompactListTitle => 'Збијена листа';
+
+  @override
+  String get settingsCompactListSubtitle => 'Мање простора између белешки';
 }

@@ -123,4 +123,117 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get transferDoneButton => 'Fatto';
+
+  @override
+  String get overviewSettingsOptionText => 'Impostazioni';
+
+  @override
+  String get settingsTitle => 'Impostazioni';
+
+  @override
+  String get settingsAppearanceSection => 'Aspetto';
+
+  @override
+  String get settingsThemeTitle => 'Tema';
+
+  @override
+  String get settingsThemeSystem => 'Predefinito di sistema';
+
+  @override
+  String get settingsThemeLight => 'Chiaro';
+
+  @override
+  String get settingsThemeDark => 'Scuro';
+
+  @override
+  String get settingsThemeBlack => 'Nero';
+
+  @override
+  String get settingsSaveFailedText => 'Impossibile salvare l\'impostazione';
+
+  @override
+  String get settingsLanguageTitle => 'Lingua';
+
+  @override
+  String get settingsLanguageSystem => 'Lingua di sistema';
+
+  @override
+  String get settingsNotesSection => 'Note';
+
+  @override
+  String get settingsDateTitle => 'Formato data';
+
+  @override
+  String get settingsDateIso => 'ISO';
+
+  @override
+  String get settingsDateRegional => 'Regionale';
+
+  @override
+  String get settingsDateRelative => 'Relativo';
+
+  @override
+  String get dateJustNow => 'proprio ora';
+
+  @override
+  String dateMinutesAgo(int count) {
+    return '$count min fa';
+  }
+
+  @override
+  String dateHoursAgo(int count) {
+    return '$count h fa';
+  }
+
+  @override
+  String dateDaysAgo(int count) {
+    return '$count g fa';
+  }
+
+  @override
+  String get settingsSwipeTitle => 'Azioni di scorrimento';
+
+  @override
+  String get settingsSwipeEditTowardEnd =>
+      'Scorri a destra per modificare, a sinistra per eliminare';
+
+  @override
+  String get settingsSwipeEditTowardStart =>
+      'Scorri a sinistra per modificare, a destra per eliminare';
+
+  @override
+  String get settingsConfirmDeleteTitle => 'Chiedi prima di eliminare';
+
+  @override
+  String get deleteNoteQuestion => 'Eliminare questa nota?';
+
+  @override
+  String get deleteNoteButton => 'Elimina';
+
+  @override
+  String get settingsEnterSendsTitle => 'Il tasto Invio salva la nota';
+
+  @override
+  String get settingsEnterSendsSubtitle => 'Se disattivato, Invio va a capo';
+
+  @override
+  String get settingsTextSizeTitle => 'Dimensione del testo';
+
+  @override
+  String get settingsTextSizeSmall => 'Piccola';
+
+  @override
+  String get settingsTextSizeNormal => 'Predefinita';
+
+  @override
+  String get settingsTextSizeLarge => 'Grande';
+
+  @override
+  String get settingsTextSizeLargest => 'Molto grande';
+
+  @override
+  String get settingsCompactListTitle => 'Elenco compatto';
+
+  @override
+  String get settingsCompactListSubtitle => 'Meno spazio tra le note';
 }

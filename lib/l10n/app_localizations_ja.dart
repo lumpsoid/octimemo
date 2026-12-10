@@ -117,4 +117,115 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get transferDoneButton => '完了';
+
+  @override
+  String get overviewSettingsOptionText => '設定';
+
+  @override
+  String get settingsTitle => '設定';
+
+  @override
+  String get settingsAppearanceSection => '表示';
+
+  @override
+  String get settingsThemeTitle => 'テーマ';
+
+  @override
+  String get settingsThemeSystem => 'システムに従う';
+
+  @override
+  String get settingsThemeLight => 'ライト';
+
+  @override
+  String get settingsThemeDark => 'ダーク';
+
+  @override
+  String get settingsThemeBlack => 'ブラック';
+
+  @override
+  String get settingsSaveFailedText => '設定を保存できませんでした';
+
+  @override
+  String get settingsLanguageTitle => '言語';
+
+  @override
+  String get settingsLanguageSystem => 'システムの言語';
+
+  @override
+  String get settingsNotesSection => 'メモ';
+
+  @override
+  String get settingsDateTitle => '日付の形式';
+
+  @override
+  String get settingsDateIso => 'ISO';
+
+  @override
+  String get settingsDateRegional => '地域の形式';
+
+  @override
+  String get settingsDateRelative => '相対';
+
+  @override
+  String get dateJustNow => 'たった今';
+
+  @override
+  String dateMinutesAgo(int count) {
+    return '$count分前';
+  }
+
+  @override
+  String dateHoursAgo(int count) {
+    return '$count時間前';
+  }
+
+  @override
+  String dateDaysAgo(int count) {
+    return '$count日前';
+  }
+
+  @override
+  String get settingsSwipeTitle => 'スワイプ操作';
+
+  @override
+  String get settingsSwipeEditTowardEnd => '右にスワイプで編集、左で削除';
+
+  @override
+  String get settingsSwipeEditTowardStart => '左にスワイプで編集、右で削除';
+
+  @override
+  String get settingsConfirmDeleteTitle => '削除前に確認する';
+
+  @override
+  String get deleteNoteQuestion => 'このメモを削除しますか？';
+
+  @override
+  String get deleteNoteButton => '削除';
+
+  @override
+  String get settingsEnterSendsTitle => 'Enter キーでメモを保存';
+
+  @override
+  String get settingsEnterSendsSubtitle => 'オフのときは Enter で改行します';
+
+  @override
+  String get settingsTextSizeTitle => '文字サイズ';
+
+  @override
+  String get settingsTextSizeSmall => '小';
+
+  @override
+  String get settingsTextSizeNormal => '標準';
+
+  @override
+  String get settingsTextSizeLarge => '大';
+
+  @override
+  String get settingsTextSizeLargest => '特大';
+
+  @override
+  String get settingsCompactListTitle => 'コンパクト表示';
+
+  @override
+  String get settingsCompactListSubtitle => 'メモの間隔を狭くします';
 }

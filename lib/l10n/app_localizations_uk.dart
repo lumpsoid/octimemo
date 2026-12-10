@@ -124,4 +124,118 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get transferDoneButton => 'Готово';
+
+  @override
+  String get overviewSettingsOptionText => 'Налаштування';
+
+  @override
+  String get settingsTitle => 'Налаштування';
+
+  @override
+  String get settingsAppearanceSection => 'Вигляд';
+
+  @override
+  String get settingsThemeTitle => 'Тема';
+
+  @override
+  String get settingsThemeSystem => 'Як у системі';
+
+  @override
+  String get settingsThemeLight => 'Світла';
+
+  @override
+  String get settingsThemeDark => 'Темна';
+
+  @override
+  String get settingsThemeBlack => 'Чорна';
+
+  @override
+  String get settingsSaveFailedText => 'Не вдалося зберегти налаштування';
+
+  @override
+  String get settingsLanguageTitle => 'Мова';
+
+  @override
+  String get settingsLanguageSystem => 'Мова системи';
+
+  @override
+  String get settingsNotesSection => 'Нотатки';
+
+  @override
+  String get settingsDateTitle => 'Формат дати';
+
+  @override
+  String get settingsDateIso => 'ISO';
+
+  @override
+  String get settingsDateRegional => 'Регіональний';
+
+  @override
+  String get settingsDateRelative => 'Відносний';
+
+  @override
+  String get dateJustNow => 'щойно';
+
+  @override
+  String dateMinutesAgo(int count) {
+    return '$count хв тому';
+  }
+
+  @override
+  String dateHoursAgo(int count) {
+    return '$count год тому';
+  }
+
+  @override
+  String dateDaysAgo(int count) {
+    return '$count дн тому';
+  }
+
+  @override
+  String get settingsSwipeTitle => 'Дії при гортанні';
+
+  @override
+  String get settingsSwipeEditTowardEnd =>
+      'Праворуч — змінити, ліворуч — видалити';
+
+  @override
+  String get settingsSwipeEditTowardStart =>
+      'Ліворуч — змінити, праворуч — видалити';
+
+  @override
+  String get settingsConfirmDeleteTitle => 'Питати перед видаленням';
+
+  @override
+  String get deleteNoteQuestion => 'Видалити цю нотатку?';
+
+  @override
+  String get deleteNoteButton => 'Видалити';
+
+  @override
+  String get settingsEnterSendsTitle => 'Enter зберігає нотатку';
+
+  @override
+  String get settingsEnterSendsSubtitle =>
+      'Якщо вимкнено, Enter починає новий рядок';
+
+  @override
+  String get settingsTextSizeTitle => 'Розмір тексту';
+
+  @override
+  String get settingsTextSizeSmall => 'Дрібний';
+
+  @override
+  String get settingsTextSizeNormal => 'Звичайний';
+
+  @override
+  String get settingsTextSizeLarge => 'Великий';
+
+  @override
+  String get settingsTextSizeLargest => 'Найбільший';
+
+  @override
+  String get settingsCompactListTitle => 'Компактний список';
+
+  @override
+  String get settingsCompactListSubtitle => 'Менше місця між нотатками';
 }

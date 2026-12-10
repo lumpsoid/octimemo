@@ -115,4 +115,115 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get transferDoneButton => '完成';
+
+  @override
+  String get overviewSettingsOptionText => '设置';
+
+  @override
+  String get settingsTitle => '设置';
+
+  @override
+  String get settingsAppearanceSection => '外观';
+
+  @override
+  String get settingsThemeTitle => '主题';
+
+  @override
+  String get settingsThemeSystem => '跟随系统';
+
+  @override
+  String get settingsThemeLight => '浅色';
+
+  @override
+  String get settingsThemeDark => '深色';
+
+  @override
+  String get settingsThemeBlack => '纯黑';
+
+  @override
+  String get settingsSaveFailedText => '无法保存设置';
+
+  @override
+  String get settingsLanguageTitle => '语言';
+
+  @override
+  String get settingsLanguageSystem => '跟随系统';
+
+  @override
+  String get settingsNotesSection => '笔记';
+
+  @override
+  String get settingsDateTitle => '日期格式';
+
+  @override
+  String get settingsDateIso => 'ISO';
+
+  @override
+  String get settingsDateRegional => '地区格式';
+
+  @override
+  String get settingsDateRelative => '相对时间';
+
+  @override
+  String get dateJustNow => '刚刚';
+
+  @override
+  String dateMinutesAgo(int count) {
+    return '$count分钟前';
+  }
+
+  @override
+  String dateHoursAgo(int count) {
+    return '$count小时前';
+  }
+
+  @override
+  String dateDaysAgo(int count) {
+    return '$count天前';
+  }
+
+  @override
+  String get settingsSwipeTitle => '滑动操作';
+
+  @override
+  String get settingsSwipeEditTowardEnd => '右滑编辑，左滑删除';
+
+  @override
+  String get settingsSwipeEditTowardStart => '左滑编辑，右滑删除';
+
+  @override
+  String get settingsConfirmDeleteTitle => '删除前确认';
+
+  @override
+  String get deleteNoteQuestion => '删除这条笔记？';
+
+  @override
+  String get deleteNoteButton => '删除';
+
+  @override
+  String get settingsEnterSendsTitle => '按回车键保存笔记';
+
+  @override
+  String get settingsEnterSendsSubtitle => '关闭时，回车键换行';
+
+  @override
+  String get settingsTextSizeTitle => '文字大小';
+
+  @override
+  String get settingsTextSizeSmall => '小';
+
+  @override
+  String get settingsTextSizeNormal => '默认';
+
+  @override
+  String get settingsTextSizeLarge => '大';
+
+  @override
+  String get settingsTextSizeLargest => '特大';
+
+  @override
+  String get settingsCompactListTitle => '紧凑列表';
+
+  @override
+  String get settingsCompactListSubtitle => '减小笔记间距';
 }

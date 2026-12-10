@@ -339,6 +339,216 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Done'**
   String get transferDoneButton;
+
+  /// No description provided for @overviewSettingsOptionText.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get overviewSettingsOptionText;
+
+  /// No description provided for @settingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settingsTitle;
+
+  /// No description provided for @settingsAppearanceSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get settingsAppearanceSection;
+
+  /// No description provided for @settingsThemeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme'**
+  String get settingsThemeTitle;
+
+  /// No description provided for @settingsThemeSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'System default'**
+  String get settingsThemeSystem;
+
+  /// No description provided for @settingsThemeLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get settingsThemeLight;
+
+  /// No description provided for @settingsThemeDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get settingsThemeDark;
+
+  /// No description provided for @settingsThemeBlack.
+  ///
+  /// In en, this message translates to:
+  /// **'Black'**
+  String get settingsThemeBlack;
+
+  /// No description provided for @settingsSaveFailedText.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save the setting'**
+  String get settingsSaveFailedText;
+
+  /// No description provided for @settingsLanguageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get settingsLanguageTitle;
+
+  /// No description provided for @settingsLanguageSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'System default'**
+  String get settingsLanguageSystem;
+
+  /// No description provided for @settingsNotesSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get settingsNotesSection;
+
+  /// No description provided for @settingsDateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Date format'**
+  String get settingsDateTitle;
+
+  /// No description provided for @settingsDateIso.
+  ///
+  /// In en, this message translates to:
+  /// **'ISO'**
+  String get settingsDateIso;
+
+  /// No description provided for @settingsDateRegional.
+  ///
+  /// In en, this message translates to:
+  /// **'Regional'**
+  String get settingsDateRegional;
+
+  /// No description provided for @settingsDateRelative.
+  ///
+  /// In en, this message translates to:
+  /// **'Relative'**
+  String get settingsDateRelative;
+
+  /// No description provided for @dateJustNow.
+  ///
+  /// In en, this message translates to:
+  /// **'just now'**
+  String get dateJustNow;
+
+  /// A note's date, minutes ago; abbreviated so no plural forms are needed
+  ///
+  /// In en, this message translates to:
+  /// **'{count} min ago'**
+  String dateMinutesAgo(int count);
+
+  /// A note's date, hours ago; abbreviated so no plural forms are needed
+  ///
+  /// In en, this message translates to:
+  /// **'{count} h ago'**
+  String dateHoursAgo(int count);
+
+  /// A note's date, days ago; abbreviated so no plural forms are needed
+  ///
+  /// In en, this message translates to:
+  /// **'{count} d ago'**
+  String dateDaysAgo(int count);
+
+  /// No description provided for @settingsSwipeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Swipe actions'**
+  String get settingsSwipeTitle;
+
+  /// Swipe layout where swiping toward the end of the line edits. Name the physical directions as the language's script runs: right/left in left-to-right languages, left/right in right-to-left ones
+  ///
+  /// In en, this message translates to:
+  /// **'Swipe right to edit, left to delete'**
+  String get settingsSwipeEditTowardEnd;
+
+  /// Swipe layout where swiping toward the start of the line edits; the mirror of settingsSwipeEditTowardEnd
+  ///
+  /// In en, this message translates to:
+  /// **'Swipe left to edit, right to delete'**
+  String get settingsSwipeEditTowardStart;
+
+  /// No description provided for @settingsConfirmDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask before deleting'**
+  String get settingsConfirmDeleteTitle;
+
+  /// No description provided for @deleteNoteQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this note?'**
+  String get deleteNoteQuestion;
+
+  /// No description provided for @deleteNoteButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get deleteNoteButton;
+
+  /// No description provided for @settingsEnterSendsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter key saves the note'**
+  String get settingsEnterSendsTitle;
+
+  /// No description provided for @settingsEnterSendsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'When off, Enter starts a new line'**
+  String get settingsEnterSendsSubtitle;
+
+  /// No description provided for @settingsTextSizeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Text size'**
+  String get settingsTextSizeTitle;
+
+  /// No description provided for @settingsTextSizeSmall.
+  ///
+  /// In en, this message translates to:
+  /// **'Small'**
+  String get settingsTextSizeSmall;
+
+  /// No description provided for @settingsTextSizeNormal.
+  ///
+  /// In en, this message translates to:
+  /// **'Default'**
+  String get settingsTextSizeNormal;
+
+  /// No description provided for @settingsTextSizeLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'Large'**
+  String get settingsTextSizeLarge;
+
+  /// No description provided for @settingsTextSizeLargest.
+  ///
+  /// In en, this message translates to:
+  /// **'Largest'**
+  String get settingsTextSizeLargest;
+
+  /// No description provided for @settingsCompactListTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Compact list'**
+  String get settingsCompactListTitle;
+
+  /// No description provided for @settingsCompactListSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Less space between notes'**
+  String get settingsCompactListSubtitle;
 }
 
 class _AppLocalizationsDelegate

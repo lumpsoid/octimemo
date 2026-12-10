@@ -122,4 +122,117 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get transferDoneButton => 'تم';
+
+  @override
+  String get overviewSettingsOptionText => 'الإعدادات';
+
+  @override
+  String get settingsTitle => 'الإعدادات';
+
+  @override
+  String get settingsAppearanceSection => 'المظهر';
+
+  @override
+  String get settingsThemeTitle => 'السمة';
+
+  @override
+  String get settingsThemeSystem => 'إعداد النظام';
+
+  @override
+  String get settingsThemeLight => 'فاتح';
+
+  @override
+  String get settingsThemeDark => 'داكن';
+
+  @override
+  String get settingsThemeBlack => 'أسود';
+
+  @override
+  String get settingsSaveFailedText => 'تعذّر حفظ الإعداد';
+
+  @override
+  String get settingsLanguageTitle => 'اللغة';
+
+  @override
+  String get settingsLanguageSystem => 'لغة النظام';
+
+  @override
+  String get settingsNotesSection => 'الملاحظات';
+
+  @override
+  String get settingsDateTitle => 'تنسيق التاريخ';
+
+  @override
+  String get settingsDateIso => 'ISO';
+
+  @override
+  String get settingsDateRegional => 'إقليمي';
+
+  @override
+  String get settingsDateRelative => 'نسبي';
+
+  @override
+  String get dateJustNow => 'الآن';
+
+  @override
+  String dateMinutesAgo(int count) {
+    return 'منذ $count د';
+  }
+
+  @override
+  String dateHoursAgo(int count) {
+    return 'منذ $count س';
+  }
+
+  @override
+  String dateDaysAgo(int count) {
+    return 'منذ $count ي';
+  }
+
+  @override
+  String get settingsSwipeTitle => 'إجراءات السحب';
+
+  @override
+  String get settingsSwipeEditTowardEnd => 'اسحب لليسار للتعديل ولليمين للحذف';
+
+  @override
+  String get settingsSwipeEditTowardStart =>
+      'اسحب لليمين للتعديل ولليسار للحذف';
+
+  @override
+  String get settingsConfirmDeleteTitle => 'السؤال قبل الحذف';
+
+  @override
+  String get deleteNoteQuestion => 'هل تريد حذف هذه الملاحظة؟';
+
+  @override
+  String get deleteNoteButton => 'حذف';
+
+  @override
+  String get settingsEnterSendsTitle => 'مفتاح الإدخال يحفظ الملاحظة';
+
+  @override
+  String get settingsEnterSendsSubtitle =>
+      'عند الإيقاف، يبدأ مفتاح الإدخال سطرًا جديدًا';
+
+  @override
+  String get settingsTextSizeTitle => 'حجم النص';
+
+  @override
+  String get settingsTextSizeSmall => 'صغير';
+
+  @override
+  String get settingsTextSizeNormal => 'افتراضي';
+
+  @override
+  String get settingsTextSizeLarge => 'كبير';
+
+  @override
+  String get settingsTextSizeLargest => 'الأكبر';
+
+  @override
+  String get settingsCompactListTitle => 'قائمة مضغوطة';
+
+  @override
+  String get settingsCompactListSubtitle => 'مسافة أقل بين الملاحظات';
 }

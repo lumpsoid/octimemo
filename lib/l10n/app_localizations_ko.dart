@@ -116,4 +116,115 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get transferDoneButton => '완료';
+
+  @override
+  String get overviewSettingsOptionText => '설정';
+
+  @override
+  String get settingsTitle => '설정';
+
+  @override
+  String get settingsAppearanceSection => '화면';
+
+  @override
+  String get settingsThemeTitle => '테마';
+
+  @override
+  String get settingsThemeSystem => '시스템 기본값';
+
+  @override
+  String get settingsThemeLight => '밝게';
+
+  @override
+  String get settingsThemeDark => '어둡게';
+
+  @override
+  String get settingsThemeBlack => '검정';
+
+  @override
+  String get settingsSaveFailedText => '설정을 저장하지 못했습니다';
+
+  @override
+  String get settingsLanguageTitle => '언어';
+
+  @override
+  String get settingsLanguageSystem => '시스템 언어';
+
+  @override
+  String get settingsNotesSection => '메모';
+
+  @override
+  String get settingsDateTitle => '날짜 형식';
+
+  @override
+  String get settingsDateIso => 'ISO';
+
+  @override
+  String get settingsDateRegional => '지역 형식';
+
+  @override
+  String get settingsDateRelative => '상대 시간';
+
+  @override
+  String get dateJustNow => '방금';
+
+  @override
+  String dateMinutesAgo(int count) {
+    return '$count분 전';
+  }
+
+  @override
+  String dateHoursAgo(int count) {
+    return '$count시간 전';
+  }
+
+  @override
+  String dateDaysAgo(int count) {
+    return '$count일 전';
+  }
+
+  @override
+  String get settingsSwipeTitle => '스와이프 동작';
+
+  @override
+  String get settingsSwipeEditTowardEnd => '오른쪽으로 밀어 편집, 왼쪽으로 밀어 삭제';
+
+  @override
+  String get settingsSwipeEditTowardStart => '왼쪽으로 밀어 편집, 오른쪽으로 밀어 삭제';
+
+  @override
+  String get settingsConfirmDeleteTitle => '삭제 전에 확인';
+
+  @override
+  String get deleteNoteQuestion => '이 메모를 삭제할까요?';
+
+  @override
+  String get deleteNoteButton => '삭제';
+
+  @override
+  String get settingsEnterSendsTitle => 'Enter 키로 메모 저장';
+
+  @override
+  String get settingsEnterSendsSubtitle => '끄면 Enter 키로 줄을 바꿉니다';
+
+  @override
+  String get settingsTextSizeTitle => '글자 크기';
+
+  @override
+  String get settingsTextSizeSmall => '작게';
+
+  @override
+  String get settingsTextSizeNormal => '기본';
+
+  @override
+  String get settingsTextSizeLarge => '크게';
+
+  @override
+  String get settingsTextSizeLargest => '아주 크게';
+
+  @override
+  String get settingsCompactListTitle => '좁게 보기';
+
+  @override
+  String get settingsCompactListSubtitle => '메모 사이 간격을 줄입니다';
 }

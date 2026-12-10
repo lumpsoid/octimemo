@@ -121,4 +121,116 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get transferDoneButton => 'เสร็จ';
+
+  @override
+  String get overviewSettingsOptionText => 'การตั้งค่า';
+
+  @override
+  String get settingsTitle => 'การตั้งค่า';
+
+  @override
+  String get settingsAppearanceSection => 'รูปลักษณ์';
+
+  @override
+  String get settingsThemeTitle => 'ธีม';
+
+  @override
+  String get settingsThemeSystem => 'ตามระบบ';
+
+  @override
+  String get settingsThemeLight => 'สว่าง';
+
+  @override
+  String get settingsThemeDark => 'มืด';
+
+  @override
+  String get settingsThemeBlack => 'ดำสนิท';
+
+  @override
+  String get settingsSaveFailedText => 'บันทึกการตั้งค่าไม่สำเร็จ';
+
+  @override
+  String get settingsLanguageTitle => 'ภาษา';
+
+  @override
+  String get settingsLanguageSystem => 'ภาษาของระบบ';
+
+  @override
+  String get settingsNotesSection => 'บันทึก';
+
+  @override
+  String get settingsDateTitle => 'รูปแบบวันที่';
+
+  @override
+  String get settingsDateIso => 'ISO';
+
+  @override
+  String get settingsDateRegional => 'ตามภูมิภาค';
+
+  @override
+  String get settingsDateRelative => 'แบบสัมพัทธ์';
+
+  @override
+  String get dateJustNow => 'เมื่อสักครู่';
+
+  @override
+  String dateMinutesAgo(int count) {
+    return '$count นาทีที่แล้ว';
+  }
+
+  @override
+  String dateHoursAgo(int count) {
+    return '$count ชม. ที่แล้ว';
+  }
+
+  @override
+  String dateDaysAgo(int count) {
+    return '$count วันที่แล้ว';
+  }
+
+  @override
+  String get settingsSwipeTitle => 'การปัด';
+
+  @override
+  String get settingsSwipeEditTowardEnd => 'ปัดขวาเพื่อแก้ไข ปัดซ้ายเพื่อลบ';
+
+  @override
+  String get settingsSwipeEditTowardStart => 'ปัดซ้ายเพื่อแก้ไข ปัดขวาเพื่อลบ';
+
+  @override
+  String get settingsConfirmDeleteTitle => 'ถามก่อนลบ';
+
+  @override
+  String get deleteNoteQuestion => 'ลบบันทึกนี้หรือไม่';
+
+  @override
+  String get deleteNoteButton => 'ลบ';
+
+  @override
+  String get settingsEnterSendsTitle => 'ปุ่ม Enter บันทึกโน้ต';
+
+  @override
+  String get settingsEnterSendsSubtitle =>
+      'เมื่อปิด ปุ่ม Enter จะขึ้นบรรทัดใหม่';
+
+  @override
+  String get settingsTextSizeTitle => 'ขนาดตัวอักษร';
+
+  @override
+  String get settingsTextSizeSmall => 'เล็ก';
+
+  @override
+  String get settingsTextSizeNormal => 'ค่าเริ่มต้น';
+
+  @override
+  String get settingsTextSizeLarge => 'ใหญ่';
+
+  @override
+  String get settingsTextSizeLargest => 'ใหญ่ที่สุด';
+
+  @override
+  String get settingsCompactListTitle => 'รายการแบบกะทัดรัด';
+
+  @override
+  String get settingsCompactListSubtitle => 'ลดระยะห่างระหว่างบันทึก';
 }

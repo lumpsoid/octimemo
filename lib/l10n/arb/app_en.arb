@@ -56,5 +56,70 @@
     "transferStatNotesInFile": "Notes in the file",
     "transferStatNotesAdded": "New notes added",
     "transferStatNotesSkipped": "Already here, skipped",
-    "transferDoneButton": "Done"
+    "transferDoneButton": "Done",
+    "overviewSettingsOptionText": "Settings",
+    "settingsTitle": "Settings",
+    "settingsAppearanceSection": "Appearance",
+    "settingsThemeTitle": "Theme",
+    "settingsThemeSystem": "System default",
+    "settingsThemeLight": "Light",
+    "settingsThemeDark": "Dark",
+    "settingsThemeBlack": "Black",
+    "settingsSaveFailedText": "Couldn't save the setting",
+    "settingsLanguageTitle": "Language",
+    "settingsLanguageSystem": "System default",
+    "settingsNotesSection": "Notes",
+    "settingsDateTitle": "Date format",
+    "settingsDateIso": "ISO",
+    "settingsDateRegional": "Regional",
+    "settingsDateRelative": "Relative",
+    "dateJustNow": "just now",
+    "dateMinutesAgo": "{count} min ago",
+    "@dateMinutesAgo": {
+        "description": "A note's date, minutes ago; abbreviated so no plural forms are needed",
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "dateHoursAgo": "{count} h ago",
+    "@dateHoursAgo": {
+        "description": "A note's date, hours ago; abbreviated so no plural forms are needed",
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "dateDaysAgo": "{count} d ago",
+    "@dateDaysAgo": {
+        "description": "A note's date, days ago; abbreviated so no plural forms are needed",
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "settingsSwipeTitle": "Swipe actions",
+    "settingsSwipeEditTowardEnd": "Swipe right to edit, left to delete",
+    "@settingsSwipeEditTowardEnd": {
+        "description": "Swipe layout where swiping toward the end of the line edits. Name the physical directions as the language's script runs: right/left in left-to-right languages, left/right in right-to-left ones"
+    },
+    "settingsSwipeEditTowardStart": "Swipe left to edit, right to delete",
+    "@settingsSwipeEditTowardStart": {
+        "description": "Swipe layout where swiping toward the start of the line edits; the mirror of settingsSwipeEditTowardEnd"
+    },
+    "settingsConfirmDeleteTitle": "Ask before deleting",
+    "deleteNoteQuestion": "Delete this note?",
+    "deleteNoteButton": "Delete",
+    "settingsEnterSendsTitle": "Enter key saves the note",
+    "settingsEnterSendsSubtitle": "When off, Enter starts a new line",
+    "settingsTextSizeTitle": "Text size",
+    "settingsTextSizeSmall": "Small",
+    "settingsTextSizeNormal": "Default",
+    "settingsTextSizeLarge": "Large",
+    "settingsTextSizeLargest": "Largest",
+    "settingsCompactListTitle": "Compact list",
+    "settingsCompactListSubtitle": "Less space between notes"
 }

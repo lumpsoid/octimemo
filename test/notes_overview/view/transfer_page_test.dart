@@ -27,7 +27,7 @@ void main() {
   testWidgets('export shows the file and how many notes it saved',
       (tester) async {
     final deps = useFakeDeps(notes: FakeNotesStore([stored]));
-    await tester.pumpApp(const NotesOverviewScreen());
+    await tester.pumpApp(overviewScreen());
     await tester.pumpAndSettle();
 
     await openFromMenu(tester, 'Export');
@@ -48,7 +48,7 @@ void main() {
       pickedText: utf8.decode(encodeNotesExport([stored, other])),
     );
     useFakeDeps(notes: FakeNotesStore([stored]), files: files);
-    await tester.pumpApp(const NotesOverviewScreen());
+    await tester.pumpApp(overviewScreen());
     await tester.pumpAndSettle();
 
     await openFromMenu(tester, 'Import');
@@ -66,7 +66,7 @@ void main() {
 
   testWidgets('says what failed', (tester) async {
     useFakeDeps(files: FakeFiles(pickedText: 'not json'));
-    await tester.pumpApp(const NotesOverviewScreen());
+    await tester.pumpApp(overviewScreen());
     await tester.pumpAndSettle();
 
     await openFromMenu(tester, 'Import');
@@ -76,7 +76,7 @@ void main() {
 
   testWidgets('closes when the file dialog is cancelled', (tester) async {
     useFakeDeps(notes: FakeNotesStore([stored]));
-    await tester.pumpApp(const NotesOverviewScreen());
+    await tester.pumpApp(overviewScreen());
     await tester.pumpAndSettle();
 
     await openFromMenu(tester, 'Import');
@@ -93,7 +93,7 @@ void main() {
     final release = Completer<void>();
     store.holdOlder = release.future;
     useFakeDeps(notes: store);
-    await tester.pumpApp(const NotesOverviewScreen());
+    await tester.pumpApp(overviewScreen());
     await tester.pump();
 
     // The older notes' spinner never settles: pump past each transition.
