@@ -23,6 +23,10 @@ jobs:
       # Pinned to the local SDK so CI checks what we build with. Bump it on
       # purpose, together with any migration the new SDK asks for.
       flutter_version: 3.47.9
+      # Generated localizations are not ours to test. 85 sits just under the
+      # 87.3% reached when this was set; raise it as coverage grows.
+      coverage_excludes: "lib/l10n/*.dart"
+      min_coverage: 85
 
   spell-check:
     uses: VeryGoodOpenSource/very_good_workflows/.github/workflows/spell_check.yml@v1
