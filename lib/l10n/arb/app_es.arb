@@ -35,5 +35,14 @@
     "transferStatNotesInFile": "Notas en el archivo",
     "transferStatNotesAdded": "Notas nuevas añadidas",
     "transferStatNotesSkipped": "Ya estaban, omitidas",
-    "transferDoneButton": "Listo"
+    "transferDoneButton": "Listo",
+    "overviewSettingsOptionText": "Ajustes",
+    "settingsTitle": "Ajustes",
+    "settingsAppearanceSection": "Apariencia",
+    "settingsThemeTitle": "Tema",
+    "settingsThemeSystem": "Predeterminado del sistema",
+    "settingsThemeLight": "Claro",
+    "settingsThemeDark": "Oscuro",
+    "settingsThemeBlack": "Negro",
+    "settingsSaveFailedText": "No se pudo guardar el ajuste"
 }

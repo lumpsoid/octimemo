@@ -35,5 +35,14 @@
     "transferStatNotesInFile": "파일의 메모",
     "transferStatNotesAdded": "추가된 새 메모",
     "transferStatNotesSkipped": "이미 있어 건너뜀",
-    "transferDoneButton": "완료"
+    "transferDoneButton": "완료",
+    "overviewSettingsOptionText": "설정",
+    "settingsTitle": "설정",
+    "settingsAppearanceSection": "화면",
+    "settingsThemeTitle": "테마",
+    "settingsThemeSystem": "시스템 기본값",
+    "settingsThemeLight": "밝게",
+    "settingsThemeDark": "어둡게",
+    "settingsThemeBlack": "검정",
+    "settingsSaveFailedText": "설정을 저장하지 못했습니다"
 }

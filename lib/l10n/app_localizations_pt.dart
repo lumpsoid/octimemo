@@ -124,4 +124,31 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get transferDoneButton => 'Concluído';
+
+  @override
+  String get overviewSettingsOptionText => 'Configurações';
+
+  @override
+  String get settingsTitle => 'Configurações';
+
+  @override
+  String get settingsAppearanceSection => 'Aparência';
+
+  @override
+  String get settingsThemeTitle => 'Tema';
+
+  @override
+  String get settingsThemeSystem => 'Padrão do sistema';
+
+  @override
+  String get settingsThemeLight => 'Claro';
+
+  @override
+  String get settingsThemeDark => 'Escuro';
+
+  @override
+  String get settingsThemeBlack => 'Preto';
+
+  @override
+  String get settingsSaveFailedText => 'Não foi possível salvar a configuração';
 }

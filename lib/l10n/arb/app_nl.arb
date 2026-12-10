@@ -35,5 +35,14 @@
     "transferStatNotesInFile": "Notities in het bestand",
     "transferStatNotesAdded": "Nieuwe notities toegevoegd",
     "transferStatNotesSkipped": "Al aanwezig, overgeslagen",
-    "transferDoneButton": "Klaar"
+    "transferDoneButton": "Klaar",
+    "overviewSettingsOptionText": "Instellingen",
+    "settingsTitle": "Instellingen",
+    "settingsAppearanceSection": "Weergave",
+    "settingsThemeTitle": "Thema",
+    "settingsThemeSystem": "Systeemstandaard",
+    "settingsThemeLight": "Licht",
+    "settingsThemeDark": "Donker",
+    "settingsThemeBlack": "Zwart",
+    "settingsSaveFailedText": "Kan de instelling niet opslaan"
 }

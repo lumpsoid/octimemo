@@ -35,5 +35,14 @@
     "transferStatNotesInFile": "Белешки у датотеци",
     "transferStatNotesAdded": "Додато нових",
     "transferStatNotesSkipped": "Већ постоје, прескочено",
-    "transferDoneButton": "Готово"
+    "transferDoneButton": "Готово",
+    "overviewSettingsOptionText": "Подешавања",
+    "settingsTitle": "Подешавања",
+    "settingsAppearanceSection": "Изглед",
+    "settingsThemeTitle": "Тема",
+    "settingsThemeSystem": "Као у систему",
+    "settingsThemeLight": "Светла",
+    "settingsThemeDark": "Тамна",
+    "settingsThemeBlack": "Црна",
+    "settingsSaveFailedText": "Подешавање није сачувано"
 }

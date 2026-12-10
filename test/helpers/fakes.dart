@@ -5,6 +5,7 @@ import 'package:octimemo/deps.dart';
 import 'package:octimemo/io/clipboard_io.dart';
 import 'package:octimemo/io/files_io.dart';
 import 'package:octimemo/io/notes_store.dart';
+import 'package:octimemo/io/settings_store.dart';
 import 'package:octimemo/models/note.dart';
 
 /// In-memory [NotesStore]. Set [failWrites] to make every write throw,
@@ -69,6 +70,31 @@ final class FakeNotesStore implements NotesStore {
   }
 }
 
+/// In-memory [SettingsStore]. Set [failLoad] or [failSave] to make that
+/// call throw. While [holdSave] is set, [save] waits for it.
+final class FakeSettingsStore implements SettingsStore {
+  FakeSettingsStore([Map<String, String> stored = const {}])
+      : stored = {...stored};
+
+  final Map<String, String> stored;
+  bool failLoad = false;
+  bool failSave = false;
+  Future<void>? holdSave;
+
+  @override
+  Future<Map<String, String>> load() async {
+    if (failLoad) throw const FileSystemException('load failed');
+    return {...stored};
+  }
+
+  @override
+  Future<void> save(Map<String, String> values) async {
+    await holdSave;
+    if (failSave) throw const FileSystemException('save failed');
+    stored.addAll(values);
+  }
+}
+
 /// Records what was copied; pass [copy] as a [CopyText]. Set [fail] to make
 /// copying throw.
 final class FakeClipboard {
@@ -123,6 +149,7 @@ final class FakeFiles implements FilesIo {
 /// Sets [Deps.current] to fakes and returns them; pass any to override.
 Deps useFakeDeps({
   FakeNotesStore? notes,
+  FakeSettingsStore? settings,
   FakeClipboard? clipboard,
   FakeFiles? files,
   DateTime? now,
@@ -130,6 +157,7 @@ Deps useFakeDeps({
   final clock = now ?? DateTime.utc(2026, 12, 10);
   return Deps.current = Deps(
     notes: notes ?? FakeNotesStore(),
+    settings: settings ?? FakeSettingsStore(),
     copyText: (clipboard ?? FakeClipboard()).copy,
     files: files ?? FakeFiles(),
     now: () => clock,

@@ -35,5 +35,14 @@
     "transferStatNotesInFile": "Notizen in der Datei",
     "transferStatNotesAdded": "Neue Notizen hinzugefügt",
     "transferStatNotesSkipped": "Bereits vorhanden, übersprungen",
-    "transferDoneButton": "Fertig"
+    "transferDoneButton": "Fertig",
+    "overviewSettingsOptionText": "Einstellungen",
+    "settingsTitle": "Einstellungen",
+    "settingsAppearanceSection": "Darstellung",
+    "settingsThemeTitle": "Design",
+    "settingsThemeSystem": "Systemstandard",
+    "settingsThemeLight": "Hell",
+    "settingsThemeDark": "Dunkel",
+    "settingsThemeBlack": "Schwarz",
+    "settingsSaveFailedText": "Die Einstellung konnte nicht gespeichert werden"
 }

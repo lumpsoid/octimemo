@@ -6,13 +6,17 @@ import 'package:octimemo/deps.dart';
 import 'package:octimemo/l10n/l10n.dart';
 import 'package:octimemo/notes_overview/notes_overview.dart';
 import 'package:octimemo/notes_overview/widgets/action_row.dart';
+import 'package:octimemo/settings/settings.dart';
 
 /// Shows an [OverviewOutcome] to the user. Widgets call it with whatever a
 /// controller method returned.
 typedef ReportOutcome = void Function(OverviewOutcome outcome);
 
 class NotesOverviewScreen extends StatefulWidget {
-  const NotesOverviewScreen({super.key});
+  const NotesOverviewScreen({required this.settings, super.key});
+
+  /// The app's settings: what the notes look like, and the settings page.
+  final SettingsController settings;
 
   @override
   State<NotesOverviewScreen> createState() => _NotesOverviewScreenState();
@@ -90,6 +94,18 @@ class _NotesOverviewScreenState extends State<NotesOverviewScreen> {
     );
   }
 
+  /// Closes the options sheet and opens the settings page.
+  void _openSettings(BuildContext sheetContext) {
+    Navigator.pop(sheetContext);
+    unawaited(
+      Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (_) => SettingsPage(settings: widget.settings),
+        ),
+      ),
+    );
+  }
+
   void _showOptionsBottomSheet() {
     final l10n = context.l10n;
 
@@ -112,6 +128,11 @@ class _NotesOverviewScreenState extends State<NotesOverviewScreen> {
                 leading: const Icon(Icons.upload),
                 title: Text(l10n.overviewExportOptionText),
                 onTap: () => _openTransfer(sheetContext, TransferKind.export),
+              ),
+              ListTile(
+                leading: const Icon(Icons.settings_outlined),
+                title: Text(l10n.overviewSettingsOptionText),
+                onTap: () => _openSettings(sheetContext),
               ),
             ],
           ),

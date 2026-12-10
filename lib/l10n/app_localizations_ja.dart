@@ -117,4 +117,31 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get transferDoneButton => '完了';
+
+  @override
+  String get overviewSettingsOptionText => '設定';
+
+  @override
+  String get settingsTitle => '設定';
+
+  @override
+  String get settingsAppearanceSection => '表示';
+
+  @override
+  String get settingsThemeTitle => 'テーマ';
+
+  @override
+  String get settingsThemeSystem => 'システムに従う';
+
+  @override
+  String get settingsThemeLight => 'ライト';
+
+  @override
+  String get settingsThemeDark => 'ダーク';
+
+  @override
+  String get settingsThemeBlack => 'ブラック';
+
+  @override
+  String get settingsSaveFailedText => '設定を保存できませんでした';
 }

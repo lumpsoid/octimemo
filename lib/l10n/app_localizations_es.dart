@@ -124,4 +124,31 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get transferDoneButton => 'Listo';
+
+  @override
+  String get overviewSettingsOptionText => 'Ajustes';
+
+  @override
+  String get settingsTitle => 'Ajustes';
+
+  @override
+  String get settingsAppearanceSection => 'Apariencia';
+
+  @override
+  String get settingsThemeTitle => 'Tema';
+
+  @override
+  String get settingsThemeSystem => 'Predeterminado del sistema';
+
+  @override
+  String get settingsThemeLight => 'Claro';
+
+  @override
+  String get settingsThemeDark => 'Oscuro';
+
+  @override
+  String get settingsThemeBlack => 'Negro';
+
+  @override
+  String get settingsSaveFailedText => 'No se pudo guardar el ajuste';
 }

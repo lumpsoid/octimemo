@@ -339,6 +339,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Done'**
   String get transferDoneButton;
+
+  /// No description provided for @overviewSettingsOptionText.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get overviewSettingsOptionText;
+
+  /// No description provided for @settingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settingsTitle;
+
+  /// No description provided for @settingsAppearanceSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get settingsAppearanceSection;
+
+  /// No description provided for @settingsThemeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme'**
+  String get settingsThemeTitle;
+
+  /// No description provided for @settingsThemeSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'System default'**
+  String get settingsThemeSystem;
+
+  /// No description provided for @settingsThemeLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get settingsThemeLight;
+
+  /// No description provided for @settingsThemeDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get settingsThemeDark;
+
+  /// No description provided for @settingsThemeBlack.
+  ///
+  /// In en, this message translates to:
+  /// **'Black'**
+  String get settingsThemeBlack;
+
+  /// No description provided for @settingsSaveFailedText.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save the setting'**
+  String get settingsSaveFailedText;
 }
 
 class _AppLocalizationsDelegate

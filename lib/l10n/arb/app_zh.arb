@@ -35,5 +35,14 @@
     "transferStatNotesInFile": "文件中的笔记",
     "transferStatNotesAdded": "新增笔记",
     "transferStatNotesSkipped": "已存在，已跳过",
-    "transferDoneButton": "完成"
+    "transferDoneButton": "完成",
+    "overviewSettingsOptionText": "设置",
+    "settingsTitle": "设置",
+    "settingsAppearanceSection": "外观",
+    "settingsThemeTitle": "主题",
+    "settingsThemeSystem": "跟随系统",
+    "settingsThemeLight": "浅色",
+    "settingsThemeDark": "深色",
+    "settingsThemeBlack": "纯黑",
+    "settingsSaveFailedText": "无法保存设置"
 }

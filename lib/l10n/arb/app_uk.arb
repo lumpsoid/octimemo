@@ -35,5 +35,14 @@
     "transferStatNotesInFile": "Нотаток у файлі",
     "transferStatNotesAdded": "Додано нових",
     "transferStatNotesSkipped": "Уже є, пропущено",
-    "transferDoneButton": "Готово"
+    "transferDoneButton": "Готово",
+    "overviewSettingsOptionText": "Налаштування",
+    "settingsTitle": "Налаштування",
+    "settingsAppearanceSection": "Вигляд",
+    "settingsThemeTitle": "Тема",
+    "settingsThemeSystem": "Як у системі",
+    "settingsThemeLight": "Світла",
+    "settingsThemeDark": "Темна",
+    "settingsThemeBlack": "Чорна",
+    "settingsSaveFailedText": "Не вдалося зберегти налаштування"
 }

@@ -115,4 +115,31 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get transferDoneButton => '完成';
+
+  @override
+  String get overviewSettingsOptionText => '设置';
+
+  @override
+  String get settingsTitle => '设置';
+
+  @override
+  String get settingsAppearanceSection => '外观';
+
+  @override
+  String get settingsThemeTitle => '主题';
+
+  @override
+  String get settingsThemeSystem => '跟随系统';
+
+  @override
+  String get settingsThemeLight => '浅色';
+
+  @override
+  String get settingsThemeDark => '深色';
+
+  @override
+  String get settingsThemeBlack => '纯黑';
+
+  @override
+  String get settingsSaveFailedText => '无法保存设置';
 }

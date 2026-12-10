@@ -35,5 +35,14 @@
     "transferStatNotesInFile": "ファイル内のメモ",
     "transferStatNotesAdded": "追加した新しいメモ",
     "transferStatNotesSkipped": "既にあるためスキップ",
-    "transferDoneButton": "完了"
+    "transferDoneButton": "完了",
+    "overviewSettingsOptionText": "設定",
+    "settingsTitle": "設定",
+    "settingsAppearanceSection": "表示",
+    "settingsThemeTitle": "テーマ",
+    "settingsThemeSystem": "システムに従う",
+    "settingsThemeLight": "ライト",
+    "settingsThemeDark": "ダーク",
+    "settingsThemeBlack": "ブラック",
+    "settingsSaveFailedText": "設定を保存できませんでした"
 }

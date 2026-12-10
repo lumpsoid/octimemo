@@ -124,4 +124,31 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get transferDoneButton => 'Готово';
+
+  @override
+  String get overviewSettingsOptionText => 'Налаштування';
+
+  @override
+  String get settingsTitle => 'Налаштування';
+
+  @override
+  String get settingsAppearanceSection => 'Вигляд';
+
+  @override
+  String get settingsThemeTitle => 'Тема';
+
+  @override
+  String get settingsThemeSystem => 'Як у системі';
+
+  @override
+  String get settingsThemeLight => 'Світла';
+
+  @override
+  String get settingsThemeDark => 'Темна';
+
+  @override
+  String get settingsThemeBlack => 'Чорна';
+
+  @override
+  String get settingsSaveFailedText => 'Не вдалося зберегти налаштування';
 }

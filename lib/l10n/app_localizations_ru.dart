@@ -124,4 +124,31 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get transferDoneButton => 'Готово';
+
+  @override
+  String get overviewSettingsOptionText => 'Настройки';
+
+  @override
+  String get settingsTitle => 'Настройки';
+
+  @override
+  String get settingsAppearanceSection => 'Оформление';
+
+  @override
+  String get settingsThemeTitle => 'Тема';
+
+  @override
+  String get settingsThemeSystem => 'Как в системе';
+
+  @override
+  String get settingsThemeLight => 'Светлая';
+
+  @override
+  String get settingsThemeDark => 'Тёмная';
+
+  @override
+  String get settingsThemeBlack => 'Чёрная';
+
+  @override
+  String get settingsSaveFailedText => 'Не удалось сохранить настройку';
 }

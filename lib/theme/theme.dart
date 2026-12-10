@@ -23,13 +23,27 @@ class NotesTheme {
 
   static ThemeData get dark {
     final theme = ThemeData(
-      colorScheme: ColorScheme.fromSeed(
-        seedColor: const Color(0xFF9E6C00),
-        brightness: Brightness.dark,
-      ),
+      colorScheme: _darkScheme,
       iconTheme: iconThemeData,
     );
 
     return theme;
   }
+
+  /// [dark] on a pure black background, for OLED screens.
+  static ThemeData get black {
+    return ThemeData(
+      colorScheme: _darkScheme.copyWith(
+        surface: Colors.black,
+        surfaceContainerLowest: Colors.black,
+        surfaceContainerLow: const Color(0xFF0B0B0B),
+      ),
+      iconTheme: iconThemeData,
+    );
+  }
+
+  static final _darkScheme = ColorScheme.fromSeed(
+    seedColor: const Color(0xFF9E6C00),
+    brightness: Brightness.dark,
+  );
 }

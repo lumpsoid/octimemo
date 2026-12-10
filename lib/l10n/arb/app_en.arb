@@ -56,5 +56,14 @@
     "transferStatNotesInFile": "Notes in the file",
     "transferStatNotesAdded": "New notes added",
     "transferStatNotesSkipped": "Already here, skipped",
-    "transferDoneButton": "Done"
+    "transferDoneButton": "Done",
+    "overviewSettingsOptionText": "Settings",
+    "settingsTitle": "Settings",
+    "settingsAppearanceSection": "Appearance",
+    "settingsThemeTitle": "Theme",
+    "settingsThemeSystem": "System default",
+    "settingsThemeLight": "Light",
+    "settingsThemeDark": "Dark",
+    "settingsThemeBlack": "Black",
+    "settingsSaveFailedText": "Couldn't save the setting"
 }

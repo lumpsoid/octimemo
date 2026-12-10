@@ -124,4 +124,31 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get transferDoneButton => 'Готово';
+
+  @override
+  String get overviewSettingsOptionText => 'Подешавања';
+
+  @override
+  String get settingsTitle => 'Подешавања';
+
+  @override
+  String get settingsAppearanceSection => 'Изглед';
+
+  @override
+  String get settingsThemeTitle => 'Тема';
+
+  @override
+  String get settingsThemeSystem => 'Као у систему';
+
+  @override
+  String get settingsThemeLight => 'Светла';
+
+  @override
+  String get settingsThemeDark => 'Тамна';
+
+  @override
+  String get settingsThemeBlack => 'Црна';
+
+  @override
+  String get settingsSaveFailedText => 'Подешавање није сачувано';
 }

@@ -35,5 +35,14 @@
     "transferStatNotesInFile": "โน้ตในไฟล์",
     "transferStatNotesAdded": "โน้ตใหม่ที่เพิ่ม",
     "transferStatNotesSkipped": "มีอยู่แล้ว ข้ามไป",
-    "transferDoneButton": "เสร็จ"
+    "transferDoneButton": "เสร็จ",
+    "overviewSettingsOptionText": "การตั้งค่า",
+    "settingsTitle": "การตั้งค่า",
+    "settingsAppearanceSection": "รูปลักษณ์",
+    "settingsThemeTitle": "ธีม",
+    "settingsThemeSystem": "ตามระบบ",
+    "settingsThemeLight": "สว่าง",
+    "settingsThemeDark": "มืด",
+    "settingsThemeBlack": "ดำสนิท",
+    "settingsSaveFailedText": "บันทึกการตั้งค่าไม่สำเร็จ"
 }

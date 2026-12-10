@@ -35,5 +35,14 @@
     "transferStatNotesInFile": "الملاحظات في الملف",
     "transferStatNotesAdded": "الملاحظات الجديدة المضافة",
     "transferStatNotesSkipped": "موجودة مسبقًا، تم تخطيها",
-    "transferDoneButton": "تم"
+    "transferDoneButton": "تم",
+    "overviewSettingsOptionText": "الإعدادات",
+    "settingsTitle": "الإعدادات",
+    "settingsAppearanceSection": "المظهر",
+    "settingsThemeTitle": "السمة",
+    "settingsThemeSystem": "إعداد النظام",
+    "settingsThemeLight": "فاتح",
+    "settingsThemeDark": "داكن",
+    "settingsThemeBlack": "أسود",
+    "settingsSaveFailedText": "تعذّر حفظ الإعداد"
 }

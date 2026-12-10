@@ -124,4 +124,31 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get transferDoneButton => 'Klaar';
+
+  @override
+  String get overviewSettingsOptionText => 'Instellingen';
+
+  @override
+  String get settingsTitle => 'Instellingen';
+
+  @override
+  String get settingsAppearanceSection => 'Weergave';
+
+  @override
+  String get settingsThemeTitle => 'Thema';
+
+  @override
+  String get settingsThemeSystem => 'Systeemstandaard';
+
+  @override
+  String get settingsThemeLight => 'Licht';
+
+  @override
+  String get settingsThemeDark => 'Donker';
+
+  @override
+  String get settingsThemeBlack => 'Zwart';
+
+  @override
+  String get settingsSaveFailedText => 'Kan de instelling niet opslaan';
 }

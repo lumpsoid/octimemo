@@ -124,4 +124,31 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get transferDoneButton => 'Terminé';
+
+  @override
+  String get overviewSettingsOptionText => 'Paramètres';
+
+  @override
+  String get settingsTitle => 'Paramètres';
+
+  @override
+  String get settingsAppearanceSection => 'Apparence';
+
+  @override
+  String get settingsThemeTitle => 'Thème';
+
+  @override
+  String get settingsThemeSystem => 'Paramètre du système';
+
+  @override
+  String get settingsThemeLight => 'Clair';
+
+  @override
+  String get settingsThemeDark => 'Sombre';
+
+  @override
+  String get settingsThemeBlack => 'Noir';
+
+  @override
+  String get settingsSaveFailedText => 'Impossible d\'enregistrer le paramètre';
 }

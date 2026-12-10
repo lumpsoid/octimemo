@@ -121,4 +121,31 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get transferDoneButton => 'เสร็จ';
+
+  @override
+  String get overviewSettingsOptionText => 'การตั้งค่า';
+
+  @override
+  String get settingsTitle => 'การตั้งค่า';
+
+  @override
+  String get settingsAppearanceSection => 'รูปลักษณ์';
+
+  @override
+  String get settingsThemeTitle => 'ธีม';
+
+  @override
+  String get settingsThemeSystem => 'ตามระบบ';
+
+  @override
+  String get settingsThemeLight => 'สว่าง';
+
+  @override
+  String get settingsThemeDark => 'มืด';
+
+  @override
+  String get settingsThemeBlack => 'ดำสนิท';
+
+  @override
+  String get settingsSaveFailedText => 'บันทึกการตั้งค่าไม่สำเร็จ';
 }

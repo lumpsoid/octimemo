@@ -116,4 +116,31 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get transferDoneButton => '완료';
+
+  @override
+  String get overviewSettingsOptionText => '설정';
+
+  @override
+  String get settingsTitle => '설정';
+
+  @override
+  String get settingsAppearanceSection => '화면';
+
+  @override
+  String get settingsThemeTitle => '테마';
+
+  @override
+  String get settingsThemeSystem => '시스템 기본값';
+
+  @override
+  String get settingsThemeLight => '밝게';
+
+  @override
+  String get settingsThemeDark => '어둡게';
+
+  @override
+  String get settingsThemeBlack => '검정';
+
+  @override
+  String get settingsSaveFailedText => '설정을 저장하지 못했습니다';
 }

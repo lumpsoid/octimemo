@@ -122,4 +122,31 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get transferDoneButton => 'تم';
+
+  @override
+  String get overviewSettingsOptionText => 'الإعدادات';
+
+  @override
+  String get settingsTitle => 'الإعدادات';
+
+  @override
+  String get settingsAppearanceSection => 'المظهر';
+
+  @override
+  String get settingsThemeTitle => 'السمة';
+
+  @override
+  String get settingsThemeSystem => 'إعداد النظام';
+
+  @override
+  String get settingsThemeLight => 'فاتح';
+
+  @override
+  String get settingsThemeDark => 'داكن';
+
+  @override
+  String get settingsThemeBlack => 'أسود';
+
+  @override
+  String get settingsSaveFailedText => 'تعذّر حفظ الإعداد';
 }
