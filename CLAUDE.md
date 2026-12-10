@@ -47,8 +47,11 @@ after the database is opened and awaited, before `bootstrap`:
   helpers in `lib/common/` (`multi_builder`, `composed_builder`,
   `selected_builder`). Filtering is a set of `NoteFilter`s (`QueryFilter`,
   `DateFilter`) in `FilterManager`, applied client-side to the full list.
-- Note ids are generated client-side (`Note.newId()`, time-based); undo
-  re-inserts the deleted note with `rotateId()`.
+- Note ids are generated client-side from a `now` passed in
+  (`Note.create(body:, now:)`, microseconds); undo re-inserts the deleted
+  note with `rotateId(now)`. Export format and import dedup are pure, in
+  `lib/notes_overview/core/notes_codec.dart` (versioned; legacy files
+  without `version` still import).
 
 Localization: ARB files in `lib/l10n/arb/` (template `app_en.arb`); generated
 `app_localizations*.dart` are committed in `lib/l10n/`. Access strings via
