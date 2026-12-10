@@ -25,7 +25,7 @@ class NotesList extends StatefulWidget {
 class _NotesListState extends State<NotesList> {
   /// Filtering time per slice: the longest a keystroke or a frame can wait
   /// for a slice already running.
-  static const _sliceBudget = Duration(milliseconds: 8);
+  static const _sliceBudget = Duration(milliseconds: 4);
 
   late FilterPass _pass;
   bool _continueScheduled = false;
