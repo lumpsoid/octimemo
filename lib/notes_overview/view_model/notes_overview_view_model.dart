@@ -7,7 +7,8 @@ import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
-import 'package:notes_repository/notes_repository.dart';
+import 'package:octimemo/data/models/note.dart';
+import 'package:octimemo/data/note_sqflite_api.dart';
 import 'package:octimemo/notes_overview/notes_overview.dart';
 import 'package:octimemo/service_locator/service_locator.dart';
 
@@ -109,11 +110,11 @@ enum NotesOverviewStatus { loading, loaded, error }
 
 class NotesOverviewViewModel {
   NotesOverviewViewModel({
-    NotesRepository? notesRepository,
-  })  : _notesRepository = notesRepository ?? getIt<NotesRepository>(),
+    NoteSqfliteApi? notesApi,
+  })  : _notesApi = notesApi ?? getIt<NoteSqfliteApi>(),
         _effect = StreamController<NotesOverviewEffect?>.broadcast();
 
-  final NotesRepository _notesRepository;
+  final NoteSqfliteApi _notesApi;
 
   // State ValueNotifiers
   Note? _lastDeletedNote; // Not a ValueNotifier, just internal state
@@ -144,7 +145,7 @@ class NotesOverviewViewModel {
   Future<void> _loadNotes() async {
     status.value = NotesOverviewStatus.loading;
     try {
-      _notesSubscription = _notesRepository.getNotesStream().listen(
+      _notesSubscription = _notesApi.getNotesStream().listen(
         (notesList) {
           notes.value = notesList;
           status.value = NotesOverviewStatus.loaded;
@@ -196,7 +197,7 @@ class NotesOverviewViewModel {
 
   Future<void> addNote() async {
     final note = Note.fromBody(editingState.value.text);
-    await _notesRepository.insertNote(note).run();
+    await _notesApi.insertNote(note).run();
     await clearInput();
   }
 
@@ -214,12 +215,12 @@ class NotesOverviewViewModel {
     _lastDeletedNote = noteToDelete;
     unawaited(addEffect(const NoteDeletedEffect()));
 
-    await _notesRepository.deleteNote(id).run();
+    await _notesApi.deleteNote(id).run();
   }
 
   Future<void> restoreNote() async {
     if (_lastDeletedNote != null) {
-      await _notesRepository
+      await _notesApi
           .insertNote(
             _lastDeletedNote!.rotateId(),
           )
@@ -234,7 +235,7 @@ class NotesOverviewViewModel {
     );
 
     if (note.body != bodyNew) {
-      await _notesRepository
+      await _notesApi
           .updateNote(
             note.copyWith(body: bodyNew),
           )
@@ -295,7 +296,7 @@ class NotesOverviewViewModel {
   }
 
   Future<void> exportNotes() async {
-    final notesData = _notesRepository.getNotesAsString().run();
+    final notesData = _notesApi.getNotesAsString().run();
 
     final now = DateTime.now();
     final timeStamp = '${now.year}-${now.month}-${now.day}';
@@ -326,7 +327,7 @@ class NotesOverviewViewModel {
     }
 
     try {
-      await _notesRepository.importNotes(filePath).run();
+      await _notesApi.importNotes(filePath).run();
       _effect.add(const ShowMessageEvent('Notes were imported'));
     } catch (e) {
       _effect.add(ErrorEvent(e.toString()));

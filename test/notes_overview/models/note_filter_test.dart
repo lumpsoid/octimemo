@@ -1,6 +1,6 @@
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:notes_repository/notes_repository.dart';
+import 'package:octimemo/data/models/note.dart';
 import 'package:octimemo/notes_overview/models/note_filter.dart';
 
 Note _note(int id, String body, DateTime created) => Note(

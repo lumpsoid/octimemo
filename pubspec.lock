@@ -262,7 +262,7 @@ packages:
     source: sdk
     version: "0.0.0"
   fpdart:
-    dependency: transitive
+    dependency: "direct main"
     description:
       name: fpdart
       sha256: f8e9d0989ba293946673e382c59ac513e30cb6746a9452df195f29e3357a73d4
@@ -405,20 +405,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.0.2"
-  note_sqflite_api:
-    dependency: "direct main"
-    description:
-      path: "packages/note_sqflite_api"
-      relative: true
-    source: path
-    version: "0.1.0+1"
-  notes_repository:
-    dependency: "direct main"
-    description:
-      path: "packages/notes_repository"
-      relative: true
-    source: path
-    version: "0.1.0+1"
   package_config:
     dependency: transitive
     description:
@@ -428,7 +414,7 @@ packages:
     source: hosted
     version: "2.2.0"
   path:
-    dependency: transitive
+    dependency: "direct main"
     description:
       name: path
       sha256: "75cca69d1490965be98c73ceaea117e8a04dd21217b37b292c9ddbec0d955bc5"

@@ -1,6 +1,6 @@
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter/foundation.dart';
-import 'package:notes_repository/notes_repository.dart';
+import 'package:octimemo/data/models/note.dart';
 
 // Base filter class
 @immutable
