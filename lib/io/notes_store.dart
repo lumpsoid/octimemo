@@ -7,8 +7,11 @@ import 'package:octimemo/models/note.dart';
 /// Every future completes only after the write has landed, and a failed
 /// write completes with an error.
 abstract interface class NotesStore {
-  /// All notes, oldest first (by id).
-  Future<List<Note>> loadAll();
+  /// The [count] newest notes (highest ids), oldest first.
+  Future<List<Note>> loadNewest(int count);
+
+  /// Every note with an id below [id], oldest first.
+  Future<List<Note>> loadOlderThan(int id);
 
   /// Inserts [note], or replaces the stored note with the same id.
   Future<void> save(Note note);

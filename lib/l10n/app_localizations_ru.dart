@@ -92,4 +92,15 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get overviewImportDialogTitle =>
       'Выберите резервную копию заметок для импорта';
+
+  @override
+  String get overviewLoadingOlderText => 'Загрузка старых заметок…';
+
+  @override
+  String get overviewOlderFailedText =>
+      'Не удалось загрузить старые заметки. Нажмите, чтобы повторить.';
+
+  @override
+  String get overviewNotificationNotAllLoaded =>
+      'Не удалось загрузить все заметки, поэтому ничего не сделано. Попробуйте ещё раз.';
 }

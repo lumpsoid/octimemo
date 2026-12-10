@@ -261,6 +261,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Choose a notes backup to import'**
   String get overviewImportDialogTitle;
+
+  /// No description provided for @overviewLoadingOlderText.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading older notes…'**
+  String get overviewLoadingOlderText;
+
+  /// No description provided for @overviewOlderFailedText.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load older notes. Tap to retry.'**
+  String get overviewOlderFailedText;
+
+  /// No description provided for @overviewNotificationNotAllLoaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Not all notes could be loaded, so nothing was done. Please try again.'**
+  String get overviewNotificationNotAllLoaded;
 }
 
 class _AppLocalizationsDelegate

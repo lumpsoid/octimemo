@@ -66,21 +66,32 @@ void main() {
         await store.insertAll(notes);
         await store.close();
 
-        // Store: a fresh open each run, as at app start.
-        final loads = <int>[];
-        late List<Note> loaded;
+        // Store: a fresh open each run, as at app start; the newest page,
+        // then the notes older than it, as the controller loads them.
+        const pageSize = OverviewController.newestPageSize;
+        final newestLoads = <int>[];
+        final olderLoads = <int>[];
+        late List<Note> newest;
+        late List<Note> older;
         for (var i = 0; i < 5; i++) {
           store = await SqfliteNotesStore.open(path: path);
           final sw = Stopwatch()..start();
-          loaded = await store.loadAll();
-          loads.add(sw.elapsedMicroseconds);
+          newest = await store.loadNewest(pageSize);
+          newestLoads.add(sw.elapsedMicroseconds);
+          sw.reset();
+          older = newest.isEmpty
+              ? const []
+              : await store.loadOlderThan(newest.first.id);
+          olderLoads.add(sw.elapsedMicroseconds);
           await store.close();
         }
-        record('store.loadAll', _stats(loads));
+        record('store.loadNewest', _stats(newestLoads));
+        record('store.loadOlderThan', _stats(olderLoads));
+        final loaded = [...older, ...newest];
 
-        // How long a load blocks the main isolate (the spinner freezes for
-        // the longest stall), split into the query, which includes decoding
-        // the rows sent over the platform channel, and mapping rows to notes.
+        // How long loading the older notes blocks the main isolate (the
+        // longest stall), split into the query, which includes decoding the
+        // rows sent over the platform channel, and mapping rows to notes.
         final queries = <int>[];
         final queryStalls = <int>[];
         final maps = <int>[];
@@ -88,7 +99,12 @@ void main() {
           final db = await openDatabase(path);
           final stalls = _Stalls()..start();
           final sw = Stopwatch()..start();
-          final rows = await db.query('notes', orderBy: 'id');
+          final rows = await db.query(
+            'notes',
+            where: 'id < ?',
+            whereArgs: [newest.first.id],
+            orderBy: 'id',
+          );
           queries.add(sw.elapsedMicroseconds);
           queryStalls.add(stalls.stop());
           sw.reset();
@@ -96,17 +112,22 @@ void main() {
           maps.add(sw.elapsedMicroseconds);
           await db.close();
         }
-        record('store.loadAll query', _stats(queries));
-        record('store.loadAll query longest stall', _stats(queryStalls));
-        record('store.loadAll mapping', _stats(maps));
+        record('store.loadOlderThan query', _stats(queries));
+        record('store.loadOlderThan query longest stall', _stats(queryStalls));
+        record('store.loadOlderThan mapping', _stats(maps));
 
         // Pure state transitions, as the controller runs them.
         const empty = OverviewState();
-        final ready = empty.loaded(loaded);
+        final partial = empty.loadedNewest(newest, pageSize: pageSize);
+        final ready = partial.loadedOlder(older);
         final extra = Note.create(body: 'new', now: now);
         final query = ready.withQuery(_rareWord);
         final date = ready.withDate(now.subtract(const Duration(days: 365)));
-        record('state.loaded', _bench(() => empty.loaded(loaded)));
+        record(
+          'state.loadedNewest',
+          _bench(() => empty.loadedNewest(newest, pageSize: pageSize)),
+        );
+        record('state.loadedOlder', _bench(() => partial.loadedOlder(older)));
         record('state.withSaved', _bench(() => ready.withSaved(extra)));
         // IList defers an add until the list is next read; the list shows
         // it at once, so time the read too.
@@ -157,10 +178,21 @@ void main() {
           }
           await Future<void>.delayed(const Duration(milliseconds: 5));
         }
+        final firstNote = sw.elapsedMilliseconds;
+        final gap = gaps.stop();
+        final list = tester.widget<NotesList>(find.byType(NotesList));
+        while (list.controller.state.value.load is! AllLoaded) {
+          if (sw.elapsed > const Duration(seconds: 60)) {
+            fail('older notes did not load within 60 s');
+          }
+          await Future<void>.delayed(const Duration(milliseconds: 5));
+        }
+        final everyNote = sw.elapsedMilliseconds;
         binding.framePolicy = policy;
         await tester.pump();
-        record('ui.start to first note (ms)', sw.elapsedMilliseconds);
-        record('ui.start longest frame gap (ms)', gaps.stop());
+        record('ui.start to first note (ms)', firstNote);
+        record('ui.start to every note loaded (ms)', everyNote);
+        record('ui.start longest frame gap to first note (ms)', gap);
         record('ui.start frames', await frames.stop(tester));
 
         final input = find.descendant(

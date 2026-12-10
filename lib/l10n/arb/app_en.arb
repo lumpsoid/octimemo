@@ -43,5 +43,8 @@
     "overviewNotificationActionFailed": "Something went wrong. Please try again.",
     "overviewLoadFailedText": "Could not load notes",
     "overviewExportDialogTitle": "Choose where to save the backup",
-    "overviewImportDialogTitle": "Choose a notes backup to import"
+    "overviewImportDialogTitle": "Choose a notes backup to import",
+    "overviewLoadingOlderText": "Loading older notes…",
+    "overviewOlderFailedText": "Couldn't load older notes. Tap to retry.",
+    "overviewNotificationNotAllLoaded": "Not all notes could be loaded, so nothing was done. Please try again."
 }

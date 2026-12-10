@@ -7,8 +7,10 @@ import 'package:octimemo/io/files_io.dart';
 import 'package:octimemo/io/notes_store.dart';
 import 'package:octimemo/models/note.dart';
 
-/// In-memory [NotesStore]. Set [failWrites] to make every write throw, and
-/// [failLoad] to make loading throw.
+/// In-memory [NotesStore]. Set [failWrites] to make every write throw,
+/// [failLoad] to make loading throw, and [failOlder] to make only
+/// [loadOlderThan] throw. While [holdOlder] is set, [loadOlderThan] waits
+/// for it.
 final class FakeNotesStore implements NotesStore {
   FakeNotesStore([Iterable<Note> notes = const []])
       : _notes = {for (final note in notes) note.id: note};
@@ -16,11 +18,27 @@ final class FakeNotesStore implements NotesStore {
   final Map<int, Note> _notes;
   bool failWrites = false;
   bool failLoad = false;
+  bool failOlder = false;
+  Future<void>? holdOlder;
+
+  /// Every stored note, oldest first; for checking what a write left.
+  List<Note> get stored =>
+      _notes.values.toList()..sort((a, b) => a.id.compareTo(b.id));
 
   @override
-  Future<List<Note>> loadAll() async {
+  Future<List<Note>> loadNewest(int count) async {
     if (failLoad) throw const FileSystemException('load failed');
-    return _notes.values.toList()..sort((a, b) => a.id.compareTo(b.id));
+    final all = stored;
+    return all.sublist(all.length - count.clamp(0, all.length));
+  }
+
+  @override
+  Future<List<Note>> loadOlderThan(int id) async {
+    await holdOlder;
+    if (failLoad || failOlder) {
+      throw const FileSystemException('load failed');
+    }
+    return stored.where((note) => note.id < id).toList();
   }
 
   @override

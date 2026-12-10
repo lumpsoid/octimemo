@@ -89,4 +89,15 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get overviewImportDialogTitle => 'Choose a notes backup to import';
+
+  @override
+  String get overviewLoadingOlderText => 'Loading older notes…';
+
+  @override
+  String get overviewOlderFailedText =>
+      'Couldn\'t load older notes. Tap to retry.';
+
+  @override
+  String get overviewNotificationNotAllLoaded =>
+      'Not all notes could be loaded, so nothing was done. Please try again.';
 }

@@ -3,16 +3,15 @@ import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:octimemo/models/note.dart';
 import 'package:octimemo/notes_overview/models/input_mode.dart';
 import 'package:octimemo/notes_overview/models/note_filters.dart';
+import 'package:octimemo/notes_overview/models/notes_load.dart';
 import 'package:octimemo/notes_overview/models/submission.dart';
-
-enum OverviewStatus { loading, ready, failed }
 
 /// Everything the overview screen shows. Immutable: every change is a
 /// transition method returning a new state. Pure: no IO, no clock, no
 /// Flutter.
 final class OverviewState extends Equatable {
   const OverviewState({
-    this.status = OverviewStatus.loading,
+    this.load = const LoadingNotes(),
     this.notes = const IListConst([]),
     this.input = const Composing(),
     this.filters = const NoteFilters(),
@@ -20,9 +19,10 @@ final class OverviewState extends Equatable {
     this.lastDeleted,
   });
 
-  final OverviewStatus status;
+  final NotesLoad load;
 
-  /// All stored notes, oldest first (ascending id).
+  /// The loaded notes, oldest first (ascending id): every stored note once
+  /// [load] is [AllLoaded].
   final IList<Note> notes;
   final InputMode input;
   final NoteFilters filters;
@@ -45,16 +45,53 @@ final class OverviewState extends Equatable {
 
   // Loading
 
-  /// The store already returns notes in id order; sort only when not.
-  OverviewState loaded(Iterable<Note> notes) {
-    final list = notes.toIList();
+  /// The newest notes loaded, asked for as [pageSize] notes. A full page
+  /// may have older notes behind it, so they load next; a short one is
+  /// every note there is.
+  OverviewState loadedNewest(Iterable<Note> page, {required int pageSize}) {
+    final notes = _sorted(page);
     return _copy(
-      status: OverviewStatus.ready,
-      notes: _isSortedById(list) ? list : list.sort(_byId),
+      load: notes.isEmpty || notes.length < pageSize
+          ? const AllLoaded()
+          : LoadingOlder(notes.first.id),
+      notes: notes,
     );
   }
 
-  OverviewState loadFailed() => _copy(status: OverviewStatus.failed);
+  /// The notes older than the newest page loaded: every note is here now.
+  /// Where a note is both shown and in [older], the shown one wins: it may
+  /// have been edited since.
+  OverviewState loadedOlder(Iterable<Note> older) {
+    final sorted = _sorted(older);
+    if (sorted.isEmpty || notes.isEmpty || sorted.last.id < notes.first.id) {
+      return _copy(load: const AllLoaded(), notes: sorted.addAll(notes));
+    }
+    // A note got an id below the page's oldest while older notes loaded
+    // (the clock went back): merge instead of prepending.
+    final shown = {for (final note in notes) note.id};
+    return _copy(
+      load: const AllLoaded(),
+      notes: sorted
+          .where((note) => !shown.contains(note.id))
+          .toIList()
+          .addAll(notes)
+          .sort(_byId),
+    );
+  }
+
+  OverviewState loadFailed() => _copy(load: const LoadFailed());
+
+  /// The older notes failed to load; the newest stay shown.
+  OverviewState olderLoadFailed() => switch (load) {
+        LoadingOlder(:final olderThan) => _copy(load: OlderFailed(olderThan)),
+        _ => this,
+      };
+
+  /// Loading the older notes again after it failed.
+  OverviewState retryingOlder() => switch (load) {
+        OlderFailed(:final olderThan) => _copy(load: LoadingOlder(olderThan)),
+        _ => this,
+      };
 
   // Input
 
@@ -150,7 +187,7 @@ final class OverviewState extends Equatable {
       _copy(searchOpen: false, filters: const NoteFilters());
 
   OverviewState _copy({
-    OverviewStatus? status,
+    NotesLoad? load,
     IList<Note>? notes,
     InputMode? input,
     NoteFilters? filters,
@@ -158,7 +195,7 @@ final class OverviewState extends Equatable {
     Note? Function()? lastDeleted,
   }) =>
       OverviewState(
-        status: status ?? this.status,
+        load: load ?? this.load,
         notes: notes ?? this.notes,
         input: input ?? this.input,
         filters: filters ?? this.filters,
@@ -181,6 +218,12 @@ final class OverviewState extends Equatable {
     return low;
   }
 
+  /// The store returns notes in id order; sort only when they are not.
+  static IList<Note> _sorted(Iterable<Note> notes) {
+    final list = notes.toIList();
+    return _isSortedById(list) ? list : list.sort(_byId);
+  }
+
   static bool _isSortedById(IList<Note> notes) {
     for (var i = 1; i < notes.length; i++) {
       if (notes[i - 1].id > notes[i].id) return false;
@@ -192,5 +235,5 @@ final class OverviewState extends Equatable {
 
   @override
   List<Object?> get props =>
-      [status, notes, input, filters, searchOpen, lastDeleted];
+      [load, notes, input, filters, searchOpen, lastDeleted];
 }

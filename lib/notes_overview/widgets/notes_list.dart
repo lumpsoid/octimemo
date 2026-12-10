@@ -1,5 +1,8 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
+import 'package:octimemo/common/selected_builder.dart';
 import 'package:octimemo/l10n/l10n.dart';
 import 'package:octimemo/notes_overview/notes_overview.dart';
 
@@ -98,14 +101,24 @@ class _NotesListState extends State<NotesList> {
 
   @override
   Widget build(BuildContext context) {
+    return SelectedBuilder<OverviewState, NotesLoad>(
+      valueListenable: widget.controller.state,
+      selector: (state) => state.load,
+      builder: (context, load, _) => _list(context, load),
+    );
+  }
+
+  Widget _list(BuildContext context, NotesLoad load) {
     final pass = _pass;
-    if (pass.isDone && pass.length == 0) {
+    final olderPending = load is LoadingOlder || load is OlderFailed;
+    if (pass.isDone && pass.length == 0 && !olderPending) {
       return Center(child: Text(context.l10n.overviewNoNotesText));
     }
     final height = MediaQuery.sizeOf(context).height;
 
     // Reversed scroll: index 0 is at the bottom and is the newest note, so
-    // matches found later (older) are added above, out of view.
+    // matches found later (older) are added above, out of view, and so are
+    // the older notes when they load.
     return CustomScrollView(
       reverse: true,
       slivers: [
@@ -119,6 +132,13 @@ class _NotesListState extends State<NotesList> {
             childCount: pass.length,
           ),
         ),
+        if (olderPending)
+          SliverToBoxAdapter(
+            child: OlderNotesRow(
+              load: load,
+              onRetry: () => unawaited(widget.controller.retryOlder()),
+            ),
+          ),
         SliverToBoxAdapter(child: SizedBox(height: height / 2)),
       ],
     );

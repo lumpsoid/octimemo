@@ -5,32 +5,81 @@ import 'package:octimemo/notes_overview/models/models.dart';
 Note _note(int id, String body) =>
     Note(id: id, body: body, dateCreated: id, dateModified: id);
 
+/// [notes] loaded as a short newest page: every note there is.
+OverviewState _loaded(List<Note> notes) =>
+    const OverviewState().loadedNewest(notes, pageSize: notes.length + 1);
+
 void main() {
   final now = DateTime.utc(2026, 12, 10, 9);
   final micros = now.microsecondsSinceEpoch;
   final a = _note(1, 'alpha');
   final b = _note(2, 'beta');
-  final ready = const OverviewState().loaded([b, a]);
+  final ready = _loaded([b, a]);
 
   group('loading', () {
+    final c = _note(3, 'gamma');
+    final d = _note(4, 'delta');
+    // A full page of the two newest notes: older ones may follow.
+    final partial = const OverviewState().loadedNewest([c, d], pageSize: 2);
+
     test('starts loading with nothing in it', () {
       const state = OverviewState();
-      expect(state.status, OverviewStatus.loading);
+      expect(state.load, const LoadingNotes());
       expect(state.notes, isEmpty);
       expect(state.input, const Composing());
     });
 
-    test('loaded is ready and sorts notes by id', () {
-      expect(ready.status, OverviewStatus.ready);
+    test('a short newest page is every note, sorted by id', () {
+      expect(ready.load, const AllLoaded());
       expect(ready.notes, [a, b]);
     });
 
-    test('loaded keeps notes already in id order', () {
-      expect(const OverviewState().loaded([a, b]).notes, [a, b]);
+    test('a newest page keeps notes already in id order', () {
+      expect(_loaded([a, b]).notes, [a, b]);
+    });
+
+    test('an empty newest page is every note', () {
+      expect(
+        const OverviewState().loadedNewest([], pageSize: 2).load,
+        const AllLoaded(),
+      );
+    });
+
+    test('a full newest page loads the notes older than its oldest', () {
+      expect(partial.load, const LoadingOlder(3));
+      expect(partial.notes, [c, d]);
+    });
+
+    test('loadedOlder puts the older notes before the shown ones', () {
+      final state = partial.loadedOlder([a, b]);
+      expect(state.load, const AllLoaded());
+      expect(state.notes, [a, b, c, d]);
+    });
+
+    test('loadedOlder keeps notes saved meanwhile, edits winning', () {
+      final edited = c.copyWith(body: 'edited');
+      final state = partial
+          .withSaved(edited)
+          // The clock went back: a new note below the page's oldest id.
+          .withSaved(b)
+          .loadedOlder([a, b.copyWith(body: 'stored')]);
+      expect(state.notes, [a, b, edited, d]);
+    });
+
+    test('older notes failing keeps the shown ones and can be retried', () {
+      final failed = partial.olderLoadFailed();
+      expect(failed.load, const OlderFailed(3));
+      expect(failed.notes, [c, d]);
+      expect(failed.retryingOlder().load, const LoadingOlder(3));
+    });
+
+    test('olderLoadFailed and retryingOlder change only their state', () {
+      expect(ready.olderLoadFailed(), ready);
+      expect(partial.retryingOlder(), partial);
     });
 
     test('loadFailed', () {
-      expect(const OverviewState().loadFailed().status, OverviewStatus.failed);
+      expect(const OverviewState().loadFailed().load, const LoadFailed());
     });
   });
 
@@ -109,7 +158,7 @@ void main() {
 
     test('withSaved inserts between existing notes', () {
       final c = _note(3, 'gamma');
-      final state = const OverviewState().loaded([a, c]);
+      final state = _loaded([a, c]);
       expect(state.withSaved(b).notes, [a, b, c]);
     });
 
@@ -120,7 +169,7 @@ void main() {
 
     test('withSavedAll adds several', () {
       final c = _note(3, 'gamma');
-      expect(const OverviewState().loaded([b]).withSavedAll([c, a]).notes, [
+      expect(_loaded([b]).withSavedAll([c, a]).notes, [
         a,
         b,
         c,

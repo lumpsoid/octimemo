@@ -72,6 +72,9 @@ class _NotesOverviewScreenState extends State<NotesOverviewScreen> {
       case BackupUnsupported():
         message = l10n.overviewNotificationBackupUnsupported;
         action = null;
+      case NotesNotLoaded():
+        message = l10n.overviewNotificationNotAllLoaded;
+        action = null;
       case ActionFailed():
         message = l10n.overviewNotificationActionFailed;
         action = null;
@@ -152,15 +155,19 @@ class _NotesOverviewScreenState extends State<NotesOverviewScreen> {
       child: Scaffold(
         body: SafeArea(
           bottom: false,
-          child: SelectedBuilder<OverviewState, OverviewStatus>(
+          child: SelectedBuilder<OverviewState, _Shown>(
             valueListenable: controller.state,
-            selector: (state) => state.status,
-            builder: (context, status, _) => switch (status) {
-              OverviewStatus.loading =>
+            selector: (state) => switch (state.load) {
+              LoadingNotes() => _Shown.spinner,
+              LoadFailed() => _Shown.failure,
+              LoadingOlder() || OlderFailed() || AllLoaded() => _Shown.notes,
+            },
+            builder: (context, shown, _) => switch (shown) {
+              _Shown.spinner =>
                 const Center(child: CircularProgressIndicator()),
-              OverviewStatus.failed =>
+              _Shown.failure =>
                 Center(child: Text(context.l10n.overviewLoadFailedText)),
-              OverviewStatus.ready => _body(context),
+              _Shown.notes => _body(context),
             },
           ),
         ),
@@ -208,3 +215,7 @@ class _NotesOverviewScreenState extends State<NotesOverviewScreen> {
     );
   }
 }
+
+/// What the page body shows. The notes show from the moment the newest are
+/// loaded; loading the older ones is the list's to show.
+enum _Shown { spinner, failure, notes }
