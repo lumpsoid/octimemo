@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:octimemo/app/app.dart';
 import 'package:octimemo/settings/settings.dart';
+import 'package:octimemo/theme/theme.dart';
 
 import '../helpers/fakes.dart';
 
@@ -48,4 +50,41 @@ void main() {
 
     expect(find.text('Keine Notizen'), findsOneWidget);
   });
+
+  testWidgets(
+    'a theme picked under an app bar recolours the navigation bar, '
+    'and it stays after going back',
+    (tester) async {
+      final store = FakeSettingsStore();
+      useFakeDeps(settings: store);
+      tester.platformDispatcher.platformBrightnessTestValue = Brightness.light;
+      addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
+      Color? navigationBar() =>
+          SystemChrome.latestStyle?.systemNavigationBarColor;
+
+      await tester.pumpWidget(const App(settings: Settings()));
+      await tester.pumpAndSettle();
+      expect(
+        navigationBar(),
+        NotesTheme.light.colorScheme.surfaceContainerLow,
+      );
+
+      await tester.tap(find.byIcon(Icons.menu));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Settings'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Theme'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Black'));
+      await tester.pumpAndSettle();
+
+      final black = NotesTheme.black.colorScheme.surfaceContainerLow;
+      expect(navigationBar(), black);
+
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+      expect(navigationBar(), black);
+    },
+    variant: TargetPlatformVariant.only(TargetPlatform.android),
+  );
 }
