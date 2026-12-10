@@ -1,0 +1,26 @@
+{
+  "_meta": {
+    "deleted": null,
+    "fields": {
+      "body": "2026-12-10T11:39:11.042008+00:00",
+      "status": "2026-12-10T11:39:11.042008+00:00",
+      "title": "2026-12-10T11:39:11.042008+00:00"
+    },
+    "tags": {
+      "perf": [
+        "2026-12-10T11:39:11.042008+00:00",
+        false
+      ]
+    },
+    "v": 2
+  },
+  "body": "While a search or date filter is active, every keystroke in the note input field (changeInput -> withInputText) creates a new OverviewState; NotesList's selector (notes_list.dart:18) reruns visibleNotes, which refilters all notes and then deep-compares the new IList with the old one. The result never changes, since notes and filters did not. Fix: compute visibleNotes only when notes or filters change (selector picks notes+filters and filters in the builder, or OverviewState caches it). Decide using the on-device numbers from integration_test/notes_perf_test.dart (profile mode), not desktop ones.",
+  "created": "2026-12-10T11:39:11.042008+00:00",
+  "id": "d9f55e",
+  "status": "open",
+  "tags": [
+    "perf"
+  ],
+  "title": "perf: stop refiltering notes on every input keystroke",
+  "updated": "2026-12-10T11:39:11.042008+00:00"
+}
