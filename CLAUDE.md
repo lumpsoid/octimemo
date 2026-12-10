@@ -83,8 +83,8 @@ its widgets by constructor; widgets never touch `Deps`. Tests call
 
 Localization: ARB files in `lib/l10n/arb/` (template `app_en.arb`); generated
 `app_localizations*.dart` are committed in `lib/l10n/`. Access strings via
-`context.l10n`. Only `en` and `ru` carry every key; other locales fall back
-to English for the newer ones.
+`context.l10n`. Every locale carries every key; a new key goes into all of them
+(`flutter pub get` reports any locale left untranslated).
 
 ## Known state
 

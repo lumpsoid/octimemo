@@ -9,5 +9,21 @@
     "overviewImportOptionText": "インポート",
     "overviewExportOptionText": "エクスポート",
     "overviewTitleText": "メモ",
-    "overviewTitleFilteredText": "フィルタされたメモ"
+    "overviewTitleFilteredText": "フィルタされたメモ",
+    "overviewOptionsMenuLabel": "オプション",
+    "overviewDatePickerLabel": "日付で絞り込む",
+    "search": "検索",
+    "close": "閉じる",
+    "overviewNotificationNoteCopied": "ノートのテキストをクリップボードにコピーしました",
+    "overviewNotificationExported": "ノートをエクスポートしました",
+    "overviewNotificationImported": "{count, plural, =0{インポートする新しいノートはありません} other{{count} 件のノートをインポートしました}}",
+    "overviewNotificationBackupMalformed": "このファイルはノートのバックアップではありません",
+    "overviewNotificationBackupUnsupported": "このバックアップは新しいバージョンのアプリで作成されています",
+    "overviewNotificationActionFailed": "問題が発生しました。もう一度お試しください。",
+    "overviewLoadFailedText": "ノートを読み込めませんでした",
+    "overviewExportDialogTitle": "バックアップの保存先を選択してください",
+    "overviewImportDialogTitle": "インポートするノートのバックアップを選択してください",
+    "overviewLoadingOlderText": "古いノートを読み込んでいます…",
+    "overviewOlderFailedText": "古いノートを読み込めませんでした。タップして再試行してください。",
+    "overviewNotificationNotAllLoaded": "一部のノートを読み込めなかったため、何も実行されませんでした。もう一度お試しください。"
 }

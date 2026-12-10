@@ -12,20 +12,20 @@ class AppLocalizationsDe extends AppLocalizations {
   String get overviewInputSearchHint => 'Suche';
 
   @override
-  String get overviewOptionsMenuLabel => 'Options';
+  String get overviewOptionsMenuLabel => 'Optionen';
 
   @override
-  String get overviewDatePickerLabel => 'Filter by date';
+  String get overviewDatePickerLabel => 'Nach Datum filtern';
 
   @override
-  String get search => 'Search';
+  String get search => 'Suchen';
 
   @override
-  String get close => 'Close';
+  String get close => 'Schließen';
 
   @override
   String get overviewNotificationNoteCopied =>
-      'Note text copied to the clipboard';
+      'Notiztext in die Zwischenablage kopiert';
 
   @override
   String get overviewNotificationDeleteText => 'Notiz wurde gelöscht';
@@ -55,49 +55,51 @@ class AppLocalizationsDe extends AppLocalizations {
   String get overviewTitleFilteredText => 'Gefilterte Notizen';
 
   @override
-  String get overviewNotificationExported => 'Notes exported';
+  String get overviewNotificationExported => 'Notizen exportiert';
 
   @override
   String overviewNotificationImported(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Imported $count notes',
-      one: 'Imported 1 note',
-      zero: 'No new notes to import',
+      other: '$count Notizen importiert',
+      one: '1 Notiz importiert',
+      zero: 'Keine neuen Notizen zum Importieren',
     );
     return '$_temp0';
   }
 
   @override
   String get overviewNotificationBackupMalformed =>
-      'This file is not a notes backup';
+      'Diese Datei ist keine Notizen-Sicherung';
 
   @override
   String get overviewNotificationBackupUnsupported =>
-      'This backup was made by a newer version of the app';
+      'Diese Sicherung wurde mit einer neueren Version der App erstellt';
 
   @override
   String get overviewNotificationActionFailed =>
-      'Something went wrong. Please try again.';
+      'Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.';
 
   @override
-  String get overviewLoadFailedText => 'Could not load notes';
+  String get overviewLoadFailedText => 'Notizen konnten nicht geladen werden';
 
   @override
-  String get overviewExportDialogTitle => 'Choose where to save the backup';
+  String get overviewExportDialogTitle =>
+      'Wählen Sie, wo die Sicherung gespeichert werden soll';
 
   @override
-  String get overviewImportDialogTitle => 'Choose a notes backup to import';
+  String get overviewImportDialogTitle =>
+      'Wählen Sie eine Notizen-Sicherung zum Importieren';
 
   @override
-  String get overviewLoadingOlderText => 'Loading older notes…';
+  String get overviewLoadingOlderText => 'Ältere Notizen werden geladen…';
 
   @override
   String get overviewOlderFailedText =>
-      'Couldn\'t load older notes. Tap to retry.';
+      'Ältere Notizen konnten nicht geladen werden. Zum Wiederholen tippen.';
 
   @override
   String get overviewNotificationNotAllLoaded =>
-      'Not all notes could be loaded, so nothing was done. Please try again.';
+      'Nicht alle Notizen konnten geladen werden, daher wurde nichts geändert. Bitte versuchen Sie es erneut.';
 }

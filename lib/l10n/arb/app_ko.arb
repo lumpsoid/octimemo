@@ -9,5 +9,21 @@
     "overviewImportOptionText": "가져오기",
     "overviewExportOptionText": "내보내기",
     "overviewTitleText": "메모",
-    "overviewTitleFilteredText": "필터된 메모"
+    "overviewTitleFilteredText": "필터된 메모",
+    "overviewOptionsMenuLabel": "옵션",
+    "overviewDatePickerLabel": "날짜로 필터링",
+    "search": "검색",
+    "close": "닫기",
+    "overviewNotificationNoteCopied": "노트 텍스트가 클립보드에 복사되었습니다",
+    "overviewNotificationExported": "노트를 내보냈습니다",
+    "overviewNotificationImported": "{count, plural, =0{가져올 새 노트가 없습니다} other{노트 {count}개를 가져왔습니다}}",
+    "overviewNotificationBackupMalformed": "이 파일은 노트 백업이 아닙니다",
+    "overviewNotificationBackupUnsupported": "이 백업은 최신 버전의 앱에서 만들어졌습니다",
+    "overviewNotificationActionFailed": "문제가 발생했습니다. 다시 시도해 주세요.",
+    "overviewLoadFailedText": "노트를 불러올 수 없습니다",
+    "overviewExportDialogTitle": "백업을 저장할 위치를 선택하세요",
+    "overviewImportDialogTitle": "가져올 노트 백업을 선택하세요",
+    "overviewLoadingOlderText": "이전 노트를 불러오는 중…",
+    "overviewOlderFailedText": "이전 노트를 불러올 수 없습니다. 탭하여 다시 시도하세요.",
+    "overviewNotificationNotAllLoaded": "일부 노트를 불러올 수 없어 아무 작업도 하지 않았습니다. 다시 시도해 주세요."
 }

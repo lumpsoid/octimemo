@@ -9,5 +9,21 @@
   "overviewImportOptionText": "Importar",
   "overviewExportOptionText": "Exportar",
   "overviewTitleText": "Notas",
-  "overviewTitleFilteredText": "Notas Filtradas"
+  "overviewTitleFilteredText": "Notas Filtradas",
+  "overviewOptionsMenuLabel": "Opções",
+  "overviewDatePickerLabel": "Filtrar por data",
+  "search": "Pesquisar",
+  "close": "Fechar",
+  "overviewNotificationNoteCopied": "Texto da nota copiado para a área de transferência",
+  "overviewNotificationExported": "Notas exportadas",
+  "overviewNotificationImported": "{count, plural, =0{Nenhuma nota nova para importar} =1{1 nota importada} other{{count} notas importadas}}",
+  "overviewNotificationBackupMalformed": "Este arquivo não é um backup de notas",
+  "overviewNotificationBackupUnsupported": "Este backup foi criado por uma versão mais recente do app",
+  "overviewNotificationActionFailed": "Algo deu errado. Tente novamente.",
+  "overviewLoadFailedText": "Não foi possível carregar as notas",
+  "overviewExportDialogTitle": "Escolha onde salvar o backup",
+  "overviewImportDialogTitle": "Escolha um backup de notas para importar",
+  "overviewLoadingOlderText": "Carregando notas mais antigas…",
+  "overviewOlderFailedText": "Não foi possível carregar as notas mais antigas. Toque para tentar novamente.",
+  "overviewNotificationNotAllLoaded": "Nem todas as notas puderam ser carregadas, então nada foi feito. Tente novamente."
 }

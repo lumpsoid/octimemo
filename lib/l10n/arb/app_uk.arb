@@ -9,5 +9,21 @@
     "overviewImportOptionText": "Імпортувати",
     "overviewExportOptionText": "Експортувати",
     "overviewTitleText": "Нотатки",
-    "overviewTitleFilteredText": "Відфільтровані нотатки"
+    "overviewTitleFilteredText": "Відфільтровані нотатки",
+    "overviewOptionsMenuLabel": "Параметри",
+    "overviewDatePickerLabel": "Фільтр за датою",
+    "search": "Пошук",
+    "close": "Закрити",
+    "overviewNotificationNoteCopied": "Текст нотатки скопійовано в буфер обміну",
+    "overviewNotificationExported": "Нотатки експортовано",
+    "overviewNotificationImported": "{count, plural, =0{Немає нових нотаток для імпорту} one{Імпортовано {count} нотатку} few{Імпортовано {count} нотатки} many{Імпортовано {count} нотаток} other{Імпортовано {count} нотатки}}",
+    "overviewNotificationBackupMalformed": "Цей файл не є резервною копією нотаток",
+    "overviewNotificationBackupUnsupported": "Цю резервну копію створено новішою версією застосунку",
+    "overviewNotificationActionFailed": "Щось пішло не так. Спробуйте ще раз.",
+    "overviewLoadFailedText": "Не вдалося завантажити нотатки",
+    "overviewExportDialogTitle": "Виберіть, куди зберегти резервну копію",
+    "overviewImportDialogTitle": "Виберіть резервну копію нотаток для імпорту",
+    "overviewLoadingOlderText": "Завантаження старіших нотаток…",
+    "overviewOlderFailedText": "Не вдалося завантажити старіші нотатки. Торкніться, щоб повторити.",
+    "overviewNotificationNotAllLoaded": "Не вдалося завантажити всі нотатки, тому нічого не зроблено. Спробуйте ще раз."
 }

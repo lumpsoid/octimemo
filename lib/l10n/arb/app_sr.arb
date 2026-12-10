@@ -9,5 +9,21 @@
     "overviewImportOptionText": "Uvezi",
     "overviewExportOptionText": "Izvezi",
     "overviewTitleText": "Beleške",
-    "overviewTitleFilteredText": "Filtrirane beleške"
+    "overviewTitleFilteredText": "Filtrirane beleške",
+    "overviewOptionsMenuLabel": "Opcije",
+    "overviewDatePickerLabel": "Filtriraj po datumu",
+    "search": "Pretraga",
+    "close": "Zatvori",
+    "overviewNotificationNoteCopied": "Tekst beleške je kopiran u privremenu memoriju",
+    "overviewNotificationExported": "Beleške su izvezene",
+    "overviewNotificationImported": "{count, plural, =0{Nema novih beleški za uvoz} one{Uvezena je {count} beleška} few{Uvezene su {count} beleške} other{Uvezeno je {count} beleški}}",
+    "overviewNotificationBackupMalformed": "Ova datoteka nije rezervna kopija beleški",
+    "overviewNotificationBackupUnsupported": "Ova rezervna kopija je napravljena novijom verzijom aplikacije",
+    "overviewNotificationActionFailed": "Nešto nije u redu. Pokušajte ponovo.",
+    "overviewLoadFailedText": "Nije moguće učitati beleške",
+    "overviewExportDialogTitle": "Izaberite gde da sačuvate rezervnu kopiju",
+    "overviewImportDialogTitle": "Izaberite rezervnu kopiju beleški za uvoz",
+    "overviewLoadingOlderText": "Učitavanje starijih beleški…",
+    "overviewOlderFailedText": "Nije moguće učitati starije beleške. Dodirnite da pokušate ponovo.",
+    "overviewNotificationNotAllLoaded": "Nije moguće učitati sve beleške, pa ništa nije urađeno. Pokušajte ponovo."
 }

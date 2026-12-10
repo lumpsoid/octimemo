@@ -12,20 +12,19 @@ class AppLocalizationsZh extends AppLocalizations {
   String get overviewInputSearchHint => '搜索';
 
   @override
-  String get overviewOptionsMenuLabel => 'Options';
+  String get overviewOptionsMenuLabel => '选项';
 
   @override
-  String get overviewDatePickerLabel => 'Filter by date';
+  String get overviewDatePickerLabel => '按日期筛选';
 
   @override
-  String get search => 'Search';
+  String get search => '搜索';
 
   @override
-  String get close => 'Close';
+  String get close => '关闭';
 
   @override
-  String get overviewNotificationNoteCopied =>
-      'Note text copied to the clipboard';
+  String get overviewNotificationNoteCopied => '笔记文本已复制到剪贴板';
 
   @override
   String get overviewNotificationDeleteText => '笔记已删除';
@@ -55,49 +54,43 @@ class AppLocalizationsZh extends AppLocalizations {
   String get overviewTitleFilteredText => '筛选笔记';
 
   @override
-  String get overviewNotificationExported => 'Notes exported';
+  String get overviewNotificationExported => '笔记已导出';
 
   @override
   String overviewNotificationImported(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Imported $count notes',
-      one: 'Imported 1 note',
-      zero: 'No new notes to import',
+      other: '已导入 $count 条笔记',
+      zero: '没有可导入的新笔记',
     );
     return '$_temp0';
   }
 
   @override
-  String get overviewNotificationBackupMalformed =>
-      'This file is not a notes backup';
+  String get overviewNotificationBackupMalformed => '此文件不是笔记备份';
 
   @override
-  String get overviewNotificationBackupUnsupported =>
-      'This backup was made by a newer version of the app';
+  String get overviewNotificationBackupUnsupported => '此备份由更新版本的应用创建';
 
   @override
-  String get overviewNotificationActionFailed =>
-      'Something went wrong. Please try again.';
+  String get overviewNotificationActionFailed => '出了点问题，请重试。';
 
   @override
-  String get overviewLoadFailedText => 'Could not load notes';
+  String get overviewLoadFailedText => '无法加载笔记';
 
   @override
-  String get overviewExportDialogTitle => 'Choose where to save the backup';
+  String get overviewExportDialogTitle => '选择备份的保存位置';
 
   @override
-  String get overviewImportDialogTitle => 'Choose a notes backup to import';
+  String get overviewImportDialogTitle => '选择要导入的笔记备份';
 
   @override
-  String get overviewLoadingOlderText => 'Loading older notes…';
+  String get overviewLoadingOlderText => '正在加载较早的笔记…';
 
   @override
-  String get overviewOlderFailedText =>
-      'Couldn\'t load older notes. Tap to retry.';
+  String get overviewOlderFailedText => '无法加载较早的笔记。点按以重试。';
 
   @override
-  String get overviewNotificationNotAllLoaded =>
-      'Not all notes could be loaded, so nothing was done. Please try again.';
+  String get overviewNotificationNotAllLoaded => '无法加载全部笔记，因此未执行任何操作。请重试。';
 }

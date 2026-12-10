@@ -9,5 +9,21 @@
     "overviewImportOptionText": "Importieren",
     "overviewExportOptionText": "Exportieren",
     "overviewTitleText": "Notizen",
-    "overviewTitleFilteredText": "Gefilterte Notizen"
+    "overviewTitleFilteredText": "Gefilterte Notizen",
+    "overviewOptionsMenuLabel": "Optionen",
+    "overviewDatePickerLabel": "Nach Datum filtern",
+    "search": "Suchen",
+    "close": "Schließen",
+    "overviewNotificationNoteCopied": "Notiztext in die Zwischenablage kopiert",
+    "overviewNotificationExported": "Notizen exportiert",
+    "overviewNotificationImported": "{count, plural, =0{Keine neuen Notizen zum Importieren} =1{1 Notiz importiert} other{{count} Notizen importiert}}",
+    "overviewNotificationBackupMalformed": "Diese Datei ist keine Notizen-Sicherung",
+    "overviewNotificationBackupUnsupported": "Diese Sicherung wurde mit einer neueren Version der App erstellt",
+    "overviewNotificationActionFailed": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.",
+    "overviewLoadFailedText": "Notizen konnten nicht geladen werden",
+    "overviewExportDialogTitle": "Wählen Sie, wo die Sicherung gespeichert werden soll",
+    "overviewImportDialogTitle": "Wählen Sie eine Notizen-Sicherung zum Importieren",
+    "overviewLoadingOlderText": "Ältere Notizen werden geladen…",
+    "overviewOlderFailedText": "Ältere Notizen konnten nicht geladen werden. Zum Wiederholen tippen.",
+    "overviewNotificationNotAllLoaded": "Nicht alle Notizen konnten geladen werden, daher wurde nichts geändert. Bitte versuchen Sie es erneut."
 }

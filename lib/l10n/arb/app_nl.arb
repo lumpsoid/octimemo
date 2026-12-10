@@ -9,5 +9,21 @@
     "overviewImportOptionText": "Importeren",
     "overviewExportOptionText": "Exporteren",
     "overviewTitleText": "Notities",
-    "overviewTitleFilteredText": "Gefilterde notities"
+    "overviewTitleFilteredText": "Gefilterde notities",
+    "overviewOptionsMenuLabel": "Opties",
+    "overviewDatePickerLabel": "Filteren op datum",
+    "search": "Zoeken",
+    "close": "Sluiten",
+    "overviewNotificationNoteCopied": "Notitietekst gekopieerd naar het klembord",
+    "overviewNotificationExported": "Notities geëxporteerd",
+    "overviewNotificationImported": "{count, plural, =0{Geen nieuwe notities om te importeren} =1{1 notitie geïmporteerd} other{{count} notities geïmporteerd}}",
+    "overviewNotificationBackupMalformed": "Dit bestand is geen notitieback-up",
+    "overviewNotificationBackupUnsupported": "Deze back-up is gemaakt met een nieuwere versie van de app",
+    "overviewNotificationActionFailed": "Er is iets misgegaan. Probeer het opnieuw.",
+    "overviewLoadFailedText": "Kan notities niet laden",
+    "overviewExportDialogTitle": "Kies waar de back-up moet worden opgeslagen",
+    "overviewImportDialogTitle": "Kies een notitieback-up om te importeren",
+    "overviewLoadingOlderText": "Oudere notities laden…",
+    "overviewOlderFailedText": "Kan oudere notities niet laden. Tik om opnieuw te proberen.",
+    "overviewNotificationNotAllLoaded": "Niet alle notities konden worden geladen, dus er is niets gedaan. Probeer het opnieuw."
 }

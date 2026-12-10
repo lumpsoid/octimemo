@@ -12,20 +12,20 @@ class AppLocalizationsTh extends AppLocalizations {
   String get overviewInputSearchHint => 'ค้นหา';
 
   @override
-  String get overviewOptionsMenuLabel => 'Options';
+  String get overviewOptionsMenuLabel => 'ตัวเลือก';
 
   @override
-  String get overviewDatePickerLabel => 'Filter by date';
+  String get overviewDatePickerLabel => 'กรองตามวันที่';
 
   @override
-  String get search => 'Search';
+  String get search => 'ค้นหา';
 
   @override
-  String get close => 'Close';
+  String get close => 'ปิด';
 
   @override
   String get overviewNotificationNoteCopied =>
-      'Note text copied to the clipboard';
+      'คัดลอกข้อความบันทึกไปยังคลิปบอร์ดแล้ว';
 
   @override
   String get overviewNotificationDeleteText => 'บันทึกถูกลบ';
@@ -55,49 +55,49 @@ class AppLocalizationsTh extends AppLocalizations {
   String get overviewTitleFilteredText => 'บันทึกย่อที่กรองแล้ว';
 
   @override
-  String get overviewNotificationExported => 'Notes exported';
+  String get overviewNotificationExported => 'ส่งออกบันทึกแล้ว';
 
   @override
   String overviewNotificationImported(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Imported $count notes',
-      one: 'Imported 1 note',
-      zero: 'No new notes to import',
+      other: 'นำเข้าบันทึก $count รายการแล้ว',
+      zero: 'ไม่มีบันทึกใหม่ให้นำเข้า',
     );
     return '$_temp0';
   }
 
   @override
   String get overviewNotificationBackupMalformed =>
-      'This file is not a notes backup';
+      'ไฟล์นี้ไม่ใช่ข้อมูลสำรองของบันทึก';
 
   @override
   String get overviewNotificationBackupUnsupported =>
-      'This backup was made by a newer version of the app';
+      'ข้อมูลสำรองนี้สร้างจากแอปเวอร์ชันที่ใหม่กว่า';
 
   @override
   String get overviewNotificationActionFailed =>
-      'Something went wrong. Please try again.';
+      'เกิดข้อผิดพลาด โปรดลองอีกครั้ง';
 
   @override
-  String get overviewLoadFailedText => 'Could not load notes';
+  String get overviewLoadFailedText => 'โหลดบันทึกไม่ได้';
 
   @override
-  String get overviewExportDialogTitle => 'Choose where to save the backup';
+  String get overviewExportDialogTitle => 'เลือกตำแหน่งที่จะจัดเก็บข้อมูลสำรอง';
 
   @override
-  String get overviewImportDialogTitle => 'Choose a notes backup to import';
+  String get overviewImportDialogTitle =>
+      'เลือกข้อมูลสำรองของบันทึกที่จะนำเข้า';
 
   @override
-  String get overviewLoadingOlderText => 'Loading older notes…';
+  String get overviewLoadingOlderText => 'กำลังโหลดบันทึกที่เก่ากว่า…';
 
   @override
   String get overviewOlderFailedText =>
-      'Couldn\'t load older notes. Tap to retry.';
+      'โหลดบันทึกที่เก่ากว่าไม่ได้ แตะเพื่อลองอีกครั้ง';
 
   @override
   String get overviewNotificationNotAllLoaded =>
-      'Not all notes could be loaded, so nothing was done. Please try again.';
+      'โหลดบันทึกได้ไม่ครบ จึงไม่มีการดำเนินการใดๆ โปรดลองอีกครั้ง';
 }
