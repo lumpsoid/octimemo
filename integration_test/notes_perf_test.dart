@@ -174,8 +174,10 @@ void main() {
 
 /// Types [text] into [field] one character at a time, [rounds] times, and
 /// records each keystroke's time (the change handler plus the frame it
-/// causes) and the engine's frame timings while typing. Between rounds the
-/// field is cleared, untimed and with its frames left out.
+/// causes), its time until no more frames are scheduled (work the keystroke
+/// left for later frames, such as a filter run in slices, is done) and the
+/// engine's frame timings while typing. Between rounds the field is
+/// cleared, untimed and with its frames left out.
 Future<void> _typing(
   WidgetTester tester,
   Finder field,
@@ -186,6 +188,7 @@ Future<void> _typing(
 }) async {
   final times = <int>[];
   final handlerTimes = <int>[];
+  final settledTimes = <int>[];
   final byLength = [for (var i = 0; i < text.length; i++) <int>[]];
   final frames = _Frames();
   for (var round = 0; round < rounds; round++) {
@@ -201,6 +204,11 @@ Future<void> _typing(
       await tester.pump();
       times.add(sw.elapsedMicroseconds);
       byLength[i - 1].add(sw.elapsedMicroseconds);
+      while (SchedulerBinding.instance.hasScheduledFrame &&
+          sw.elapsed < const Duration(seconds: 2)) {
+        await tester.pump();
+      }
+      settledTimes.add(sw.elapsedMicroseconds);
     }
     await frames.pause(tester);
   }
@@ -211,6 +219,7 @@ Future<void> _typing(
     record('$label keystroke median by length', medians.join(' / '));
   }
   record('$label keystroke handler only', _stats(handlerTimes));
+  record('$label keystroke to settled', _stats(settledTimes));
   record('$label frames', frames.summary());
 }
 
