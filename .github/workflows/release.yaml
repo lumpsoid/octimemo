@@ -55,7 +55,7 @@ jobs:
 
   gate:
     needs: verify
-    uses: VeryGoodOpenSource/very_good_workflows/.github/workflows/flutter_package.yml@v1
+    uses: VeryGoodOpenSource/very_good_workflows/.github/workflows/flutter_package.yml@v2
     with:
       flutter_channel: stable
       # Keep in step with main.yaml.
