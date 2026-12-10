@@ -2,7 +2,7 @@
   "_meta": {
     "deleted": null,
     "fields": {
-      "body": "2026-12-10T12:13:13.501254+00:00",
+      "body": "2026-12-10T15:06:09.394410+00:00",
       "status": "2026-12-10T14:57:48.852127+00:00",
       "title": "2026-12-10T12:13:13.501254+00:00"
     },
@@ -14,7 +14,7 @@
     },
     "v": 2
   },
-  "body": "OverviewState.withSavedAll filters, appends and sorts the whole list on every save. Measured 2026-12-10, OnePlus 6, profile (median ms, 3650 / 7300 / 30000): withSaved 5.8 / 11.6 / 67; loaded 5.5 / 10.9 / 63. A new note has the largest id, so appending (or replacing in place on edit) needs no sort.",
+  "body": "OverviewState.withSavedAll filters, appends and sorts the whole list on every save. Measured 2026-12-10, OnePlus 6, profile (median ms, 3650 / 7300 / 30000): withSaved 5.8 / 11.6 / 67; loaded 5.5 / 10.9 / 63. A new note has the largest id, so appending (or replacing in place on edit) needs no sort.\n\nDone 2026-12-10 (9649b03, 4be5d06, merged on master). OnePlus 6, profile, median ms (3650 / 7300 / 30000): withSaved 0.00 / 0.00 / 0.00 (also with a read right after); loaded 0.27 / 0.56 / 2.4-3.3. withSavedAll (import) still sorts.",
   "created": "2026-12-10T12:13:13.501254+00:00",
   "id": "554db7",
   "status": "doing",
@@ -22,5 +22,5 @@
     "perf"
   ],
   "title": "perf: stop re-sorting all notes on every save",
-  "updated": "2026-12-10T14:57:48.852127+00:00"
+  "updated": "2026-12-10T15:06:09.394410+00:00"
 }
