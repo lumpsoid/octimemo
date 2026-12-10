@@ -2,7 +2,7 @@
   "_meta": {
     "deleted": null,
     "fields": {
-      "body": "2026-12-10T12:27:32.658897+00:00",
+      "body": "2026-12-10T13:13:04.070617+00:00",
       "status": "2026-12-10T12:52:39.296928+00:00",
       "title": "2026-12-10T12:27:32.658897+00:00"
     },
@@ -14,7 +14,7 @@
     },
     "v": 2
   },
-  "body": "Split from 8c59e6. QueryFilter.apply runs note.body.toLowerCase().contains(query) on every note, every search keystroke. Search is the remaining slow path: OnePlus 6, profile, after bc66b9d (median ms, 3650 / 7300 / 30000): filter.query 8.3 / 19.2 / 108; ui.search keystroke total 65 / 83 / 174, of which the frame build is most of it (7 of 15 frames over 16.7 ms).\n\nTried and dropped: caching lowercased bodies in an Expando per note measured no faster, so the cost is the substring scan over the bodies, not only the lowercasing.\n\nNext to try, measuring each on the phone with integration_test/notes_perf_test.dart:\n- a case-insensitive RegExp(RegExp.escape(query), caseSensitive: false).hasMatch(body), no per-note allocation; check it matches toLowerCase semantics for non-ASCII (ru)\n- incremental search: when the new query extends the old one, filter the previous result instead of all notes\n- a lowercased copy of the bodies kept alongside the notes in state (built on load/save), if the scan itself turns out cheap",
+  "body": "Split from 8c59e6. QueryFilter.apply runs note.body.toLowerCase().contains(query) on every note, every search keystroke. Search is the remaining slow path: OnePlus 6, profile, after bc66b9d (median ms, 3650 / 7300 / 30000): filter.query 8.3 / 19.2 / 108; ui.search keystroke total 65 / 83 / 174, of which the frame build is most of it (7 of 15 frames over 16.7 ms).\n\nTried and dropped: caching lowercased bodies in an Expando per note measured no faster, so the cost is the substring scan over the bodies, not only the lowercasing.\n\nNext to try, measuring each on the phone with integration_test/notes_perf_test.dart:\n- a case-insensitive RegExp(RegExp.escape(query), caseSensitive: false).hasMatch(body), no per-note allocation; check it matches toLowerCase semantics for non-ASCII (ru)\n- incremental search: when the new query extends the old one, filter the previous result instead of all notes\n- a lowercased copy of the bodies kept alongside the notes in state (built on load/save), if the scan itself turns out cheap\n\nLog:\n- 2026-12-10: 7a7d731 perf(overview): narrow a search from the notes already shown; 3d77359 test(perf): type the search several times (42 search keystrokes per size). OnePlus 6, profile, alternating A/B runs against bc66b9d, ui.search keystroke median ms (3650 / 7300 / 30000): 69-72 / 85 / 157-169 -> 62-64 / 63-66 / 90-101. Per typed length at 30000 (i/in/inv/invo/...): base 114/128/162/156/161/158/159, narrowing 126/146/177/75/80/98/89. Narrowing helps only once the prefix stops matching nearly every note: the generated bodies contain 'meeting', so 'i' and 'in' match almost all and 'inv' is still a full scan.\n- Still open: the per-note scan cost on short prefixes (115-175 ms at 30000). Next: case-insensitive RegExp.",
   "created": "2026-12-10T12:27:32.658897+00:00",
   "id": "e958f9",
   "status": "doing",
@@ -22,5 +22,5 @@
     "perf"
   ],
   "title": "perf: make the query filter cheap per note",
-  "updated": "2026-12-10T12:52:39.296928+00:00"
+  "updated": "2026-12-10T13:13:04.070617+00:00"
 }
