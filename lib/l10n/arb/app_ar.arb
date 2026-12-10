@@ -9,5 +9,21 @@
     "overviewImportOptionText": "استيراد",
     "overviewExportOptionText": "تصدير",
     "overviewTitleText": "ملاحظات",
-    "overviewTitleFilteredText": "ملاحظات مفلترة"
+    "overviewTitleFilteredText": "ملاحظات مفلترة",
+    "overviewOptionsMenuLabel": "الخيارات",
+    "overviewDatePickerLabel": "التصفية حسب التاريخ",
+    "search": "بحث",
+    "close": "إغلاق",
+    "overviewNotificationNoteCopied": "تم نسخ نص الملاحظة إلى الحافظة",
+    "overviewNotificationExported": "تم تصدير الملاحظات",
+    "overviewNotificationImported": "{count, plural, =0{لا توجد ملاحظات جديدة للاستيراد} =1{تم استيراد ملاحظة واحدة} =2{تم استيراد ملاحظتين} few{تم استيراد {count} ملاحظات} many{تم استيراد {count} ملاحظة} other{تم استيراد {count} ملاحظة}}",
+    "overviewNotificationBackupMalformed": "هذا الملف ليس نسخة احتياطية للملاحظات",
+    "overviewNotificationBackupUnsupported": "تم إنشاء هذه النسخة الاحتياطية بإصدار أحدث من التطبيق",
+    "overviewNotificationActionFailed": "حدث خطأ ما. يرجى المحاولة مرة أخرى.",
+    "overviewLoadFailedText": "تعذر تحميل الملاحظات",
+    "overviewExportDialogTitle": "اختر مكان حفظ النسخة الاحتياطية",
+    "overviewImportDialogTitle": "اختر نسخة احتياطية للملاحظات لاستيرادها",
+    "overviewLoadingOlderText": "جارٍ تحميل الملاحظات الأقدم…",
+    "overviewOlderFailedText": "تعذر تحميل الملاحظات الأقدم. انقر لإعادة المحاولة.",
+    "overviewNotificationNotAllLoaded": "تعذر تحميل جميع الملاحظات، لذا لم يتم تنفيذ أي إجراء. يرجى المحاولة مرة أخرى."
 }

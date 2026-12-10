@@ -9,5 +9,21 @@
   "overviewImportOptionText": "导入",
   "overviewExportOptionText": "导出",
   "overviewTitleText": "笔记",
-  "overviewTitleFilteredText": "筛选笔记"
+  "overviewTitleFilteredText": "筛选笔记",
+  "overviewOptionsMenuLabel": "选项",
+  "overviewDatePickerLabel": "按日期筛选",
+  "search": "搜索",
+  "close": "关闭",
+  "overviewNotificationNoteCopied": "笔记文本已复制到剪贴板",
+  "overviewNotificationExported": "笔记已导出",
+  "overviewNotificationImported": "{count, plural, =0{没有可导入的新笔记} other{已导入 {count} 条笔记}}",
+  "overviewNotificationBackupMalformed": "此文件不是笔记备份",
+  "overviewNotificationBackupUnsupported": "此备份由更新版本的应用创建",
+  "overviewNotificationActionFailed": "出了点问题，请重试。",
+  "overviewLoadFailedText": "无法加载笔记",
+  "overviewExportDialogTitle": "选择备份的保存位置",
+  "overviewImportDialogTitle": "选择要导入的笔记备份",
+  "overviewLoadingOlderText": "正在加载较早的笔记…",
+  "overviewOlderFailedText": "无法加载较早的笔记。点按以重试。",
+  "overviewNotificationNotAllLoaded": "无法加载全部笔记，因此未执行任何操作。请重试。"
 }

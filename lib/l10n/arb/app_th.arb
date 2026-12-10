@@ -9,5 +9,21 @@
   "overviewImportOptionText": "นำเข้า",
   "overviewExportOptionText": "ส่งออก",
   "overviewTitleText": "บันทึกย่อ",
-  "overviewTitleFilteredText": "บันทึกย่อที่กรองแล้ว"
+  "overviewTitleFilteredText": "บันทึกย่อที่กรองแล้ว",
+  "overviewOptionsMenuLabel": "ตัวเลือก",
+  "overviewDatePickerLabel": "กรองตามวันที่",
+  "search": "ค้นหา",
+  "close": "ปิด",
+  "overviewNotificationNoteCopied": "คัดลอกข้อความบันทึกไปยังคลิปบอร์ดแล้ว",
+  "overviewNotificationExported": "ส่งออกบันทึกแล้ว",
+  "overviewNotificationImported": "{count, plural, =0{ไม่มีบันทึกใหม่ให้นำเข้า} other{นำเข้าบันทึก {count} รายการแล้ว}}",
+  "overviewNotificationBackupMalformed": "ไฟล์นี้ไม่ใช่ข้อมูลสำรองของบันทึก",
+  "overviewNotificationBackupUnsupported": "ข้อมูลสำรองนี้สร้างจากแอปเวอร์ชันที่ใหม่กว่า",
+  "overviewNotificationActionFailed": "เกิดข้อผิดพลาด โปรดลองอีกครั้ง",
+  "overviewLoadFailedText": "โหลดบันทึกไม่ได้",
+  "overviewExportDialogTitle": "เลือกตำแหน่งที่จะจัดเก็บข้อมูลสำรอง",
+  "overviewImportDialogTitle": "เลือกข้อมูลสำรองของบันทึกที่จะนำเข้า",
+  "overviewLoadingOlderText": "กำลังโหลดบันทึกที่เก่ากว่า…",
+  "overviewOlderFailedText": "โหลดบันทึกที่เก่ากว่าไม่ได้ แตะเพื่อลองอีกครั้ง",
+  "overviewNotificationNotAllLoaded": "โหลดบันทึกได้ไม่ครบ จึงไม่มีการดำเนินการใดๆ โปรดลองอีกครั้ง"
 }

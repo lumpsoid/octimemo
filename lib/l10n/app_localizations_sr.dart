@@ -12,20 +12,20 @@ class AppLocalizationsSr extends AppLocalizations {
   String get overviewInputSearchHint => 'Pretraga';
 
   @override
-  String get overviewOptionsMenuLabel => 'Options';
+  String get overviewOptionsMenuLabel => 'Opcije';
 
   @override
-  String get overviewDatePickerLabel => 'Filter by date';
+  String get overviewDatePickerLabel => 'Filtriraj po datumu';
 
   @override
-  String get search => 'Search';
+  String get search => 'Pretraga';
 
   @override
-  String get close => 'Close';
+  String get close => 'Zatvori';
 
   @override
   String get overviewNotificationNoteCopied =>
-      'Note text copied to the clipboard';
+      'Tekst beleške je kopiran u privremenu memoriju';
 
   @override
   String get overviewNotificationDeleteText => 'Beleška je obrisana';
@@ -55,49 +55,52 @@ class AppLocalizationsSr extends AppLocalizations {
   String get overviewTitleFilteredText => 'Filtrirane beleške';
 
   @override
-  String get overviewNotificationExported => 'Notes exported';
+  String get overviewNotificationExported => 'Beleške su izvezene';
 
   @override
   String overviewNotificationImported(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Imported $count notes',
-      one: 'Imported 1 note',
-      zero: 'No new notes to import',
+      other: 'Uvezeno je $count beleški',
+      few: 'Uvezene su $count beleške',
+      one: 'Uvezena je $count beleška',
+      zero: 'Nema novih beleški za uvoz',
     );
     return '$_temp0';
   }
 
   @override
   String get overviewNotificationBackupMalformed =>
-      'This file is not a notes backup';
+      'Ova datoteka nije rezervna kopija beleški';
 
   @override
   String get overviewNotificationBackupUnsupported =>
-      'This backup was made by a newer version of the app';
+      'Ova rezervna kopija je napravljena novijom verzijom aplikacije';
 
   @override
   String get overviewNotificationActionFailed =>
-      'Something went wrong. Please try again.';
+      'Nešto nije u redu. Pokušajte ponovo.';
 
   @override
-  String get overviewLoadFailedText => 'Could not load notes';
+  String get overviewLoadFailedText => 'Nije moguće učitati beleške';
 
   @override
-  String get overviewExportDialogTitle => 'Choose where to save the backup';
+  String get overviewExportDialogTitle =>
+      'Izaberite gde da sačuvate rezervnu kopiju';
 
   @override
-  String get overviewImportDialogTitle => 'Choose a notes backup to import';
+  String get overviewImportDialogTitle =>
+      'Izaberite rezervnu kopiju beleški za uvoz';
 
   @override
-  String get overviewLoadingOlderText => 'Loading older notes…';
+  String get overviewLoadingOlderText => 'Učitavanje starijih beleški…';
 
   @override
   String get overviewOlderFailedText =>
-      'Couldn\'t load older notes. Tap to retry.';
+      'Nije moguće učitati starije beleške. Dodirnite da pokušate ponovo.';
 
   @override
   String get overviewNotificationNotAllLoaded =>
-      'Not all notes could be loaded, so nothing was done. Please try again.';
+      'Nije moguće učitati sve beleške, pa ništa nije urađeno. Pokušajte ponovo.';
 }

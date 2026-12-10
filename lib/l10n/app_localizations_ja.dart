@@ -12,20 +12,19 @@ class AppLocalizationsJa extends AppLocalizations {
   String get overviewInputSearchHint => '検索';
 
   @override
-  String get overviewOptionsMenuLabel => 'Options';
+  String get overviewOptionsMenuLabel => 'オプション';
 
   @override
-  String get overviewDatePickerLabel => 'Filter by date';
+  String get overviewDatePickerLabel => '日付で絞り込む';
 
   @override
-  String get search => 'Search';
+  String get search => '検索';
 
   @override
-  String get close => 'Close';
+  String get close => '閉じる';
 
   @override
-  String get overviewNotificationNoteCopied =>
-      'Note text copied to the clipboard';
+  String get overviewNotificationNoteCopied => 'ノートのテキストをクリップボードにコピーしました';
 
   @override
   String get overviewNotificationDeleteText => 'ノートが削除されました';
@@ -55,49 +54,45 @@ class AppLocalizationsJa extends AppLocalizations {
   String get overviewTitleFilteredText => 'フィルタされたメモ';
 
   @override
-  String get overviewNotificationExported => 'Notes exported';
+  String get overviewNotificationExported => 'ノートをエクスポートしました';
 
   @override
   String overviewNotificationImported(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Imported $count notes',
-      one: 'Imported 1 note',
-      zero: 'No new notes to import',
+      other: '$count 件のノートをインポートしました',
+      zero: 'インポートする新しいノートはありません',
     );
     return '$_temp0';
   }
 
   @override
-  String get overviewNotificationBackupMalformed =>
-      'This file is not a notes backup';
+  String get overviewNotificationBackupMalformed => 'このファイルはノートのバックアップではありません';
 
   @override
   String get overviewNotificationBackupUnsupported =>
-      'This backup was made by a newer version of the app';
+      'このバックアップは新しいバージョンのアプリで作成されています';
 
   @override
-  String get overviewNotificationActionFailed =>
-      'Something went wrong. Please try again.';
+  String get overviewNotificationActionFailed => '問題が発生しました。もう一度お試しください。';
 
   @override
-  String get overviewLoadFailedText => 'Could not load notes';
+  String get overviewLoadFailedText => 'ノートを読み込めませんでした';
 
   @override
-  String get overviewExportDialogTitle => 'Choose where to save the backup';
+  String get overviewExportDialogTitle => 'バックアップの保存先を選択してください';
 
   @override
-  String get overviewImportDialogTitle => 'Choose a notes backup to import';
+  String get overviewImportDialogTitle => 'インポートするノートのバックアップを選択してください';
 
   @override
-  String get overviewLoadingOlderText => 'Loading older notes…';
+  String get overviewLoadingOlderText => '古いノートを読み込んでいます…';
 
   @override
-  String get overviewOlderFailedText =>
-      'Couldn\'t load older notes. Tap to retry.';
+  String get overviewOlderFailedText => '古いノートを読み込めませんでした。タップして再試行してください。';
 
   @override
   String get overviewNotificationNotAllLoaded =>
-      'Not all notes could be loaded, so nothing was done. Please try again.';
+      '一部のノートを読み込めなかったため、何も実行されませんでした。もう一度お試しください。';
 }

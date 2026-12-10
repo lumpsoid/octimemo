@@ -9,5 +9,21 @@
     "overviewImportOptionText": "Importer",
     "overviewExportOptionText": "Exporter",
     "overviewTitleText": "Notes",
-    "overviewTitleFilteredText": "Notes filtrées"
+    "overviewTitleFilteredText": "Notes filtrées",
+    "overviewOptionsMenuLabel": "Options",
+    "overviewDatePickerLabel": "Filtrer par date",
+    "search": "Rechercher",
+    "close": "Fermer",
+    "overviewNotificationNoteCopied": "Texte de la note copié dans le presse-papiers",
+    "overviewNotificationExported": "Notes exportées",
+    "overviewNotificationImported": "{count, plural, =0{Aucune nouvelle note à importer} =1{1 note importée} other{{count} notes importées}}",
+    "overviewNotificationBackupMalformed": "Ce fichier n'est pas une sauvegarde de notes",
+    "overviewNotificationBackupUnsupported": "Cette sauvegarde a été créée par une version plus récente de l'application",
+    "overviewNotificationActionFailed": "Une erreur s'est produite. Veuillez réessayer.",
+    "overviewLoadFailedText": "Impossible de charger les notes",
+    "overviewExportDialogTitle": "Choisissez où enregistrer la sauvegarde",
+    "overviewImportDialogTitle": "Choisissez une sauvegarde de notes à importer",
+    "overviewLoadingOlderText": "Chargement des notes plus anciennes…",
+    "overviewOlderFailedText": "Impossible de charger les notes plus anciennes. Appuyez pour réessayer.",
+    "overviewNotificationNotAllLoaded": "Toutes les notes n'ont pas pu être chargées, aucune action n'a donc été effectuée. Veuillez réessayer."
 }

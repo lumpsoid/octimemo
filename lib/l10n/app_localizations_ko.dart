@@ -12,20 +12,19 @@ class AppLocalizationsKo extends AppLocalizations {
   String get overviewInputSearchHint => '검색';
 
   @override
-  String get overviewOptionsMenuLabel => 'Options';
+  String get overviewOptionsMenuLabel => '옵션';
 
   @override
-  String get overviewDatePickerLabel => 'Filter by date';
+  String get overviewDatePickerLabel => '날짜로 필터링';
 
   @override
-  String get search => 'Search';
+  String get search => '검색';
 
   @override
-  String get close => 'Close';
+  String get close => '닫기';
 
   @override
-  String get overviewNotificationNoteCopied =>
-      'Note text copied to the clipboard';
+  String get overviewNotificationNoteCopied => '노트 텍스트가 클립보드에 복사되었습니다';
 
   @override
   String get overviewNotificationDeleteText => '노트가 삭제되었습니다';
@@ -55,49 +54,45 @@ class AppLocalizationsKo extends AppLocalizations {
   String get overviewTitleFilteredText => '필터된 메모';
 
   @override
-  String get overviewNotificationExported => 'Notes exported';
+  String get overviewNotificationExported => '노트를 내보냈습니다';
 
   @override
   String overviewNotificationImported(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Imported $count notes',
-      one: 'Imported 1 note',
-      zero: 'No new notes to import',
+      other: '노트 $count개를 가져왔습니다',
+      zero: '가져올 새 노트가 없습니다',
     );
     return '$_temp0';
   }
 
   @override
-  String get overviewNotificationBackupMalformed =>
-      'This file is not a notes backup';
+  String get overviewNotificationBackupMalformed => '이 파일은 노트 백업이 아닙니다';
 
   @override
   String get overviewNotificationBackupUnsupported =>
-      'This backup was made by a newer version of the app';
+      '이 백업은 최신 버전의 앱에서 만들어졌습니다';
 
   @override
-  String get overviewNotificationActionFailed =>
-      'Something went wrong. Please try again.';
+  String get overviewNotificationActionFailed => '문제가 발생했습니다. 다시 시도해 주세요.';
 
   @override
-  String get overviewLoadFailedText => 'Could not load notes';
+  String get overviewLoadFailedText => '노트를 불러올 수 없습니다';
 
   @override
-  String get overviewExportDialogTitle => 'Choose where to save the backup';
+  String get overviewExportDialogTitle => '백업을 저장할 위치를 선택하세요';
 
   @override
-  String get overviewImportDialogTitle => 'Choose a notes backup to import';
+  String get overviewImportDialogTitle => '가져올 노트 백업을 선택하세요';
 
   @override
-  String get overviewLoadingOlderText => 'Loading older notes…';
+  String get overviewLoadingOlderText => '이전 노트를 불러오는 중…';
 
   @override
-  String get overviewOlderFailedText =>
-      'Couldn\'t load older notes. Tap to retry.';
+  String get overviewOlderFailedText => '이전 노트를 불러올 수 없습니다. 탭하여 다시 시도하세요.';
 
   @override
   String get overviewNotificationNotAllLoaded =>
-      'Not all notes could be loaded, so nothing was done. Please try again.';
+      '일부 노트를 불러올 수 없어 아무 작업도 하지 않았습니다. 다시 시도해 주세요.';
 }

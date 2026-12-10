@@ -12,20 +12,20 @@ class AppLocalizationsUk extends AppLocalizations {
   String get overviewInputSearchHint => 'Пошук';
 
   @override
-  String get overviewOptionsMenuLabel => 'Options';
+  String get overviewOptionsMenuLabel => 'Параметри';
 
   @override
-  String get overviewDatePickerLabel => 'Filter by date';
+  String get overviewDatePickerLabel => 'Фільтр за датою';
 
   @override
-  String get search => 'Search';
+  String get search => 'Пошук';
 
   @override
-  String get close => 'Close';
+  String get close => 'Закрити';
 
   @override
   String get overviewNotificationNoteCopied =>
-      'Note text copied to the clipboard';
+      'Текст нотатки скопійовано в буфер обміну';
 
   @override
   String get overviewNotificationDeleteText => 'Нотатку видалено';
@@ -55,49 +55,53 @@ class AppLocalizationsUk extends AppLocalizations {
   String get overviewTitleFilteredText => 'Відфільтровані нотатки';
 
   @override
-  String get overviewNotificationExported => 'Notes exported';
+  String get overviewNotificationExported => 'Нотатки експортовано';
 
   @override
   String overviewNotificationImported(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Imported $count notes',
-      one: 'Imported 1 note',
-      zero: 'No new notes to import',
+      other: 'Імпортовано $count нотатки',
+      many: 'Імпортовано $count нотаток',
+      few: 'Імпортовано $count нотатки',
+      one: 'Імпортовано $count нотатку',
+      zero: 'Немає нових нотаток для імпорту',
     );
     return '$_temp0';
   }
 
   @override
   String get overviewNotificationBackupMalformed =>
-      'This file is not a notes backup';
+      'Цей файл не є резервною копією нотаток';
 
   @override
   String get overviewNotificationBackupUnsupported =>
-      'This backup was made by a newer version of the app';
+      'Цю резервну копію створено новішою версією застосунку';
 
   @override
   String get overviewNotificationActionFailed =>
-      'Something went wrong. Please try again.';
+      'Щось пішло не так. Спробуйте ще раз.';
 
   @override
-  String get overviewLoadFailedText => 'Could not load notes';
+  String get overviewLoadFailedText => 'Не вдалося завантажити нотатки';
 
   @override
-  String get overviewExportDialogTitle => 'Choose where to save the backup';
+  String get overviewExportDialogTitle =>
+      'Виберіть, куди зберегти резервну копію';
 
   @override
-  String get overviewImportDialogTitle => 'Choose a notes backup to import';
+  String get overviewImportDialogTitle =>
+      'Виберіть резервну копію нотаток для імпорту';
 
   @override
-  String get overviewLoadingOlderText => 'Loading older notes…';
+  String get overviewLoadingOlderText => 'Завантаження старіших нотаток…';
 
   @override
   String get overviewOlderFailedText =>
-      'Couldn\'t load older notes. Tap to retry.';
+      'Не вдалося завантажити старіші нотатки. Торкніться, щоб повторити.';
 
   @override
   String get overviewNotificationNotAllLoaded =>
-      'Not all notes could be loaded, so nothing was done. Please try again.';
+      'Не вдалося завантажити всі нотатки, тому нічого не зроблено. Спробуйте ще раз.';
 }

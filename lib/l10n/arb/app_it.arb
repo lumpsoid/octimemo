@@ -9,5 +9,21 @@
     "overviewImportOptionText": "Importa",
     "overviewExportOptionText": "Esporta",
     "overviewTitleText": "Note",
-    "overviewTitleFilteredText": "Note filtrate"
+    "overviewTitleFilteredText": "Note filtrate",
+    "overviewOptionsMenuLabel": "Opzioni",
+    "overviewDatePickerLabel": "Filtra per data",
+    "search": "Cerca",
+    "close": "Chiudi",
+    "overviewNotificationNoteCopied": "Testo della nota copiato negli appunti",
+    "overviewNotificationExported": "Note esportate",
+    "overviewNotificationImported": "{count, plural, =0{Nessuna nuova nota da importare} =1{1 nota importata} other{{count} note importate}}",
+    "overviewNotificationBackupMalformed": "Questo file non è un backup di note",
+    "overviewNotificationBackupUnsupported": "Questo backup è stato creato con una versione più recente dell'app",
+    "overviewNotificationActionFailed": "Qualcosa è andato storto. Riprova.",
+    "overviewLoadFailedText": "Impossibile caricare le note",
+    "overviewExportDialogTitle": "Scegli dove salvare il backup",
+    "overviewImportDialogTitle": "Scegli un backup di note da importare",
+    "overviewLoadingOlderText": "Caricamento delle note meno recenti…",
+    "overviewOlderFailedText": "Impossibile caricare le note meno recenti. Tocca per riprovare.",
+    "overviewNotificationNotAllLoaded": "Non è stato possibile caricare tutte le note, quindi non è stato fatto nulla. Riprova."
 }
