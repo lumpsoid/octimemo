@@ -16,10 +16,17 @@
   ],
   "useGitignore": true,
   "words": [
+    "behaviour",
     "Contador",
+    "dedup",
     "localizable",
     "mostrado",
+    "noqa",
+    "octimemo",
+    "octimemos",
     "página",
+    "snackbars",
+    "sqflite",
     "Texto"
   ]
 }
