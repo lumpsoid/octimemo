@@ -157,4 +157,37 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get settingsLanguageSystem => 'Мова системи';
+
+  @override
+  String get settingsNotesSection => 'Нотатки';
+
+  @override
+  String get settingsDateTitle => 'Формат дати';
+
+  @override
+  String get settingsDateIso => 'ISO';
+
+  @override
+  String get settingsDateRegional => 'Регіональний';
+
+  @override
+  String get settingsDateRelative => 'Відносний';
+
+  @override
+  String get dateJustNow => 'щойно';
+
+  @override
+  String dateMinutesAgo(int count) {
+    return '$count хв тому';
+  }
+
+  @override
+  String dateHoursAgo(int count) {
+    return '$count год тому';
+  }
+
+  @override
+  String dateDaysAgo(int count) {
+    return '$count дн тому';
+  }
 }

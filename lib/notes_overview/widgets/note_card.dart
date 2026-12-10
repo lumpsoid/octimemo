@@ -1,17 +1,27 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:octimemo/l10n/l10n.dart';
 import 'package:octimemo/models/note.dart';
 import 'package:octimemo/notes_overview/notes_overview.dart';
+import 'package:octimemo/settings/models/models.dart';
 
 class NoteCard extends StatefulWidget {
   const NoteCard({
     required this.note,
+    required this.settings,
+    required this.now,
     required this.controller,
     required this.report,
     super.key,
   });
 
   final Note note;
+
+  /// How the card reads and what its gestures do.
+  final Settings settings;
+
+  /// The clock, for a date that reads relative to now.
+  final DateTime Function() now;
   final OverviewController controller;
   final ReportOutcome report;
 
@@ -104,7 +114,13 @@ class _NoteCardState extends State<NoteCard> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    note.getDateCreatedFormatted(),
+                    widget.settings.dateStyle.format(
+                      note.getDateCreated(),
+                      now: widget.now(),
+                      locale: Localizations.localeOf(context).toString(),
+                      use24h: MediaQuery.alwaysUse24HourFormatOf(context),
+                      l10n: context.l10n,
+                    ),
                     style: TextTheme.of(context).bodySmall!.copyWith(
                           color: ColorScheme.of(context).secondary,
                         ),

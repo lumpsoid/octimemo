@@ -157,4 +157,37 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get settingsLanguageSystem => 'Језик система';
+
+  @override
+  String get settingsNotesSection => 'Белешке';
+
+  @override
+  String get settingsDateTitle => 'Формат датума';
+
+  @override
+  String get settingsDateIso => 'ISO';
+
+  @override
+  String get settingsDateRegional => 'Регионални';
+
+  @override
+  String get settingsDateRelative => 'Релативни';
+
+  @override
+  String get dateJustNow => 'управо';
+
+  @override
+  String dateMinutesAgo(int count) {
+    return 'пре $count мин';
+  }
+
+  @override
+  String dateHoursAgo(int count) {
+    return 'пре $count ч';
+  }
+
+  @override
+  String dateDaysAgo(int count) {
+    return 'пре $count д';
+  }
 }

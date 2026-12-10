@@ -157,4 +157,37 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get settingsLanguageSystem => 'Systeemtaal';
+
+  @override
+  String get settingsNotesSection => 'Notities';
+
+  @override
+  String get settingsDateTitle => 'Datumnotatie';
+
+  @override
+  String get settingsDateIso => 'ISO';
+
+  @override
+  String get settingsDateRegional => 'Regionaal';
+
+  @override
+  String get settingsDateRelative => 'Relatief';
+
+  @override
+  String get dateJustNow => 'zojuist';
+
+  @override
+  String dateMinutesAgo(int count) {
+    return '$count min geleden';
+  }
+
+  @override
+  String dateHoursAgo(int count) {
+    return '$count u geleden';
+  }
+
+  @override
+  String dateDaysAgo(int count) {
+    return '$count d geleden';
+  }
 }

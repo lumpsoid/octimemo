@@ -154,4 +154,37 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get settingsLanguageSystem => 'ภาษาของระบบ';
+
+  @override
+  String get settingsNotesSection => 'บันทึก';
+
+  @override
+  String get settingsDateTitle => 'รูปแบบวันที่';
+
+  @override
+  String get settingsDateIso => 'ISO';
+
+  @override
+  String get settingsDateRegional => 'ตามภูมิภาค';
+
+  @override
+  String get settingsDateRelative => 'แบบสัมพัทธ์';
+
+  @override
+  String get dateJustNow => 'เมื่อสักครู่';
+
+  @override
+  String dateMinutesAgo(int count) {
+    return '$count นาทีที่แล้ว';
+  }
+
+  @override
+  String dateHoursAgo(int count) {
+    return '$count ชม. ที่แล้ว';
+  }
+
+  @override
+  String dateDaysAgo(int count) {
+    return '$count วันที่แล้ว';
+  }
 }

@@ -149,4 +149,37 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get settingsLanguageSystem => '시스템 언어';
+
+  @override
+  String get settingsNotesSection => '메모';
+
+  @override
+  String get settingsDateTitle => '날짜 형식';
+
+  @override
+  String get settingsDateIso => 'ISO';
+
+  @override
+  String get settingsDateRegional => '지역 형식';
+
+  @override
+  String get settingsDateRelative => '상대 시간';
+
+  @override
+  String get dateJustNow => '방금';
+
+  @override
+  String dateMinutesAgo(int count) {
+    return '$count분 전';
+  }
+
+  @override
+  String dateHoursAgo(int count) {
+    return '$count시간 전';
+  }
+
+  @override
+  String dateDaysAgo(int count) {
+    return '$count일 전';
+  }
 }

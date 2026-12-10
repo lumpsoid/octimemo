@@ -7,9 +7,12 @@ import 'package:octimemo/settings/widgets/choice_tile.dart';
 /// Shows every setting and changes them through [settings]. A change shows
 /// once it is saved; a failed save says so and leaves the setting as it was.
 class SettingsPage extends StatelessWidget {
-  const SettingsPage({required this.settings, super.key});
+  const SettingsPage({required this.settings, required this.now, super.key});
 
   final SettingsController settings;
+
+  /// The clock, for the date format examples.
+  final DateTime Function() now;
 
   Future<void> _change(
     BuildContext context,
@@ -27,6 +30,18 @@ class SettingsPage extends StatelessWidget {
             SnackBar(content: Text(context.l10n.settingsSaveFailedText)),
           );
     }
+  }
+
+  /// A note written five minutes ago, dated in [style].
+  String _example(BuildContext context, DateStyle style) {
+    final at = now();
+    return style.format(
+      at.subtract(const Duration(minutes: 5)),
+      now: at,
+      locale: Localizations.localeOf(context).toString(),
+      use24h: MediaQuery.alwaysUse24HourFormatOf(context),
+      l10n: context.l10n,
+    );
   }
 
   @override
@@ -63,6 +78,20 @@ class SettingsPage extends StatelessWidget {
                   : _languageNames[language.languageCode]!,
               onChanged: (language) =>
                   _change(context, (s) => s.withLanguage(language)),
+            ),
+            _SectionHeader(l10n.settingsNotesSection),
+            ChoiceTile<DateStyle>(
+              icon: Icons.schedule,
+              title: l10n.settingsDateTitle,
+              current: current.dateStyle,
+              values: DateStyle.values,
+              label: (style) => '${switch (style) {
+                DateStyle.iso => l10n.settingsDateIso,
+                DateStyle.regional => l10n.settingsDateRegional,
+                DateStyle.relative => l10n.settingsDateRelative,
+              }} · ${_example(context, style)}',
+              onChanged: (style) =>
+                  _change(context, (s) => s.withDateStyle(style)),
             ),
           ],
         ),

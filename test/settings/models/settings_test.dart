@@ -8,7 +8,11 @@ void main() {
   });
 
   test('stored values come back as they were', () {
-    const settings = Settings(theme: ThemeChoice.black, language: Locale('de'));
+    const settings = Settings(
+      theme: ThemeChoice.black,
+      language: Locale('de'),
+      dateStyle: DateStyle.relative,
+    );
     expect(Settings.fromStored(settings.toStored()), settings);
   });
 

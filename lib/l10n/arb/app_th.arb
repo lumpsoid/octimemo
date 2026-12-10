@@ -46,5 +46,14 @@
     "settingsThemeBlack": "ดำสนิท",
     "settingsSaveFailedText": "บันทึกการตั้งค่าไม่สำเร็จ",
     "settingsLanguageTitle": "ภาษา",
-    "settingsLanguageSystem": "ภาษาของระบบ"
+    "settingsLanguageSystem": "ภาษาของระบบ",
+    "settingsNotesSection": "บันทึก",
+    "settingsDateTitle": "รูปแบบวันที่",
+    "settingsDateIso": "ISO",
+    "settingsDateRegional": "ตามภูมิภาค",
+    "settingsDateRelative": "แบบสัมพัทธ์",
+    "dateJustNow": "เมื่อสักครู่",
+    "dateMinutesAgo": "{count} นาทีที่แล้ว",
+    "dateHoursAgo": "{count} ชม. ที่แล้ว",
+    "dateDaysAgo": "{count} วันที่แล้ว"
 }

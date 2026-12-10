@@ -157,4 +157,37 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingsLanguageSystem => 'Langue du système';
+
+  @override
+  String get settingsNotesSection => 'Notes';
+
+  @override
+  String get settingsDateTitle => 'Format de date';
+
+  @override
+  String get settingsDateIso => 'ISO';
+
+  @override
+  String get settingsDateRegional => 'Régional';
+
+  @override
+  String get settingsDateRelative => 'Relatif';
+
+  @override
+  String get dateJustNow => 'à l\'instant';
+
+  @override
+  String dateMinutesAgo(int count) {
+    return 'il y a $count min';
+  }
+
+  @override
+  String dateHoursAgo(int count) {
+    return 'il y a $count h';
+  }
+
+  @override
+  String dateDaysAgo(int count) {
+    return 'il y a $count j';
+  }
 }

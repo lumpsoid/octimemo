@@ -46,5 +46,14 @@
     "settingsThemeBlack": "Schwarz",
     "settingsSaveFailedText": "Die Einstellung konnte nicht gespeichert werden",
     "settingsLanguageTitle": "Sprache",
-    "settingsLanguageSystem": "Systemsprache"
+    "settingsLanguageSystem": "Systemsprache",
+    "settingsNotesSection": "Notizen",
+    "settingsDateTitle": "Datumsformat",
+    "settingsDateIso": "ISO",
+    "settingsDateRegional": "Regional",
+    "settingsDateRelative": "Relativ",
+    "dateJustNow": "gerade eben",
+    "dateMinutesAgo": "vor {count} Min.",
+    "dateHoursAgo": "vor {count} Std.",
+    "dateDaysAgo": "vor {count} T."
 }

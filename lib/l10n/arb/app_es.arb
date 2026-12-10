@@ -46,5 +46,14 @@
     "settingsThemeBlack": "Negro",
     "settingsSaveFailedText": "No se pudo guardar el ajuste",
     "settingsLanguageTitle": "Idioma",
-    "settingsLanguageSystem": "Idioma del sistema"
+    "settingsLanguageSystem": "Idioma del sistema",
+    "settingsNotesSection": "Notas",
+    "settingsDateTitle": "Formato de fecha",
+    "settingsDateIso": "ISO",
+    "settingsDateRegional": "Regional",
+    "settingsDateRelative": "Relativo",
+    "dateJustNow": "ahora mismo",
+    "dateMinutesAgo": "hace {count} min",
+    "dateHoursAgo": "hace {count} h",
+    "dateDaysAgo": "hace {count} d"
 }

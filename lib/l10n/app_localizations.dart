@@ -405,6 +405,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'System default'**
   String get settingsLanguageSystem;
+
+  /// No description provided for @settingsNotesSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get settingsNotesSection;
+
+  /// No description provided for @settingsDateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Date format'**
+  String get settingsDateTitle;
+
+  /// No description provided for @settingsDateIso.
+  ///
+  /// In en, this message translates to:
+  /// **'ISO'**
+  String get settingsDateIso;
+
+  /// No description provided for @settingsDateRegional.
+  ///
+  /// In en, this message translates to:
+  /// **'Regional'**
+  String get settingsDateRegional;
+
+  /// No description provided for @settingsDateRelative.
+  ///
+  /// In en, this message translates to:
+  /// **'Relative'**
+  String get settingsDateRelative;
+
+  /// No description provided for @dateJustNow.
+  ///
+  /// In en, this message translates to:
+  /// **'just now'**
+  String get dateJustNow;
+
+  /// A note's date, minutes ago; abbreviated so no plural forms are needed
+  ///
+  /// In en, this message translates to:
+  /// **'{count} min ago'**
+  String dateMinutesAgo(int count);
+
+  /// A note's date, hours ago; abbreviated so no plural forms are needed
+  ///
+  /// In en, this message translates to:
+  /// **'{count} h ago'**
+  String dateHoursAgo(int count);
+
+  /// A note's date, days ago; abbreviated so no plural forms are needed
+  ///
+  /// In en, this message translates to:
+  /// **'{count} d ago'**
+  String dateDaysAgo(int count);
 }
 
 class _AppLocalizationsDelegate

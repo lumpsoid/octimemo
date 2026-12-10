@@ -46,5 +46,14 @@
     "settingsThemeBlack": "검정",
     "settingsSaveFailedText": "설정을 저장하지 못했습니다",
     "settingsLanguageTitle": "언어",
-    "settingsLanguageSystem": "시스템 언어"
+    "settingsLanguageSystem": "시스템 언어",
+    "settingsNotesSection": "메모",
+    "settingsDateTitle": "날짜 형식",
+    "settingsDateIso": "ISO",
+    "settingsDateRegional": "지역 형식",
+    "settingsDateRelative": "상대 시간",
+    "dateJustNow": "방금",
+    "dateMinutesAgo": "{count}분 전",
+    "dateHoursAgo": "{count}시간 전",
+    "dateDaysAgo": "{count}일 전"
 }

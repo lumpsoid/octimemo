@@ -24,11 +24,13 @@ class NotesOverviewScreen extends StatefulWidget {
 
 class _NotesOverviewScreenState extends State<NotesOverviewScreen> {
   late final OverviewController controller;
+  late final DateTime Function() _now;
 
   @override
   void initState() {
     super.initState();
     final deps = Deps.current;
+    _now = deps.now;
     controller = OverviewController(
       notes: deps.notes,
       copyText: deps.copyText,
@@ -100,7 +102,7 @@ class _NotesOverviewScreenState extends State<NotesOverviewScreen> {
     unawaited(
       Navigator.of(context).push(
         MaterialPageRoute<void>(
-          builder: (_) => SettingsPage(settings: widget.settings),
+          builder: (_) => SettingsPage(settings: widget.settings, now: _now),
         ),
       ),
     );
@@ -185,7 +187,12 @@ class _NotesOverviewScreenState extends State<NotesOverviewScreen> {
         Expanded(
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 6),
-            child: NotesList(controller: controller, report: _report),
+            child: NotesList(
+              controller: controller,
+              settings: widget.settings.state,
+              now: _now,
+              report: _report,
+            ),
           ),
         ),
         Container(

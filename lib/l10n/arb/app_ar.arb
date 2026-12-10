@@ -46,5 +46,14 @@
     "settingsThemeBlack": "أسود",
     "settingsSaveFailedText": "تعذّر حفظ الإعداد",
     "settingsLanguageTitle": "اللغة",
-    "settingsLanguageSystem": "لغة النظام"
+    "settingsLanguageSystem": "لغة النظام",
+    "settingsNotesSection": "الملاحظات",
+    "settingsDateTitle": "تنسيق التاريخ",
+    "settingsDateIso": "ISO",
+    "settingsDateRegional": "إقليمي",
+    "settingsDateRelative": "نسبي",
+    "dateJustNow": "الآن",
+    "dateMinutesAgo": "منذ {count} د",
+    "dateHoursAgo": "منذ {count} س",
+    "dateDaysAgo": "منذ {count} ي"
 }

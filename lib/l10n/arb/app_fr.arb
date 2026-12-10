@@ -46,5 +46,14 @@
     "settingsThemeBlack": "Noir",
     "settingsSaveFailedText": "Impossible d'enregistrer le paramètre",
     "settingsLanguageTitle": "Langue",
-    "settingsLanguageSystem": "Langue du système"
+    "settingsLanguageSystem": "Langue du système",
+    "settingsNotesSection": "Notes",
+    "settingsDateTitle": "Format de date",
+    "settingsDateIso": "ISO",
+    "settingsDateRegional": "Régional",
+    "settingsDateRelative": "Relatif",
+    "dateJustNow": "à l'instant",
+    "dateMinutesAgo": "il y a {count} min",
+    "dateHoursAgo": "il y a {count} h",
+    "dateDaysAgo": "il y a {count} j"
 }

@@ -46,5 +46,14 @@
     "settingsThemeBlack": "纯黑",
     "settingsSaveFailedText": "无法保存设置",
     "settingsLanguageTitle": "语言",
-    "settingsLanguageSystem": "跟随系统"
+    "settingsLanguageSystem": "跟随系统",
+    "settingsNotesSection": "笔记",
+    "settingsDateTitle": "日期格式",
+    "settingsDateIso": "ISO",
+    "settingsDateRegional": "地区格式",
+    "settingsDateRelative": "相对时间",
+    "dateJustNow": "刚刚",
+    "dateMinutesAgo": "{count}分钟前",
+    "dateHoursAgo": "{count}小时前",
+    "dateDaysAgo": "{count}天前"
 }

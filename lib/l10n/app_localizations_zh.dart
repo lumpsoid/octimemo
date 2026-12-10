@@ -148,4 +148,37 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get settingsLanguageSystem => '跟随系统';
+
+  @override
+  String get settingsNotesSection => '笔记';
+
+  @override
+  String get settingsDateTitle => '日期格式';
+
+  @override
+  String get settingsDateIso => 'ISO';
+
+  @override
+  String get settingsDateRegional => '地区格式';
+
+  @override
+  String get settingsDateRelative => '相对时间';
+
+  @override
+  String get dateJustNow => '刚刚';
+
+  @override
+  String dateMinutesAgo(int count) {
+    return '$count分钟前';
+  }
+
+  @override
+  String dateHoursAgo(int count) {
+    return '$count小时前';
+  }
+
+  @override
+  String dateDaysAgo(int count) {
+    return '$count天前';
+  }
 }

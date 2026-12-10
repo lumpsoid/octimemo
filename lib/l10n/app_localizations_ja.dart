@@ -150,4 +150,37 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get settingsLanguageSystem => 'システムの言語';
+
+  @override
+  String get settingsNotesSection => 'メモ';
+
+  @override
+  String get settingsDateTitle => '日付の形式';
+
+  @override
+  String get settingsDateIso => 'ISO';
+
+  @override
+  String get settingsDateRegional => '地域の形式';
+
+  @override
+  String get settingsDateRelative => '相対';
+
+  @override
+  String get dateJustNow => 'たった今';
+
+  @override
+  String dateMinutesAgo(int count) {
+    return '$count分前';
+  }
+
+  @override
+  String dateHoursAgo(int count) {
+    return '$count時間前';
+  }
+
+  @override
+  String dateDaysAgo(int count) {
+    return '$count日前';
+  }
 }

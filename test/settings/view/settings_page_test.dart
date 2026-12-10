@@ -15,7 +15,9 @@ void main() {
       store: store,
       initial: initial ?? const Settings(),
     );
-    await tester.pumpApp(SettingsPage(settings: controller));
+    await tester.pumpApp(
+      SettingsPage(settings: controller, now: () => DateTime(2026, 12, 10, 9)),
+    );
   }
 
   /// Opens the setting titled [title] and picks [option].
@@ -53,5 +55,14 @@ void main() {
 
     expect(controller.state.value.language, const Locale('de'));
     expect(store.stored['language'], 'de');
+  });
+
+  testWidgets('date formats show an example of each', (tester) async {
+    await pumpPage(tester);
+
+    await pick(tester, 'Date format', 'Relative · 5 min ago');
+
+    expect(controller.state.value.dateStyle, DateStyle.relative);
+    expect(store.stored['date_style'], 'relative');
   });
 }

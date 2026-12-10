@@ -155,4 +155,37 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get settingsLanguageSystem => 'لغة النظام';
+
+  @override
+  String get settingsNotesSection => 'الملاحظات';
+
+  @override
+  String get settingsDateTitle => 'تنسيق التاريخ';
+
+  @override
+  String get settingsDateIso => 'ISO';
+
+  @override
+  String get settingsDateRegional => 'إقليمي';
+
+  @override
+  String get settingsDateRelative => 'نسبي';
+
+  @override
+  String get dateJustNow => 'الآن';
+
+  @override
+  String dateMinutesAgo(int count) {
+    return 'منذ $count د';
+  }
+
+  @override
+  String dateHoursAgo(int count) {
+    return 'منذ $count س';
+  }
+
+  @override
+  String dateDaysAgo(int count) {
+    return 'منذ $count ي';
+  }
 }

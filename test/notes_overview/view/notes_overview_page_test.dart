@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:octimemo/models/note.dart';
 import 'package:octimemo/notes_overview/notes_overview.dart';
+import 'package:octimemo/settings/settings.dart';
 
 import '../../helpers/fakes.dart';
 import '../../helpers/helpers.dart';
@@ -263,5 +264,26 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Theme'), findsOneWidget);
+  });
+
+  testWidgets('dates read in the chosen style', (tester) async {
+    final created = DateTime(2026, 12, 10, 7, 5);
+    final micros = created.microsecondsSinceEpoch;
+    useFakeDeps(
+      notes: FakeNotesStore([
+        Note(id: micros, body: 'b', dateCreated: micros, dateModified: micros),
+      ]),
+      now: created.add(const Duration(hours: 2)),
+    );
+
+    await tester.pumpApp(overviewScreen());
+    await tester.pumpAndSettle();
+    expect(find.text('2026-12-10 07:05'), findsOneWidget);
+
+    await tester.pumpApp(
+      overviewScreen(const Settings(dateStyle: DateStyle.relative)),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('2 h ago'), findsOneWidget);
   });
 }

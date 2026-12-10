@@ -46,5 +46,14 @@
     "settingsThemeBlack": "Црна",
     "settingsSaveFailedText": "Подешавање није сачувано",
     "settingsLanguageTitle": "Језик",
-    "settingsLanguageSystem": "Језик система"
+    "settingsLanguageSystem": "Језик система",
+    "settingsNotesSection": "Белешке",
+    "settingsDateTitle": "Формат датума",
+    "settingsDateIso": "ISO",
+    "settingsDateRegional": "Регионални",
+    "settingsDateRelative": "Релативни",
+    "dateJustNow": "управо",
+    "dateMinutesAgo": "пре {count} мин",
+    "dateHoursAgo": "пре {count} ч",
+    "dateDaysAgo": "пре {count} д"
 }

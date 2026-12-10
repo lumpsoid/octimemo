@@ -46,5 +46,14 @@
     "settingsThemeBlack": "Чорна",
     "settingsSaveFailedText": "Не вдалося зберегти налаштування",
     "settingsLanguageTitle": "Мова",
-    "settingsLanguageSystem": "Мова системи"
+    "settingsLanguageSystem": "Мова системи",
+    "settingsNotesSection": "Нотатки",
+    "settingsDateTitle": "Формат дати",
+    "settingsDateIso": "ISO",
+    "settingsDateRegional": "Регіональний",
+    "settingsDateRelative": "Відносний",
+    "dateJustNow": "щойно",
+    "dateMinutesAgo": "{count} хв тому",
+    "dateHoursAgo": "{count} год тому",
+    "dateDaysAgo": "{count} дн тому"
 }

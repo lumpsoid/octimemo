@@ -67,5 +67,38 @@
     "settingsThemeBlack": "Black",
     "settingsSaveFailedText": "Couldn't save the setting",
     "settingsLanguageTitle": "Language",
-    "settingsLanguageSystem": "System default"
+    "settingsLanguageSystem": "System default",
+    "settingsNotesSection": "Notes",
+    "settingsDateTitle": "Date format",
+    "settingsDateIso": "ISO",
+    "settingsDateRegional": "Regional",
+    "settingsDateRelative": "Relative",
+    "dateJustNow": "just now",
+    "dateMinutesAgo": "{count} min ago",
+    "@dateMinutesAgo": {
+        "description": "A note's date, minutes ago; abbreviated so no plural forms are needed",
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "dateHoursAgo": "{count} h ago",
+    "@dateHoursAgo": {
+        "description": "A note's date, hours ago; abbreviated so no plural forms are needed",
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "dateDaysAgo": "{count} d ago",
+    "@dateDaysAgo": {
+        "description": "A note's date, days ago; abbreviated so no plural forms are needed",
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    }
 }

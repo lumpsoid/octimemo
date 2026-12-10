@@ -154,4 +154,37 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsLanguageSystem => 'System default';
+
+  @override
+  String get settingsNotesSection => 'Notes';
+
+  @override
+  String get settingsDateTitle => 'Date format';
+
+  @override
+  String get settingsDateIso => 'ISO';
+
+  @override
+  String get settingsDateRegional => 'Regional';
+
+  @override
+  String get settingsDateRelative => 'Relative';
+
+  @override
+  String get dateJustNow => 'just now';
+
+  @override
+  String dateMinutesAgo(int count) {
+    return '$count min ago';
+  }
+
+  @override
+  String dateHoursAgo(int count) {
+    return '$count h ago';
+  }
+
+  @override
+  String dateDaysAgo(int count) {
+    return '$count d ago';
+  }
 }

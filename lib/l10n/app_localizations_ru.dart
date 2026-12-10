@@ -157,4 +157,37 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get settingsLanguageSystem => 'Язык системы';
+
+  @override
+  String get settingsNotesSection => 'Заметки';
+
+  @override
+  String get settingsDateTitle => 'Формат даты';
+
+  @override
+  String get settingsDateIso => 'ISO';
+
+  @override
+  String get settingsDateRegional => 'Региональный';
+
+  @override
+  String get settingsDateRelative => 'Относительный';
+
+  @override
+  String get dateJustNow => 'только что';
+
+  @override
+  String dateMinutesAgo(int count) {
+    return '$count мин. назад';
+  }
+
+  @override
+  String dateHoursAgo(int count) {
+    return '$count ч. назад';
+  }
+
+  @override
+  String dateDaysAgo(int count) {
+    return '$count дн. назад';
+  }
 }
