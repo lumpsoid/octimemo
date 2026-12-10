@@ -9,7 +9,7 @@ class AppLocalizationsAr extends AppLocalizations {
   AppLocalizationsAr([String locale = 'ar']) : super(locale);
 
   @override
-  String get overviewInputSearchHint => 'بحث';
+  String get overviewInputSearchHint => 'ابحث في الملاحظات…';
 
   @override
   String get overviewOptionsMenuLabel => 'الخيارات';
@@ -24,7 +24,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get close => 'إغلاق';
 
   @override
-  String get overviewNotificationNoteCopied => 'تم نسخ نص الملاحظة إلى الحافظة';
+  String get overviewNotificationNoteCopied => 'تم النسخ إلى الحافظة';
 
   @override
   String get overviewNotificationDeleteText => 'تم حذف الملاحظة';
@@ -33,10 +33,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get overviewNotificationDeleteUndoButton => 'تراجع';
 
   @override
-  String get overviewGlobalInputHint => 'أدخل ملاحظتك...';
+  String get overviewGlobalInputHint => 'اكتب ملاحظة…';
 
   @override
-  String get overviewNotificationEmptyText => 'حقل النص فارغ';
+  String get overviewNotificationEmptyText => 'اكتب شيئًا أولاً';
 
   @override
   String get overviewNoNotesText => 'لا توجد ملاحظات';
@@ -46,12 +46,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get overviewExportOptionText => 'تصدير';
-
-  @override
-  String get overviewTitleText => 'ملاحظات';
-
-  @override
-  String get overviewTitleFilteredText => 'ملاحظات مفلترة';
 
   @override
   String get overviewNotificationExported => 'تم تصدير الملاحظات';
@@ -98,9 +92,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get overviewOlderFailedText =>
-      'تعذر تحميل الملاحظات الأقدم. انقر لإعادة المحاولة.';
+      'تعذر تحميل الملاحظات الأقدم. اضغط لإعادة المحاولة.';
 
   @override
   String get overviewNotificationNotAllLoaded =>
       'تعذر تحميل جميع الملاحظات، لذا لم يتم تنفيذ أي إجراء. يرجى المحاولة مرة أخرى.';
+
+  @override
+  String get overviewNoMatchesText => 'لا توجد ملاحظات مطابقة';
 }

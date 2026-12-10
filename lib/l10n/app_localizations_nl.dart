@@ -9,7 +9,7 @@ class AppLocalizationsNl extends AppLocalizations {
   AppLocalizationsNl([String locale = 'nl']) : super(locale);
 
   @override
-  String get overviewInputSearchHint => 'Zoeken';
+  String get overviewInputSearchHint => 'Notities doorzoeken…';
 
   @override
   String get overviewOptionsMenuLabel => 'Opties';
@@ -24,20 +24,19 @@ class AppLocalizationsNl extends AppLocalizations {
   String get close => 'Sluiten';
 
   @override
-  String get overviewNotificationNoteCopied =>
-      'Notitietekst gekopieerd naar het klembord';
+  String get overviewNotificationNoteCopied => 'Gekopieerd naar klembord';
 
   @override
-  String get overviewNotificationDeleteText => 'Notitie is verwijderd';
+  String get overviewNotificationDeleteText => 'Notitie verwijderd';
 
   @override
   String get overviewNotificationDeleteUndoButton => 'Ongedaan maken';
 
   @override
-  String get overviewGlobalInputHint => 'Voer uw notitie in...';
+  String get overviewGlobalInputHint => 'Typ een notitie…';
 
   @override
-  String get overviewNotificationEmptyText => 'Tekstveld is leeg';
+  String get overviewNotificationEmptyText => 'Typ eerst iets';
 
   @override
   String get overviewNoNotesText => 'Geen notities';
@@ -47,12 +46,6 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get overviewExportOptionText => 'Exporteren';
-
-  @override
-  String get overviewTitleText => 'Notities';
-
-  @override
-  String get overviewTitleFilteredText => 'Gefilterde notities';
 
   @override
   String get overviewNotificationExported => 'Notities geëxporteerd';
@@ -102,4 +95,7 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get overviewNotificationNotAllLoaded =>
       'Niet alle notities konden worden geladen, dus er is niets gedaan. Probeer het opnieuw.';
+
+  @override
+  String get overviewNoMatchesText => 'Geen overeenkomende notities';
 }

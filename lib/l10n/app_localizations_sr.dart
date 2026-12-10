@@ -9,98 +9,94 @@ class AppLocalizationsSr extends AppLocalizations {
   AppLocalizationsSr([String locale = 'sr']) : super(locale);
 
   @override
-  String get overviewInputSearchHint => 'Pretraga';
+  String get overviewInputSearchHint => 'Претражи белешке…';
 
   @override
-  String get overviewOptionsMenuLabel => 'Opcije';
+  String get overviewOptionsMenuLabel => 'Опције';
 
   @override
-  String get overviewDatePickerLabel => 'Filtriraj po datumu';
+  String get overviewDatePickerLabel => 'Филтрирај по датуму';
 
   @override
-  String get search => 'Pretraga';
+  String get search => 'Претрага';
 
   @override
-  String get close => 'Zatvori';
+  String get close => 'Затвори';
 
   @override
-  String get overviewNotificationNoteCopied =>
-      'Tekst beleške je kopiran u privremenu memoriju';
+  String get overviewNotificationNoteCopied => 'Копирано у привремену меморију';
 
   @override
-  String get overviewNotificationDeleteText => 'Beleška je obrisana';
+  String get overviewNotificationDeleteText => 'Белешка је обрисана';
 
   @override
-  String get overviewNotificationDeleteUndoButton => 'Poništi';
+  String get overviewNotificationDeleteUndoButton => 'Поништи';
 
   @override
-  String get overviewGlobalInputHint => 'Unesite svoju belešku...';
+  String get overviewGlobalInputHint => 'Унесите белешку…';
 
   @override
-  String get overviewNotificationEmptyText => 'Polje za tekst je prazno';
+  String get overviewNotificationEmptyText => 'Прво унесите текст';
 
   @override
-  String get overviewNoNotesText => 'Nema beleški';
+  String get overviewNoNotesText => 'Нема белешки';
 
   @override
-  String get overviewImportOptionText => 'Uvezi';
+  String get overviewImportOptionText => 'Увези';
 
   @override
-  String get overviewExportOptionText => 'Izvezi';
+  String get overviewExportOptionText => 'Извези';
 
   @override
-  String get overviewTitleText => 'Beleške';
-
-  @override
-  String get overviewTitleFilteredText => 'Filtrirane beleške';
-
-  @override
-  String get overviewNotificationExported => 'Beleške su izvezene';
+  String get overviewNotificationExported => 'Белешке су извезене';
 
   @override
   String overviewNotificationImported(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Uvezeno je $count beleški',
-      few: 'Uvezene su $count beleške',
-      one: 'Uvezena je $count beleška',
-      zero: 'Nema novih beleški za uvoz',
+      other: 'Увезено је $count белешки',
+      few: 'Увезене су $count белешке',
+      one: 'Увезена је $count белешка',
+      zero: 'Нема нових белешки за увоз',
     );
     return '$_temp0';
   }
 
   @override
   String get overviewNotificationBackupMalformed =>
-      'Ova datoteka nije rezervna kopija beleški';
+      'Ова датотека није резервна копија белешки';
 
   @override
   String get overviewNotificationBackupUnsupported =>
-      'Ova rezervna kopija je napravljena novijom verzijom aplikacije';
+      'Ова резервна копија је направљена новијом верзијом апликације';
 
   @override
   String get overviewNotificationActionFailed =>
-      'Nešto nije u redu. Pokušajte ponovo.';
+      'Дошло је до грешке. Покушајте поново.';
 
   @override
-  String get overviewLoadFailedText => 'Nije moguće učitati beleške';
+  String get overviewLoadFailedText => 'Није могуће учитати белешке';
 
   @override
   String get overviewExportDialogTitle =>
-      'Izaberite gde da sačuvate rezervnu kopiju';
+      'Изаберите где да сачувате резервну копију';
 
   @override
   String get overviewImportDialogTitle =>
-      'Izaberite rezervnu kopiju beleški za uvoz';
+      'Изаберите резервну копију белешки за увоз';
 
   @override
-  String get overviewLoadingOlderText => 'Učitavanje starijih beleški…';
+  String get overviewLoadingOlderText => 'Учитавање старијих белешки…';
 
   @override
   String get overviewOlderFailedText =>
-      'Nije moguće učitati starije beleške. Dodirnite da pokušate ponovo.';
+      'Није могуће учитати старије белешке. Додирните да покушате поново.';
 
   @override
   String get overviewNotificationNotAllLoaded =>
-      'Nije moguće učitati sve beleške, pa ništa nije urađeno. Pokušajte ponovo.';
+      'Није могуће учитати све белешке, па ништа није промењено. Покушајте поново.';
+
+  @override
+  String get overviewNoMatchesText => 'Нема одговарајућих белешки';
 }

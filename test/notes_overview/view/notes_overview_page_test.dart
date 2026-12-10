@@ -21,6 +21,17 @@ void main() {
     expect(find.text('stored note'), findsOneWidget);
   });
 
+  testWidgets('says there are no notes when the store is empty',
+      (tester) async {
+    useFakeDeps(notes: FakeNotesStore());
+
+    await tester.pumpApp(const NotesOverviewScreen());
+    await tester.pumpAndSettle();
+
+    expect(find.text('No notes'), findsOneWidget);
+    expect(find.text('No matching notes'), findsNothing);
+  });
+
   testWidgets('works again after the page is unmounted and remounted',
       (tester) async {
     useFakeDeps(notes: FakeNotesStore([note]));
@@ -62,7 +73,7 @@ void main() {
 
     expect(find.text('stored note'), findsNothing);
     expect(store.stored, isEmpty);
-    expect(find.text('Note was deleted'), findsOneWidget);
+    expect(find.text('Note deleted'), findsOneWidget);
 
     await tester.tap(find.text('Undo'));
     await tester.pumpAndSettle();
@@ -113,7 +124,7 @@ void main() {
     await tester.tap(find.byIcon(Icons.send));
     await tester.pump();
 
-    expect(find.text('Text field is empty'), findsOneWidget);
+    expect(find.text('Write something first'), findsOneWidget);
   });
 
   group('more notes than the newest page', () {
@@ -148,12 +159,12 @@ void main() {
       expect(find.text('note ${many.length}'), findsOneWidget);
       await searchForNothing(tester);
       expect(find.text('Loading older notes…'), findsOneWidget);
-      expect(find.text('No notes'), findsNothing);
+      expect(find.text('No matching notes'), findsNothing);
 
       release.complete();
       await tester.pumpAndSettle();
       expect(find.text('Loading older notes…'), findsNothing);
-      expect(find.text('No notes'), findsOneWidget);
+      expect(find.text('No matching notes'), findsOneWidget);
     });
 
     testWidgets('offers a retry when older notes fail to load', (tester) async {
@@ -170,7 +181,7 @@ void main() {
       await tester.tap(find.text(failed));
       await tester.pumpAndSettle();
       expect(find.text(failed), findsNothing);
-      expect(find.text('No notes'), findsOneWidget);
+      expect(find.text('No matching notes'), findsOneWidget);
     });
   });
 }

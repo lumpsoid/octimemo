@@ -9,7 +9,7 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get overviewInputSearchHint => 'Search';
+  String get overviewInputSearchHint => 'Search notes…';
 
   @override
   String get overviewOptionsMenuLabel => 'Options';
@@ -24,20 +24,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get close => 'Close';
 
   @override
-  String get overviewNotificationNoteCopied =>
-      'Note text copied to the clipboard';
+  String get overviewNotificationNoteCopied => 'Copied to clipboard';
 
   @override
-  String get overviewNotificationDeleteText => 'Note was deleted';
+  String get overviewNotificationDeleteText => 'Note deleted';
 
   @override
   String get overviewNotificationDeleteUndoButton => 'Undo';
 
   @override
-  String get overviewGlobalInputHint => 'Enter your note...';
+  String get overviewGlobalInputHint => 'Write a note…';
 
   @override
-  String get overviewNotificationEmptyText => 'Text field is empty';
+  String get overviewNotificationEmptyText => 'Write something first';
 
   @override
   String get overviewNoNotesText => 'No notes';
@@ -47,12 +46,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get overviewExportOptionText => 'Export';
-
-  @override
-  String get overviewTitleText => 'Memos';
-
-  @override
-  String get overviewTitleFilteredText => 'Filtered Memos';
 
   @override
   String get overviewNotificationExported => 'Notes exported';
@@ -82,7 +75,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Something went wrong. Please try again.';
 
   @override
-  String get overviewLoadFailedText => 'Could not load notes';
+  String get overviewLoadFailedText => 'Couldn\'t load notes';
 
   @override
   String get overviewExportDialogTitle => 'Choose where to save the backup';
@@ -99,5 +92,8 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get overviewNotificationNotAllLoaded =>
-      'Not all notes could be loaded, so nothing was done. Please try again.';
+      'Couldn\'t load all notes, so nothing changed. Try again.';
+
+  @override
+  String get overviewNoMatchesText => 'No matching notes';
 }
