@@ -1,0 +1,26 @@
+{
+  "_meta": {
+    "deleted": null,
+    "fields": {
+      "body": "2026-12-10T11:39:11.135851+00:00",
+      "status": "2026-12-10T11:39:11.135851+00:00",
+      "title": "2026-12-10T11:39:11.135851+00:00"
+    },
+    "tags": {
+      "perf": [
+        "2026-12-10T11:39:11.135851+00:00",
+        false
+      ]
+    },
+    "v": 2
+  },
+  "body": "The load is already non-blocking: the page calls unawaited(controller.load()) in initState and shows a spinner while status is loading. What remains: SqfliteNotesStore.loadAll fetches every row in one query; sqflite decodes the whole result and Note.fromDb maps it on the main isolate, which may stutter the spinner or delay first content with many notes. Options if the device numbers say so: load the newest page first and the rest after (state keeps all notes, so undo/edit/import keep working), or fetch in chunks so frames get through between them. Decide with integration_test/notes_perf_test.dart (load time and frames during load, profile mode).",
+  "created": "2026-12-10T11:39:11.135851+00:00",
+  "id": "1bf078",
+  "status": "open",
+  "tags": [
+    "perf"
+  ],
+  "title": "perf: keep the startup load smooth with years of notes",
+  "updated": "2026-12-10T11:39:11.135851+00:00"
+}
