@@ -1,0 +1,26 @@
+{
+  "_meta": {
+    "deleted": null,
+    "fields": {
+      "body": "2026-12-10T11:39:11.088392+00:00",
+      "status": "2026-12-10T11:39:11.088392+00:00",
+      "title": "2026-12-10T11:39:11.088392+00:00"
+    },
+    "tags": {
+      "perf": [
+        "2026-12-10T11:39:11.088392+00:00",
+        false
+      ]
+    },
+    "v": 2
+  },
+  "body": "DateFilter.apply (note_filter.dart) builds a local DateTime for every note via getDateCreated() and compares year/month/day. Compute the day's [start, end) in microseconds once when the filter is created and compare note.dateCreated ints. It was the slowest filter in the desktop benchmark (about 2.6x the query filter). Also lowercase the query once in QueryFilter instead of once per note. Decide with the on-device numbers from integration_test/notes_perf_test.dart.",
+  "created": "2026-12-10T11:39:11.088392+00:00",
+  "id": "8c59e6",
+  "status": "open",
+  "tags": [
+    "perf"
+  ],
+  "title": "perf: make the date filter an integer range check",
+  "updated": "2026-12-10T11:39:11.088392+00:00"
+}
