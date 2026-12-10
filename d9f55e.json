@@ -3,7 +3,7 @@
     "deleted": null,
     "fields": {
       "body": "2026-12-10T12:27:32.449159+00:00",
-      "status": "2026-12-10T11:39:11.042008+00:00",
+      "status": "2026-12-10T12:27:32.503895+00:00",
       "title": "2026-12-10T11:39:11.042008+00:00"
     },
     "tags": {
@@ -17,10 +17,10 @@
   "body": "While a search or date filter is active, every keystroke in the note input field (changeInput -> withInputText) creates a new OverviewState; NotesList's selector (notes_list.dart:18) reruns visibleNotes, which refilters all notes and then deep-compares the new IList with the old one. The result never changes, since notes and filters did not. Fix: compute visibleNotes only when notes or filters change (selector picks notes+filters and filters in the builder, or OverviewState caches it). Decide using the on-device numbers from integration_test/notes_perf_test.dart (profile mode), not desktop ones.\n\nMeasured 2026-12-10, OnePlus 6 (A6003), profile, commit 2182207 (median ms, 3650 / 7300 / 30000 notes):\n- query filter alone: 10.5 / 21.6 / 96\n- real input keystroke while a search is active, handler only: 42 / 60 / 135 (vs 11-13 with no filter) -> the handler costs about 3x one filter pass; find out why before fixing\n- real search keystroke, handler only: 37 / 63 / 139\nVisible lag from about 3650 notes on this phone.\n\nDone 2026-12-10 in d0a91b3 (branch perf/cheap-filtering): NotesList selects (notes, filters) and filters in its builder. Why the handler cost ~3x: the filter pass plus a deep IList comparison of the result with the previous list, on every state change. OnePlus 6, profile, after: real input keystroke with a search active 33.5 / 33.5 / 34 ms total (was 50 / 83 / 150), same as with no filter. Note: the benchmark's 'selector on input keystroke' lines now measure work the app no longer does.",
   "created": "2026-12-10T11:39:11.042008+00:00",
   "id": "d9f55e",
-  "status": "open",
+  "status": "done",
   "tags": [
     "perf"
   ],
   "title": "perf: stop refiltering notes on every input keystroke",
-  "updated": "2026-12-10T12:27:32.449159+00:00"
+  "updated": "2026-12-10T12:27:32.503895+00:00"
 }
