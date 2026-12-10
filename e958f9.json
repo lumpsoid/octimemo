@@ -1,0 +1,26 @@
+{
+  "_meta": {
+    "deleted": null,
+    "fields": {
+      "body": "2026-12-10T12:27:32.658897+00:00",
+      "status": "2026-12-10T12:27:32.658897+00:00",
+      "title": "2026-12-10T12:27:32.658897+00:00"
+    },
+    "tags": {
+      "perf": [
+        "2026-12-10T12:27:32.658897+00:00",
+        false
+      ]
+    },
+    "v": 2
+  },
+  "body": "Split from 8c59e6. QueryFilter.apply runs note.body.toLowerCase().contains(query) on every note, every search keystroke. Search is the remaining slow path: OnePlus 6, profile, after bc66b9d (median ms, 3650 / 7300 / 30000): filter.query 8.3 / 19.2 / 108; ui.search keystroke total 65 / 83 / 174, of which the frame build is most of it (7 of 15 frames over 16.7 ms).\n\nTried and dropped: caching lowercased bodies in an Expando per note measured no faster, so the cost is the substring scan over the bodies, not only the lowercasing.\n\nNext to try, measuring each on the phone with integration_test/notes_perf_test.dart:\n- a case-insensitive RegExp(RegExp.escape(query), caseSensitive: false).hasMatch(body), no per-note allocation; check it matches toLowerCase semantics for non-ASCII (ru)\n- incremental search: when the new query extends the old one, filter the previous result instead of all notes\n- a lowercased copy of the bodies kept alongside the notes in state (built on load/save), if the scan itself turns out cheap",
+  "created": "2026-12-10T12:27:32.658897+00:00",
+  "id": "e958f9",
+  "status": "open",
+  "tags": [
+    "perf"
+  ],
+  "title": "perf: make the query filter cheap per note",
+  "updated": "2026-12-10T12:27:32.658897+00:00"
+}
