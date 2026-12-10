@@ -25,6 +25,10 @@ void main() {
       expect(ready.notes, [a, b]);
     });
 
+    test('loaded keeps notes already in id order', () {
+      expect(const OverviewState().loaded([a, b]).notes, [a, b]);
+    });
+
     test('loadFailed', () {
       expect(const OverviewState().loadFailed().status, OverviewStatus.failed);
     });
@@ -103,6 +107,12 @@ void main() {
       expect(ready.withSaved(c).withSaved(zero).notes, [zero, a, b, c]);
     });
 
+    test('withSaved inserts between existing notes', () {
+      final c = _note(3, 'gamma');
+      final state = const OverviewState().loaded([a, c]);
+      expect(state.withSaved(b).notes, [a, b, c]);
+    });
+
     test('withSaved replaces a note with the same id', () {
       final edited = a.copyWith(body: 'edited');
       expect(ready.withSaved(edited).notes, [edited, b]);
@@ -150,6 +160,7 @@ void main() {
     test('noteById', () {
       expect(ready.noteById(2), b);
       expect(ready.noteById(9), isNull);
+      expect(ready.noteById(0), isNull);
     });
   });
 
