@@ -198,7 +198,10 @@ class NotesOverviewViewModel {
   }
 
   Future<void> addNote() async {
-    final note = Note.fromBody(editingState.value.text);
+    final note = Note.create(
+      body: editingState.value.text,
+      now: DateTime.now(),
+    );
     await _store.save(note);
     await _reloadNotes();
     await clearInput();
@@ -224,7 +227,7 @@ class NotesOverviewViewModel {
 
   Future<void> restoreNote() async {
     if (_lastDeletedNote != null) {
-      await _store.save(_lastDeletedNote!.rotateId());
+      await _store.save(_lastDeletedNote!.rotateId(DateTime.now()));
       await _reloadNotes();
     }
   }
@@ -314,10 +317,16 @@ class NotesOverviewViewModel {
       );
       if (content == null) return;
 
-      final incoming = decodeNotesExport(content);
-      await _store.insertAll(notesNotIn(incoming, notes.value));
-      await _reloadNotes();
-      _effect.add(const ShowMessageEvent('Notes were imported'));
+      switch (decodeNotesExport(content)) {
+        case DecodedNotes(:final notes):
+          await _store.insertAll(notesNotIn(notes, this.notes.value));
+          await _reloadNotes();
+          _effect.add(const ShowMessageEvent('Notes were imported'));
+        case MalformedExport():
+          _effect.add(const ErrorEvent('Not a notes backup file'));
+        case UnsupportedExportVersion(:final version):
+          _effect.add(ErrorEvent('Unsupported backup version: $version'));
+      }
     } catch (e) {
       _effect.add(ErrorEvent(e.toString()));
     }
