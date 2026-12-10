@@ -3,7 +3,7 @@
     "deleted": null,
     "fields": {
       "body": "2026-12-10T12:27:32.556786+00:00",
-      "status": "2026-12-10T11:39:11.088392+00:00",
+      "status": "2026-12-10T12:27:32.607885+00:00",
       "title": "2026-12-10T12:27:32.556786+00:00"
     },
     "tags": {
@@ -17,10 +17,10 @@
   "body": "DateFilter.apply built a local DateTime for every note via getDateCreated() and compared year/month/day.\n\nDone 2026-12-10 in bc66b9d (branch perf/cheap-filtering): the day's [start, end) in microseconds is computed once in the constructor; apply compares ints. OnePlus 6, profile (median ms, 3650 / 7300 / 30000): 2.3 / 4.6 / 19.5 -> 0.13 / 0.27 / 1.7. QueryFilter also lowercases the query once now. The query filter's per-note cost was split out into its own task.",
   "created": "2026-12-10T11:39:11.088392+00:00",
   "id": "8c59e6",
-  "status": "open",
+  "status": "done",
   "tags": [
     "perf"
   ],
   "title": "perf: make the date filter cheap per note",
-  "updated": "2026-12-10T12:27:32.556786+00:00"
+  "updated": "2026-12-10T12:27:32.607885+00:00"
 }
