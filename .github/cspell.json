@@ -19,6 +19,7 @@
     "behaviour",
     "Contador",
     "dedup",
+    "keystore",
     "localizable",
     "mostrado",
     "noqa",
@@ -27,6 +28,7 @@
     "página",
     "snackbars",
     "sqflite",
-    "Texto"
+    "Texto",
+    "versionCode"
   ]
 }

@@ -83,12 +83,44 @@ to English for the newer ones.
 
 - `flutter analyze` is clean (no issues); keep it that way.
 - CI (`.github/workflows/main.yaml`, Very Good workflows) runs on pushes and
-  PRs to `master`: format, analyze (infos fail it), tests, coverage >= 85%
+  PRs to `master` and `release/**`: format, analyze (infos fail it), tests, coverage >= 85%
   excluding generated `lib/l10n/`, cspell on Markdown (project words in
   `.github/cspell.json`).
 - CI pins Flutter `3.47.9`, the local SDK. Newer SDKs deprecate
   `package:flutter/material.dart` for `material_ui`; bump the pin on purpose,
-  together with that migration, never implicitly.
+  together with that migration, never implicitly. The pin appears in
+  `main.yaml` and twice in `release.yaml`; bump all three together.
+
+## Releasing
+
+Pushing a tag `vX.Y.Z` runs `.github/workflows/release.yaml`. It checks that
+the tag matches the pubspec `version` and sits on `master` or a
+`release/X.Y` branch, then reruns the gate, builds one signed production
+APK per ABI (`octimemo-X.Y.Z-{armeabi-v7a,arm64-v8a,x86_64}.apk`) and opens
+a **draft** release with them, a `SHA256SUMS` file and notes from `.github/scripts/release_notes.sh` (the feat, fix, perf and
+breaking commits since the previous tag). Review the draft, then publish it.
+
+1. On a branch, set `version: X.Y.Z` in `pubspec.yaml` and commit it
+   (`chore(release): X.Y.Z`); land it on `master` as usual.
+2. `git tag -a vX.Y.Z -m vX.Y.Z master && git push origin vX.Y.Z`.
+
+The Android versionCode comes from the version and the ABI,
+`(major*10000 + minor*100 + patch)*10 + abi` with abi 1 (arm32), 2 (arm64),
+4 (x86_64), so the `+N` part of the pubspec version is ignored and minor
+and patch stay below 100. Each ABI is a separate `--target-platform` build,
+not `--split-per-abi`: Flutter's split build uses `abi*1000 + versionCode`,
+which collides across versions once the base reaches 1000.
+
+Release branches are for patches only, when `master` already holds work
+that should not ship: `git switch -c release/X.Y vX.Y.0`, land the fix
+there (cherry-pick it from `master`, or fix there and merge back into
+`master`), bump to `X.Y.1` and tag on that branch. Without that need, tag
+`master` and skip the branch.
+
+Signing uses four repo secrets, read by `android/app/build.gradle` via the
+`ANDROID_KEYSTORE_*` env vars: `ANDROID_KEYSTORE_BASE64` (the `.jks`,
+base64), `ANDROID_KEYSTORE_ALIAS`, `ANDROID_KEYSTORE_PASSWORD`,
+`ANDROID_KEYSTORE_PRIVATE_KEY_PASSWORD`.
 
 ## Repo overrides
 
