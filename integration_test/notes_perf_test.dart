@@ -174,9 +174,9 @@ void main() {
 
 /// Types [text] into [field] one character at a time, [rounds] times, and
 /// records each keystroke's time (the change handler plus the frame it
-/// causes), its time until no more frames are scheduled (work the keystroke
-/// left for later frames, such as a filter run in slices, is done) and the
-/// engine's frame timings while typing. Between rounds the field is
+/// causes), its time until [_settle]d (work the keystroke left for later,
+/// such as a filter run in slices, is done) and the engine's frame timings
+/// while typing. Between rounds the field is
 /// cleared, untimed and with its frames left out.
 Future<void> _typing(
   WidgetTester tester,
@@ -204,10 +204,7 @@ Future<void> _typing(
       await tester.pump();
       times.add(sw.elapsedMicroseconds);
       byLength[i - 1].add(sw.elapsedMicroseconds);
-      while (SchedulerBinding.instance.hasScheduledFrame &&
-          sw.elapsed < const Duration(seconds: 2)) {
-        await tester.pump();
-      }
+      await _settle(tester, sw);
       settledTimes.add(sw.elapsedMicroseconds);
     }
     await frames.pause(tester);
@@ -221,6 +218,29 @@ Future<void> _typing(
   record('$label keystroke handler only', _stats(handlerTimes));
   record('$label keystroke to settled', _stats(settledTimes));
   record('$label frames', frames.summary());
+}
+
+/// Waits, with the engine driving frames as it does in the app, until the
+/// work a keystroke left behind is done: no scheduler task above idle
+/// priority is pending and no frame is scheduled; at most until [sw] reads
+/// 2 s. Pumping instead runs only the frames the test asks for, which made
+/// work spread over frames look about 60% slower than in the app.
+Future<void> _settle(WidgetTester tester, Stopwatch sw) async {
+  final binding = tester.binding as LiveTestWidgetsFlutterBinding;
+  final policy = binding.framePolicy;
+  binding.framePolicy = LiveTestWidgetsFlutterBindingFramePolicy.benchmarkLive;
+  final scheduler = SchedulerBinding.instance;
+  const cap = Duration(seconds: 2);
+  try {
+    while (sw.elapsed < cap) {
+      // Runs only after every pending task of higher priority.
+      await scheduler.scheduleTask(() {}, Priority.idle).timeout(cap);
+      if (!scheduler.hasScheduledFrame) break;
+      await scheduler.endOfFrame.timeout(cap);
+    }
+  } finally {
+    binding.framePolicy = policy;
+  }
 }
 
 /// Collects the engine's [FrameTiming]s between [start] and [pause] or
