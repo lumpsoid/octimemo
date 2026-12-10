@@ -9,7 +9,7 @@ class AppLocalizationsUk extends AppLocalizations {
   AppLocalizationsUk([String locale = 'uk']) : super(locale);
 
   @override
-  String get overviewInputSearchHint => 'Пошук';
+  String get overviewInputSearchHint => 'Пошук нотаток…';
 
   @override
   String get overviewOptionsMenuLabel => 'Параметри';
@@ -24,8 +24,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get close => 'Закрити';
 
   @override
-  String get overviewNotificationNoteCopied =>
-      'Текст нотатки скопійовано в буфер обміну';
+  String get overviewNotificationNoteCopied => 'Скопійовано в буфер обміну';
 
   @override
   String get overviewNotificationDeleteText => 'Нотатку видалено';
@@ -34,10 +33,10 @@ class AppLocalizationsUk extends AppLocalizations {
   String get overviewNotificationDeleteUndoButton => 'Скасувати';
 
   @override
-  String get overviewGlobalInputHint => 'Введіть вашу нотатку...';
+  String get overviewGlobalInputHint => 'Введіть нотатку…';
 
   @override
-  String get overviewNotificationEmptyText => 'Текстове поле порожнє';
+  String get overviewNotificationEmptyText => 'Спочатку введіть текст';
 
   @override
   String get overviewNoNotesText => 'Немає нотаток';
@@ -47,12 +46,6 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get overviewExportOptionText => 'Експортувати';
-
-  @override
-  String get overviewTitleText => 'Нотатки';
-
-  @override
-  String get overviewTitleFilteredText => 'Відфільтровані нотатки';
 
   @override
   String get overviewNotificationExported => 'Нотатки експортовано';
@@ -104,4 +97,7 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get overviewNotificationNotAllLoaded =>
       'Не вдалося завантажити всі нотатки, тому нічого не зроблено. Спробуйте ще раз.';
+
+  @override
+  String get overviewNoMatchesText => 'Немає відповідних нотаток';
 }

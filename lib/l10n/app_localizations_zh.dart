@@ -9,7 +9,7 @@ class AppLocalizationsZh extends AppLocalizations {
   AppLocalizationsZh([String locale = 'zh']) : super(locale);
 
   @override
-  String get overviewInputSearchHint => '搜索';
+  String get overviewInputSearchHint => '搜索笔记…';
 
   @override
   String get overviewOptionsMenuLabel => '选项';
@@ -24,7 +24,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get close => '关闭';
 
   @override
-  String get overviewNotificationNoteCopied => '笔记文本已复制到剪贴板';
+  String get overviewNotificationNoteCopied => '已复制到剪贴板';
 
   @override
   String get overviewNotificationDeleteText => '笔记已删除';
@@ -33,10 +33,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get overviewNotificationDeleteUndoButton => '撤销';
 
   @override
-  String get overviewGlobalInputHint => '输入你的笔记...';
+  String get overviewGlobalInputHint => '输入笔记…';
 
   @override
-  String get overviewNotificationEmptyText => '文本字段为空';
+  String get overviewNotificationEmptyText => '请先输入内容';
 
   @override
   String get overviewNoNotesText => '没有笔记';
@@ -46,12 +46,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get overviewExportOptionText => '导出';
-
-  @override
-  String get overviewTitleText => '笔记';
-
-  @override
-  String get overviewTitleFilteredText => '筛选笔记';
 
   @override
   String get overviewNotificationExported => '笔记已导出';
@@ -93,4 +87,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get overviewNotificationNotAllLoaded => '无法加载全部笔记，因此未执行任何操作。请重试。';
+
+  @override
+  String get overviewNoMatchesText => '没有匹配的笔记';
 }

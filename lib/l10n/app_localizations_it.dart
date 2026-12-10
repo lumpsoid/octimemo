@@ -9,7 +9,7 @@ class AppLocalizationsIt extends AppLocalizations {
   AppLocalizationsIt([String locale = 'it']) : super(locale);
 
   @override
-  String get overviewInputSearchHint => 'Cerca';
+  String get overviewInputSearchHint => 'Cerca nelle note…';
 
   @override
   String get overviewOptionsMenuLabel => 'Opzioni';
@@ -24,8 +24,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get close => 'Chiudi';
 
   @override
-  String get overviewNotificationNoteCopied =>
-      'Testo della nota copiato negli appunti';
+  String get overviewNotificationNoteCopied => 'Copiato negli appunti';
 
   @override
   String get overviewNotificationDeleteText => 'Nota eliminata';
@@ -34,10 +33,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get overviewNotificationDeleteUndoButton => 'Annulla';
 
   @override
-  String get overviewGlobalInputHint => 'Inserisci la tua nota...';
+  String get overviewGlobalInputHint => 'Scrivi una nota…';
 
   @override
-  String get overviewNotificationEmptyText => 'Il campo di testo è vuoto';
+  String get overviewNotificationEmptyText => 'Scrivi prima qualcosa';
 
   @override
   String get overviewNoNotesText => 'Nessuna nota';
@@ -47,12 +46,6 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get overviewExportOptionText => 'Esporta';
-
-  @override
-  String get overviewTitleText => 'Note';
-
-  @override
-  String get overviewTitleFilteredText => 'Note filtrate';
 
   @override
   String get overviewNotificationExported => 'Note esportate';
@@ -101,4 +94,7 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get overviewNotificationNotAllLoaded =>
       'Non è stato possibile caricare tutte le note, quindi non è stato fatto nulla. Riprova.';
+
+  @override
+  String get overviewNoMatchesText => 'Nessuna nota corrispondente';
 }

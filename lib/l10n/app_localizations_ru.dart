@@ -9,7 +9,7 @@ class AppLocalizationsRu extends AppLocalizations {
   AppLocalizationsRu([String locale = 'ru']) : super(locale);
 
   @override
-  String get overviewInputSearchHint => 'Поиск';
+  String get overviewInputSearchHint => 'Поиск заметок…';
 
   @override
   String get overviewOptionsMenuLabel => 'Параметры';
@@ -24,20 +24,19 @@ class AppLocalizationsRu extends AppLocalizations {
   String get close => 'Закрыть';
 
   @override
-  String get overviewNotificationNoteCopied =>
-      'Текст заметки скопирован в буфер обмена';
+  String get overviewNotificationNoteCopied => 'Скопировано в буфер обмена';
 
   @override
-  String get overviewNotificationDeleteText => 'Заметка была удалена';
+  String get overviewNotificationDeleteText => 'Заметка удалена';
 
   @override
   String get overviewNotificationDeleteUndoButton => 'Отменить';
 
   @override
-  String get overviewGlobalInputHint => 'Введите вашу заметку...';
+  String get overviewGlobalInputHint => 'Введите заметку…';
 
   @override
-  String get overviewNotificationEmptyText => 'Поле ввода пустое';
+  String get overviewNotificationEmptyText => 'Сначала введите текст';
 
   @override
   String get overviewNoNotesText => 'Нет заметок';
@@ -47,12 +46,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get overviewExportOptionText => 'Экспорт';
-
-  @override
-  String get overviewTitleText => 'Заметки';
-
-  @override
-  String get overviewTitleFilteredText => 'Отфильтрованные заметки';
 
   @override
   String get overviewNotificationExported => 'Заметки экспортированы';
@@ -103,4 +96,7 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get overviewNotificationNotAllLoaded =>
       'Не удалось загрузить все заметки, поэтому ничего не сделано. Попробуйте ещё раз.';
+
+  @override
+  String get overviewNoMatchesText => 'Нет подходящих заметок';
 }

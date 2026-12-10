@@ -9,7 +9,7 @@ class AppLocalizationsFr extends AppLocalizations {
   AppLocalizationsFr([String locale = 'fr']) : super(locale);
 
   @override
-  String get overviewInputSearchHint => 'Recherche';
+  String get overviewInputSearchHint => 'Rechercher dans les notes…';
 
   @override
   String get overviewOptionsMenuLabel => 'Options';
@@ -24,35 +24,28 @@ class AppLocalizationsFr extends AppLocalizations {
   String get close => 'Fermer';
 
   @override
-  String get overviewNotificationNoteCopied =>
-      'Texte de la note copié dans le presse-papiers';
+  String get overviewNotificationNoteCopied => 'Copié dans le presse-papiers';
 
   @override
-  String get overviewNotificationDeleteText => 'La note a été supprimée';
+  String get overviewNotificationDeleteText => 'Note supprimée';
 
   @override
   String get overviewNotificationDeleteUndoButton => 'Annuler';
 
   @override
-  String get overviewGlobalInputHint => 'Entrez votre note...';
+  String get overviewGlobalInputHint => 'Saisissez une note…';
 
   @override
-  String get overviewNotificationEmptyText => 'Le champ de texte est vide';
+  String get overviewNotificationEmptyText => 'Écrivez d\'abord quelque chose';
 
   @override
-  String get overviewNoNotesText => 'Pas de notes';
+  String get overviewNoNotesText => 'Aucune note';
 
   @override
   String get overviewImportOptionText => 'Importer';
 
   @override
   String get overviewExportOptionText => 'Exporter';
-
-  @override
-  String get overviewTitleText => 'Notes';
-
-  @override
-  String get overviewTitleFilteredText => 'Notes filtrées';
 
   @override
   String get overviewNotificationExported => 'Notes exportées';
@@ -102,4 +95,7 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get overviewNotificationNotAllLoaded =>
       'Toutes les notes n\'ont pas pu être chargées, aucune action n\'a donc été effectuée. Veuillez réessayer.';
+
+  @override
+  String get overviewNoMatchesText => 'Aucune note correspondante';
 }

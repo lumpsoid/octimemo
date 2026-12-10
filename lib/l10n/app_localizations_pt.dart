@@ -9,7 +9,7 @@ class AppLocalizationsPt extends AppLocalizations {
   AppLocalizationsPt([String locale = 'pt']) : super(locale);
 
   @override
-  String get overviewInputSearchHint => 'Pesquisar';
+  String get overviewInputSearchHint => 'Pesquisar notas…';
 
   @override
   String get overviewOptionsMenuLabel => 'Opções';
@@ -25,34 +25,28 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get overviewNotificationNoteCopied =>
-      'Texto da nota copiado para a área de transferência';
+      'Copiado para a área de transferência';
 
   @override
-  String get overviewNotificationDeleteText => 'Nota foi excluída';
+  String get overviewNotificationDeleteText => 'Nota excluída';
 
   @override
   String get overviewNotificationDeleteUndoButton => 'Desfazer';
 
   @override
-  String get overviewGlobalInputHint => 'Digite sua nota...';
+  String get overviewGlobalInputHint => 'Digite uma nota…';
 
   @override
-  String get overviewNotificationEmptyText => 'Campo de texto está vazio';
+  String get overviewNotificationEmptyText => 'Digite algo primeiro';
 
   @override
-  String get overviewNoNotesText => 'Sem notas';
+  String get overviewNoNotesText => 'Nenhuma nota';
 
   @override
   String get overviewImportOptionText => 'Importar';
 
   @override
   String get overviewExportOptionText => 'Exportar';
-
-  @override
-  String get overviewTitleText => 'Notas';
-
-  @override
-  String get overviewTitleFilteredText => 'Notas Filtradas';
 
   @override
   String get overviewNotificationExported => 'Notas exportadas';
@@ -101,4 +95,7 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get overviewNotificationNotAllLoaded =>
       'Nem todas as notas puderam ser carregadas, então nada foi feito. Tente novamente.';
+
+  @override
+  String get overviewNoMatchesText => 'Nenhuma nota encontrada';
 }

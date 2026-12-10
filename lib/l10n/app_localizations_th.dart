@@ -9,7 +9,7 @@ class AppLocalizationsTh extends AppLocalizations {
   AppLocalizationsTh([String locale = 'th']) : super(locale);
 
   @override
-  String get overviewInputSearchHint => 'ค้นหา';
+  String get overviewInputSearchHint => 'ค้นหาบันทึก…';
 
   @override
   String get overviewOptionsMenuLabel => 'ตัวเลือก';
@@ -24,20 +24,19 @@ class AppLocalizationsTh extends AppLocalizations {
   String get close => 'ปิด';
 
   @override
-  String get overviewNotificationNoteCopied =>
-      'คัดลอกข้อความบันทึกไปยังคลิปบอร์ดแล้ว';
+  String get overviewNotificationNoteCopied => 'คัดลอกไปยังคลิปบอร์ดแล้ว';
 
   @override
-  String get overviewNotificationDeleteText => 'บันทึกถูกลบ';
+  String get overviewNotificationDeleteText => 'ลบบันทึกแล้ว';
 
   @override
   String get overviewNotificationDeleteUndoButton => 'เลิกทำ';
 
   @override
-  String get overviewGlobalInputHint => 'กรอกบันทึกของคุณ...';
+  String get overviewGlobalInputHint => 'พิมพ์บันทึก…';
 
   @override
-  String get overviewNotificationEmptyText => 'ช่องข้อความว่างเปล่า';
+  String get overviewNotificationEmptyText => 'พิมพ์ข้อความก่อน';
 
   @override
   String get overviewNoNotesText => 'ไม่มีบันทึก';
@@ -47,12 +46,6 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get overviewExportOptionText => 'ส่งออก';
-
-  @override
-  String get overviewTitleText => 'บันทึกย่อ';
-
-  @override
-  String get overviewTitleFilteredText => 'บันทึกย่อที่กรองแล้ว';
 
   @override
   String get overviewNotificationExported => 'ส่งออกบันทึกแล้ว';
@@ -100,4 +93,7 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get overviewNotificationNotAllLoaded =>
       'โหลดบันทึกได้ไม่ครบ จึงไม่มีการดำเนินการใดๆ โปรดลองอีกครั้ง';
+
+  @override
+  String get overviewNoMatchesText => 'ไม่พบบันทึกที่ตรงกัน';
 }

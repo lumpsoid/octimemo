@@ -9,7 +9,7 @@ class AppLocalizationsDe extends AppLocalizations {
   AppLocalizationsDe([String locale = 'de']) : super(locale);
 
   @override
-  String get overviewInputSearchHint => 'Suche';
+  String get overviewInputSearchHint => 'Notizen durchsuchen…';
 
   @override
   String get overviewOptionsMenuLabel => 'Optionen';
@@ -24,20 +24,19 @@ class AppLocalizationsDe extends AppLocalizations {
   String get close => 'Schließen';
 
   @override
-  String get overviewNotificationNoteCopied =>
-      'Notiztext in die Zwischenablage kopiert';
+  String get overviewNotificationNoteCopied => 'In die Zwischenablage kopiert';
 
   @override
-  String get overviewNotificationDeleteText => 'Notiz wurde gelöscht';
+  String get overviewNotificationDeleteText => 'Notiz gelöscht';
 
   @override
   String get overviewNotificationDeleteUndoButton => 'Rückgängig';
 
   @override
-  String get overviewGlobalInputHint => 'Geben Sie Ihre Notiz ein...';
+  String get overviewGlobalInputHint => 'Notiz schreiben…';
 
   @override
-  String get overviewNotificationEmptyText => 'Textfeld ist leer';
+  String get overviewNotificationEmptyText => 'Schreiben Sie zuerst etwas';
 
   @override
   String get overviewNoNotesText => 'Keine Notizen';
@@ -47,12 +46,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get overviewExportOptionText => 'Exportieren';
-
-  @override
-  String get overviewTitleText => 'Notizen';
-
-  @override
-  String get overviewTitleFilteredText => 'Gefilterte Notizen';
 
   @override
   String get overviewNotificationExported => 'Notizen exportiert';
@@ -102,4 +95,7 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get overviewNotificationNotAllLoaded =>
       'Nicht alle Notizen konnten geladen werden, daher wurde nichts geändert. Bitte versuchen Sie es erneut.';
+
+  @override
+  String get overviewNoMatchesText => 'Keine passenden Notizen';
 }

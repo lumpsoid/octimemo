@@ -127,7 +127,7 @@ abstract class AppLocalizations {
   /// Hint text displayed in the search input field
   ///
   /// In en, this message translates to:
-  /// **'Search'**
+  /// **'Search notes…'**
   String get overviewInputSearchHint;
 
   /// Label for the options menu button
@@ -157,13 +157,13 @@ abstract class AppLocalizations {
   /// No description provided for @overviewNotificationNoteCopied.
   ///
   /// In en, this message translates to:
-  /// **'Note text copied to the clipboard'**
+  /// **'Copied to clipboard'**
   String get overviewNotificationNoteCopied;
 
   /// No description provided for @overviewNotificationDeleteText.
   ///
   /// In en, this message translates to:
-  /// **'Note was deleted'**
+  /// **'Note deleted'**
   String get overviewNotificationDeleteText;
 
   /// No description provided for @overviewNotificationDeleteUndoButton.
@@ -175,16 +175,16 @@ abstract class AppLocalizations {
   /// No description provided for @overviewGlobalInputHint.
   ///
   /// In en, this message translates to:
-  /// **'Enter your note...'**
+  /// **'Write a note…'**
   String get overviewGlobalInputHint;
 
   /// No description provided for @overviewNotificationEmptyText.
   ///
   /// In en, this message translates to:
-  /// **'Text field is empty'**
+  /// **'Write something first'**
   String get overviewNotificationEmptyText;
 
-  /// No description provided for @overviewNoNotesText.
+  /// Shown in place of the list when there are no notes at all
   ///
   /// In en, this message translates to:
   /// **'No notes'**
@@ -201,18 +201,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Export'**
   String get overviewExportOptionText;
-
-  /// No description provided for @overviewTitleText.
-  ///
-  /// In en, this message translates to:
-  /// **'Memos'**
-  String get overviewTitleText;
-
-  /// No description provided for @overviewTitleFilteredText.
-  ///
-  /// In en, this message translates to:
-  /// **'Filtered Memos'**
-  String get overviewTitleFilteredText;
 
   /// No description provided for @overviewNotificationExported.
   ///
@@ -247,7 +235,7 @@ abstract class AppLocalizations {
   /// No description provided for @overviewLoadFailedText.
   ///
   /// In en, this message translates to:
-  /// **'Could not load notes'**
+  /// **'Couldn\'t load notes'**
   String get overviewLoadFailedText;
 
   /// No description provided for @overviewExportDialogTitle.
@@ -277,8 +265,14 @@ abstract class AppLocalizations {
   /// No description provided for @overviewNotificationNotAllLoaded.
   ///
   /// In en, this message translates to:
-  /// **'Not all notes could be loaded, so nothing was done. Please try again.'**
+  /// **'Couldn\'t load all notes, so nothing changed. Try again.'**
   String get overviewNotificationNotAllLoaded;
+
+  /// Shown in place of the list when a search or date filter matches no note
+  ///
+  /// In en, this message translates to:
+  /// **'No matching notes'**
+  String get overviewNoMatchesText;
 }
 
 class _AppLocalizationsDelegate

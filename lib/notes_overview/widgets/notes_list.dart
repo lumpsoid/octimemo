@@ -112,7 +112,14 @@ class _NotesListState extends State<NotesList> {
     final pass = _pass;
     final olderPending = load is LoadingOlder || load is OlderFailed;
     if (pass.isDone && pass.length == 0 && !olderPending) {
-      return Center(child: Text(context.l10n.overviewNoNotesText));
+      final l10n = context.l10n;
+      return Center(
+        child: Text(
+          pass.filters.isEmpty
+              ? l10n.overviewNoNotesText
+              : l10n.overviewNoMatchesText,
+        ),
+      );
     }
     final height = MediaQuery.sizeOf(context).height;
 

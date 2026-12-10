@@ -1,20 +1,18 @@
 {
     "@@locale": "de",
-    "overviewNotificationDeleteText": "Notiz wurde gelöscht",
+    "overviewNotificationDeleteText": "Notiz gelöscht",
     "overviewNotificationDeleteUndoButton": "Rückgängig",
-    "overviewInputSearchHint": "Suche",
-    "overviewGlobalInputHint": "Geben Sie Ihre Notiz ein...",
-    "overviewNotificationEmptyText": "Textfeld ist leer",
+    "overviewInputSearchHint": "Notizen durchsuchen…",
+    "overviewGlobalInputHint": "Notiz schreiben…",
+    "overviewNotificationEmptyText": "Schreiben Sie zuerst etwas",
     "overviewNoNotesText": "Keine Notizen",
     "overviewImportOptionText": "Importieren",
     "overviewExportOptionText": "Exportieren",
-    "overviewTitleText": "Notizen",
-    "overviewTitleFilteredText": "Gefilterte Notizen",
     "overviewOptionsMenuLabel": "Optionen",
     "overviewDatePickerLabel": "Nach Datum filtern",
     "search": "Suchen",
     "close": "Schließen",
-    "overviewNotificationNoteCopied": "Notiztext in die Zwischenablage kopiert",
+    "overviewNotificationNoteCopied": "In die Zwischenablage kopiert",
     "overviewNotificationExported": "Notizen exportiert",
     "overviewNotificationImported": "{count, plural, =0{Keine neuen Notizen zum Importieren} =1{1 Notiz importiert} other{{count} Notizen importiert}}",
     "overviewNotificationBackupMalformed": "Diese Datei ist keine Notizen-Sicherung",
@@ -25,5 +23,6 @@
     "overviewImportDialogTitle": "Wählen Sie eine Notizen-Sicherung zum Importieren",
     "overviewLoadingOlderText": "Ältere Notizen werden geladen…",
     "overviewOlderFailedText": "Ältere Notizen konnten nicht geladen werden. Zum Wiederholen tippen.",
-    "overviewNotificationNotAllLoaded": "Nicht alle Notizen konnten geladen werden, daher wurde nichts geändert. Bitte versuchen Sie es erneut."
+    "overviewNotificationNotAllLoaded": "Nicht alle Notizen konnten geladen werden, daher wurde nichts geändert. Bitte versuchen Sie es erneut.",
+    "overviewNoMatchesText": "Keine passenden Notizen"
 }

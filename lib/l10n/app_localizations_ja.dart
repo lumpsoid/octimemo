@@ -9,7 +9,7 @@ class AppLocalizationsJa extends AppLocalizations {
   AppLocalizationsJa([String locale = 'ja']) : super(locale);
 
   @override
-  String get overviewInputSearchHint => '検索';
+  String get overviewInputSearchHint => 'メモを検索…';
 
   @override
   String get overviewOptionsMenuLabel => 'オプション';
@@ -24,22 +24,22 @@ class AppLocalizationsJa extends AppLocalizations {
   String get close => '閉じる';
 
   @override
-  String get overviewNotificationNoteCopied => 'ノートのテキストをクリップボードにコピーしました';
+  String get overviewNotificationNoteCopied => 'クリップボードにコピーしました';
 
   @override
-  String get overviewNotificationDeleteText => 'ノートが削除されました';
+  String get overviewNotificationDeleteText => 'メモを削除しました';
 
   @override
   String get overviewNotificationDeleteUndoButton => '元に戻す';
 
   @override
-  String get overviewGlobalInputHint => 'ノートを入力...';
+  String get overviewGlobalInputHint => 'メモを入力…';
 
   @override
-  String get overviewNotificationEmptyText => 'テキストフィールドが空です';
+  String get overviewNotificationEmptyText => 'メモを入力してください';
 
   @override
-  String get overviewNoNotesText => 'ノートがありません';
+  String get overviewNoNotesText => 'メモがありません';
 
   @override
   String get overviewImportOptionText => 'インポート';
@@ -48,27 +48,21 @@ class AppLocalizationsJa extends AppLocalizations {
   String get overviewExportOptionText => 'エクスポート';
 
   @override
-  String get overviewTitleText => 'メモ';
-
-  @override
-  String get overviewTitleFilteredText => 'フィルタされたメモ';
-
-  @override
-  String get overviewNotificationExported => 'ノートをエクスポートしました';
+  String get overviewNotificationExported => 'メモをエクスポートしました';
 
   @override
   String overviewNotificationImported(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count 件のノートをインポートしました',
-      zero: 'インポートする新しいノートはありません',
+      other: '$count 件のメモをインポートしました',
+      zero: 'インポートする新しいメモはありません',
     );
     return '$_temp0';
   }
 
   @override
-  String get overviewNotificationBackupMalformed => 'このファイルはノートのバックアップではありません';
+  String get overviewNotificationBackupMalformed => 'このファイルはメモのバックアップではありません';
 
   @override
   String get overviewNotificationBackupUnsupported =>
@@ -78,21 +72,24 @@ class AppLocalizationsJa extends AppLocalizations {
   String get overviewNotificationActionFailed => '問題が発生しました。もう一度お試しください。';
 
   @override
-  String get overviewLoadFailedText => 'ノートを読み込めませんでした';
+  String get overviewLoadFailedText => 'メモを読み込めませんでした';
 
   @override
   String get overviewExportDialogTitle => 'バックアップの保存先を選択してください';
 
   @override
-  String get overviewImportDialogTitle => 'インポートするノートのバックアップを選択してください';
+  String get overviewImportDialogTitle => 'インポートするメモのバックアップを選択してください';
 
   @override
-  String get overviewLoadingOlderText => '古いノートを読み込んでいます…';
+  String get overviewLoadingOlderText => '古いメモを読み込んでいます…';
 
   @override
-  String get overviewOlderFailedText => '古いノートを読み込めませんでした。タップして再試行してください。';
+  String get overviewOlderFailedText => '古いメモを読み込めませんでした。タップして再試行してください。';
 
   @override
   String get overviewNotificationNotAllLoaded =>
-      '一部のノートを読み込めなかったため、何も実行されませんでした。もう一度お試しください。';
+      '一部のメモを読み込めなかったため、何も実行されませんでした。もう一度お試しください。';
+
+  @override
+  String get overviewNoMatchesText => '一致するメモはありません';
 }

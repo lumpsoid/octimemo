@@ -1,20 +1,18 @@
 {
     "@@locale": "es",
-    "overviewNotificationDeleteText": "La nota fue eliminada",
+    "overviewNotificationDeleteText": "Nota eliminada",
     "overviewNotificationDeleteUndoButton": "Deshacer",
-    "overviewInputSearchHint": "Buscar",
-    "overviewGlobalInputHint": "Introduce tu nota...",
-    "overviewNotificationEmptyText": "El campo de texto está vacío",
+    "overviewInputSearchHint": "Buscar notas…",
+    "overviewGlobalInputHint": "Escribe una nota…",
+    "overviewNotificationEmptyText": "Escribe algo primero",
     "overviewNoNotesText": "No hay notas",
     "overviewImportOptionText": "Importar",
     "overviewExportOptionText": "Exportar",
-    "overviewTitleText": "Notas",
-    "overviewTitleFilteredText": "Notas filtradas",
     "overviewOptionsMenuLabel": "Opciones",
     "overviewDatePickerLabel": "Filtrar por fecha",
     "search": "Buscar",
     "close": "Cerrar",
-    "overviewNotificationNoteCopied": "Texto de la nota copiado al portapapeles",
+    "overviewNotificationNoteCopied": "Copiado al portapapeles",
     "overviewNotificationExported": "Notas exportadas",
     "overviewNotificationImported": "{count, plural, =0{No hay notas nuevas para importar} =1{Se importó 1 nota} other{Se importaron {count} notas}}",
     "overviewNotificationBackupMalformed": "Este archivo no es una copia de seguridad de notas",
@@ -25,5 +23,6 @@
     "overviewImportDialogTitle": "Elige una copia de seguridad de notas para importar",
     "overviewLoadingOlderText": "Cargando notas anteriores…",
     "overviewOlderFailedText": "No se pudieron cargar las notas anteriores. Toca para reintentar.",
-    "overviewNotificationNotAllLoaded": "No se pudieron cargar todas las notas, así que no se hizo nada. Inténtalo de nuevo."
+    "overviewNotificationNotAllLoaded": "No se pudieron cargar todas las notas, así que no se hizo nada. Inténtalo de nuevo.",
+    "overviewNoMatchesText": "No hay notas que coincidan"
 }
