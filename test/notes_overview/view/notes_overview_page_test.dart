@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:octimemo/models/note.dart';
 import 'package:octimemo/notes_overview/notes_overview.dart';
@@ -94,6 +95,72 @@ void main() {
     final field = tester.widget<TextField>(find.byType(TextField).first);
     expect(field.controller!.text, 'stored note');
     expect(find.byIcon(Icons.cancel_outlined), findsOneWidget);
+  });
+
+  testWidgets('a short fast flick left does not delete', (tester) async {
+    final store = FakeNotesStore([note]);
+    useFakeDeps(notes: store);
+
+    await tester.pumpApp(const NotesOverviewScreen());
+    await tester.pumpAndSettle();
+    await tester.fling(find.text('stored note'), const Offset(-80, 0), 3000);
+    await tester.pumpAndSettle();
+
+    expect(find.text('stored note'), findsOneWidget);
+    expect(store.stored, hasLength(1));
+    expect(find.text('Note deleted'), findsNothing);
+  });
+
+  testWidgets('a short fast flick right does not start editing',
+      (tester) async {
+    useFakeDeps(notes: FakeNotesStore([note]));
+
+    await tester.pumpApp(const NotesOverviewScreen());
+    await tester.pumpAndSettle();
+    await tester.fling(find.text('stored note'), const Offset(80, 0), 3000);
+    await tester.pumpAndSettle();
+
+    final field = tester.widget<TextField>(find.byType(TextField).first);
+    expect(field.controller!.text, isEmpty);
+  });
+
+  testWidgets('a fast flick released past the threshold still deletes',
+      (tester) async {
+    final store = FakeNotesStore([note]);
+    useFakeDeps(notes: store);
+
+    await tester.pumpApp(const NotesOverviewScreen());
+    await tester.pumpAndSettle();
+    await tester.fling(find.text('stored note'), const Offset(-500, 0), 3000);
+    await tester.pumpAndSettle();
+
+    expect(find.text('stored note'), findsNothing);
+    expect(store.stored, isEmpty);
+  });
+
+  testWidgets('crossing the threshold vibrates once', (tester) async {
+    final haptics = <String?>[];
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      SystemChannels.platform,
+      (call) async {
+        if (call.method == 'HapticFeedback.vibrate') {
+          haptics.add(call.arguments as String?);
+        }
+        return null;
+      },
+    );
+    addTearDown(
+      () => tester.binding.defaultBinaryMessenger
+          .setMockMethodCallHandler(SystemChannels.platform, null),
+    );
+    useFakeDeps(notes: FakeNotesStore([note]));
+
+    await tester.pumpApp(const NotesOverviewScreen());
+    await tester.pumpAndSettle();
+    await tester.drag(find.text('stored note'), const Offset(-500, 0));
+    await tester.pumpAndSettle();
+
+    expect(haptics, ['HapticFeedbackType.mediumImpact']);
   });
 
   testWidgets('a search shows the matching notes, not the first ones',
