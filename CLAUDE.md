@@ -26,9 +26,13 @@ must match.
 
 ## Architecture
 
-One app package, no local packages. The store is registered with `get_it` in
-`lib/service_locator/service_locator.dart`, called from each `main_*.dart`
-after the database is opened and awaited, before `bootstrap`:
+One app package, no local packages, no service locator. Each `main_*.dart`
+opens the database, then assigns `Deps.current` (`lib/deps.dart`: the IO
+borders `notes`, `copyText`, `files` and the clock `now`, all required)
+before `bootstrap`. Only abstractions go in `Deps`. A page reads
+`Deps.current` once in `initState` to build what it owns and passes that to
+its widgets by constructor; widgets never touch `Deps`. Tests call
+`useFakeDeps()` from `test/helpers/fakes.dart`.
 
 - `lib/io/` — the IO borders, plain request/response with no streams:
   `NotesStore` (`loadAll`, `save` = insert-or-replace, `delete`, `insertAll`)
@@ -39,8 +43,8 @@ after the database is opened and awaited, before `bootstrap`:
   `test/helpers/fakes.dart`; sqflite itself is tested in memory via
   `sqflite_common_ffi`.
 - `lib/models/` — `Note`, one file per model.
-- `lib/notes_overview` — the only feature. `NotesOverviewViewModel` (a lazy
-  singleton, not bloc despite `bloc_test` in dev deps) exposes state as
+- `lib/notes_overview` — the only feature. `NotesOverviewViewModel` (created and
+  disposed by the page, not bloc despite `bloc_test` in dev deps) exposes state as
   `ValueNotifier`s and one-shot UI side effects as a broadcast
   `Stream<NotesOverviewEffect?>` (snackbars, focus, filling the input). The
   page listens to that stream in `_processEffect`; widgets rebuild via the

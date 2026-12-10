@@ -3,17 +3,15 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:octimemo/models/note.dart';
 import 'package:octimemo/notes_overview/notes_overview.dart';
-import 'package:octimemo/service_locator/service_locator.dart';
 
 class NoteCard extends StatelessWidget {
-  const NoteCard({required this.note, super.key});
+  const NoteCard({required this.note, required this.viewModel, super.key});
 
   final Note note;
+  final NotesOverviewViewModel viewModel;
 
   @override
   Widget build(BuildContext context) {
-    final viewModel = getIt<NotesOverviewViewModel>();
-
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 10),
       child: Dismissible(

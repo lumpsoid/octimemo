@@ -2,8 +2,10 @@ import 'package:flutter/widgets.dart';
 import 'package:logging/logging.dart';
 import 'package:octimemo/app/app.dart';
 import 'package:octimemo/bootstrap.dart';
+import 'package:octimemo/deps.dart';
+import 'package:octimemo/io/clipboard_io.dart';
+import 'package:octimemo/io/files_io.dart';
 import 'package:octimemo/io/sqflite_notes_store.dart';
-import 'package:octimemo/service_locator/service_locator.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -15,8 +17,11 @@ Future<void> main() async {
 
   final logger = Logger('Octimemo');
 
-  setupGetIt(
-    notesStore: await SqfliteNotesStore.open(),
+  Deps.current = Deps(
+    notes: await SqfliteNotesStore.open(),
+    copyText: copyToSystemClipboard,
+    files: const PickerFiles(),
+    now: DateTime.now,
   );
 
   await bootstrap(
