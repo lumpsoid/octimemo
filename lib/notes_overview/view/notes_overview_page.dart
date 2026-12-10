@@ -206,7 +206,11 @@ class _NotesOverviewScreenState extends State<NotesOverviewScreen> {
             ),
           ),
         ),
-        GlobalInputField(controller: controller, report: _report),
+        GlobalInputField(
+          controller: controller,
+          settings: widget.settings.state,
+          report: _report,
+        ),
         DecoratedBox(
           decoration: BoxDecoration(
             color: ColorScheme.of(context).surfaceContainerLow,

@@ -61,5 +61,7 @@
     "settingsSwipeEditTowardStart": "اسحب لليمين للتعديل ولليسار للحذف",
     "settingsConfirmDeleteTitle": "السؤال قبل الحذف",
     "deleteNoteQuestion": "هل تريد حذف هذه الملاحظة؟",
-    "deleteNoteButton": "حذف"
+    "deleteNoteButton": "حذف",
+    "settingsEnterSendsTitle": "مفتاح الإدخال يحفظ الملاحظة",
+    "settingsEnterSendsSubtitle": "عند الإيقاف، يبدأ مفتاح الإدخال سطرًا جديدًا"
 }

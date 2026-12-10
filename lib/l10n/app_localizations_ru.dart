@@ -209,4 +209,11 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get deleteNoteButton => 'Удалить';
+
+  @override
+  String get settingsEnterSendsTitle => 'Enter сохраняет заметку';
+
+  @override
+  String get settingsEnterSendsSubtitle =>
+      'Если выключено, Enter начинает новую строку';
 }

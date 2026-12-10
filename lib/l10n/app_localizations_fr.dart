@@ -210,4 +210,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get deleteNoteButton => 'Supprimer';
+
+  @override
+  String get settingsEnterSendsTitle => 'La touche Entrée enregistre la note';
+
+  @override
+  String get settingsEnterSendsSubtitle =>
+      'Désactivé, Entrée commence une nouvelle ligne';
 }

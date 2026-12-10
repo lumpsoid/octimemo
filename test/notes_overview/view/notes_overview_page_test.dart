@@ -353,4 +353,31 @@ void main() {
       expect(store.stored, isEmpty);
     });
   });
+
+  testWidgets('Enter saves the note when set to', (tester) async {
+    final store = FakeNotesStore();
+    final deps = useFakeDeps(notes: store);
+
+    await tester.pumpApp(overviewScreen(const Settings(enterSends: true)));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'hello');
+    await tester.testTextInput.receiveAction(TextInputAction.send);
+    await tester.pumpAndSettle();
+
+    expect(store.stored, [Note.create(body: 'hello', now: deps.now())]);
+    final field = tester.widget<TextField>(find.byType(TextField));
+    expect(field.controller!.text, isEmpty);
+    expect(field.focusNode!.hasFocus, isTrue);
+  });
+
+  testWidgets('Enter starts a new line by default', (tester) async {
+    useFakeDeps();
+
+    await tester.pumpApp(overviewScreen());
+    await tester.pumpAndSettle();
+
+    final field = tester.widget<TextField>(find.byType(TextField));
+    expect(field.textInputAction, TextInputAction.newline);
+    expect(field.keyboardType, TextInputType.multiline);
+  });
 }

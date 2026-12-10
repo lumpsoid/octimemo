@@ -61,5 +61,7 @@
     "settingsSwipeEditTowardStart": "왼쪽으로 밀어 편집, 오른쪽으로 밀어 삭제",
     "settingsConfirmDeleteTitle": "삭제 전에 확인",
     "deleteNoteQuestion": "이 메모를 삭제할까요?",
-    "deleteNoteButton": "삭제"
+    "deleteNoteButton": "삭제",
+    "settingsEnterSendsTitle": "Enter 키로 메모 저장",
+    "settingsEnterSendsSubtitle": "끄면 Enter 키로 줄을 바꿉니다"
 }

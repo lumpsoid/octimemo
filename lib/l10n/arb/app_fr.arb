@@ -61,5 +61,7 @@
     "settingsSwipeEditTowardStart": "Balayer à gauche pour modifier, à droite pour supprimer",
     "settingsConfirmDeleteTitle": "Demander avant de supprimer",
     "deleteNoteQuestion": "Supprimer cette note ?",
-    "deleteNoteButton": "Supprimer"
+    "deleteNoteButton": "Supprimer",
+    "settingsEnterSendsTitle": "La touche Entrée enregistre la note",
+    "settingsEnterSendsSubtitle": "Désactivé, Entrée commence une nouvelle ligne"
 }

@@ -210,4 +210,10 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get deleteNoteButton => 'Verwijderen';
+
+  @override
+  String get settingsEnterSendsTitle => 'Enter-toets slaat de notitie op';
+
+  @override
+  String get settingsEnterSendsSubtitle => 'Uit: Enter begint een nieuwe regel';
 }

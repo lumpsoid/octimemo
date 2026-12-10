@@ -61,5 +61,7 @@
     "settingsSwipeEditTowardStart": "Deslize para a esquerda para editar e para a direita para excluir",
     "settingsConfirmDeleteTitle": "Perguntar antes de excluir",
     "deleteNoteQuestion": "Excluir esta nota?",
-    "deleteNoteButton": "Excluir"
+    "deleteNoteButton": "Excluir",
+    "settingsEnterSendsTitle": "A tecla Enter salva a nota",
+    "settingsEnterSendsSubtitle": "Desativado, Enter começa uma nova linha"
 }

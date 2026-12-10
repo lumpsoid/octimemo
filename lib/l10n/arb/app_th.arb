@@ -61,5 +61,7 @@
     "settingsSwipeEditTowardStart": "ปัดซ้ายเพื่อแก้ไข ปัดขวาเพื่อลบ",
     "settingsConfirmDeleteTitle": "ถามก่อนลบ",
     "deleteNoteQuestion": "ลบบันทึกนี้หรือไม่",
-    "deleteNoteButton": "ลบ"
+    "deleteNoteButton": "ลบ",
+    "settingsEnterSendsTitle": "ปุ่ม Enter บันทึกโน้ต",
+    "settingsEnterSendsSubtitle": "เมื่อปิด ปุ่ม Enter จะขึ้นบรรทัดใหม่"
 }

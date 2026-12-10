@@ -207,4 +207,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get deleteNoteButton => 'Delete';
+
+  @override
+  String get settingsEnterSendsTitle => 'Enter key saves the note';
+
+  @override
+  String get settingsEnterSendsSubtitle => 'When off, Enter starts a new line';
 }

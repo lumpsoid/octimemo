@@ -210,4 +210,11 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get deleteNoteButton => 'Обриши';
+
+  @override
+  String get settingsEnterSendsTitle => 'Тастер Enter чува белешку';
+
+  @override
+  String get settingsEnterSendsSubtitle =>
+      'Када је искључено, Enter почиње нови ред';
 }

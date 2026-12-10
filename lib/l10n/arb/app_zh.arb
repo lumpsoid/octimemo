@@ -61,5 +61,7 @@
     "settingsSwipeEditTowardStart": "左滑编辑，右滑删除",
     "settingsConfirmDeleteTitle": "删除前确认",
     "deleteNoteQuestion": "删除这条笔记？",
-    "deleteNoteButton": "删除"
+    "deleteNoteButton": "删除",
+    "settingsEnterSendsTitle": "按回车键保存笔记",
+    "settingsEnterSendsSubtitle": "关闭时，回车键换行"
 }

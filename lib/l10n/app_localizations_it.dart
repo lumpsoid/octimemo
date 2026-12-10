@@ -209,4 +209,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get deleteNoteButton => 'Elimina';
+
+  @override
+  String get settingsEnterSendsTitle => 'Il tasto Invio salva la nota';
+
+  @override
+  String get settingsEnterSendsSubtitle => 'Se disattivato, Invio va a capo';
 }

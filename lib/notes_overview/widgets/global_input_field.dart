@@ -1,9 +1,11 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:octimemo/common/selected_builder.dart';
 import 'package:octimemo/l10n/l10n.dart';
 import 'package:octimemo/notes_overview/notes_overview.dart';
+import 'package:octimemo/settings/models/models.dart';
 
 /// The always-visible input. Its text follows `state.input`: typing updates
 /// the state, and a state change from elsewhere (start editing, submit,
@@ -11,11 +13,15 @@ import 'package:octimemo/notes_overview/notes_overview.dart';
 class GlobalInputField extends StatefulWidget {
   const GlobalInputField({
     required this.controller,
+    required this.settings,
     required this.report,
     super.key,
   });
 
   final OverviewController controller;
+
+  /// Decides what the keyboard's Enter key does.
+  final ValueListenable<Settings> settings;
   final ReportOutcome report;
 
   @override
@@ -78,39 +84,54 @@ class _GlobalInputFieldState extends State<GlobalInputField> {
     }
   }
 
+  Future<void> _submit() async => widget.report(await controller.submit());
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
 
-    return SelectedBuilder<OverviewState, bool>(
-      valueListenable: controller.state,
-      selector: (state) => state.input is Editing,
-      builder: (context, isEditing, _) {
-        return Padding(
-          padding: const EdgeInsets.all(8),
-          child: TextFormField(
-            controller: _text,
-            focusNode: _focusNode,
-            maxLines: null,
-            onChanged: controller.changeInput,
-            textAlignVertical: TextAlignVertical.center,
-            decoration: InputDecoration(
-              hintText: l10n.overviewGlobalInputHint,
-              border: InputBorder.none,
-              prefixIcon: isEditing
-                  ? IconButton(
-                      onPressed: controller.cancelEdit,
-                      icon: const Icon(Icons.cancel_outlined),
-                    )
-                  : null,
-              suffixIcon: IconButton(
-                onPressed: () async => widget.report(await controller.submit()),
-                icon: const Icon(Icons.send),
+    return SelectedBuilder<Settings, bool>(
+      valueListenable: widget.settings,
+      selector: (settings) => settings.enterSends,
+      builder: (context, enterSends, _) => SelectedBuilder<OverviewState, bool>(
+        valueListenable: controller.state,
+        selector: (state) => state.input is Editing,
+        builder: (context, isEditing, _) {
+          return Padding(
+            padding: const EdgeInsets.all(8),
+            child: TextFormField(
+              controller: _text,
+              focusNode: _focusNode,
+              maxLines: null,
+              // A multiline keyboard shows a new-line key whatever the
+              // action, so Enter can only send from a plain text keyboard.
+              keyboardType:
+                  enterSends ? TextInputType.text : TextInputType.multiline,
+              textInputAction:
+                  enterSends ? TextInputAction.send : TextInputAction.newline,
+              onFieldSubmitted: enterSends ? (_) => _submit() : null,
+              // Keeps the keyboard open after sending, for the next note.
+              onEditingComplete: enterSends ? () {} : null,
+              onChanged: controller.changeInput,
+              textAlignVertical: TextAlignVertical.center,
+              decoration: InputDecoration(
+                hintText: l10n.overviewGlobalInputHint,
+                border: InputBorder.none,
+                prefixIcon: isEditing
+                    ? IconButton(
+                        onPressed: controller.cancelEdit,
+                        icon: const Icon(Icons.cancel_outlined),
+                      )
+                    : null,
+                suffixIcon: IconButton(
+                  onPressed: _submit,
+                  icon: const Icon(Icons.send),
+                ),
               ),
             ),
-          ),
-        );
-      },
+          );
+        },
+      ),
     );
   }
 }

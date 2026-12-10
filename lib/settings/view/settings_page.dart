@@ -115,6 +115,14 @@ class SettingsPage extends StatelessWidget {
                 (s) => s.withConfirmDelete(confirm: confirm),
               ),
             ),
+            SwitchListTile(
+              secondary: const Icon(Icons.keyboard_return),
+              title: Text(l10n.settingsEnterSendsTitle),
+              subtitle: Text(l10n.settingsEnterSendsSubtitle),
+              value: current.enterSends,
+              onChanged: (sends) =>
+                  _change(context, (s) => s.withEnterSends(sends: sends)),
+            ),
           ],
         ),
       ),

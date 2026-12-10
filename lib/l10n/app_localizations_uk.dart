@@ -210,4 +210,11 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get deleteNoteButton => 'Видалити';
+
+  @override
+  String get settingsEnterSendsTitle => 'Enter зберігає нотатку';
+
+  @override
+  String get settingsEnterSendsSubtitle =>
+      'Якщо вимкнено, Enter починає новий рядок';
 }

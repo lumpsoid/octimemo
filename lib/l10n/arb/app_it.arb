@@ -61,5 +61,7 @@
     "settingsSwipeEditTowardStart": "Scorri a sinistra per modificare, a destra per eliminare",
     "settingsConfirmDeleteTitle": "Chiedi prima di eliminare",
     "deleteNoteQuestion": "Eliminare questa nota?",
-    "deleteNoteButton": "Elimina"
+    "deleteNoteButton": "Elimina",
+    "settingsEnterSendsTitle": "Il tasto Invio salva la nota",
+    "settingsEnterSendsSubtitle": "Se disattivato, Invio va a capo"
 }

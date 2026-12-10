@@ -201,4 +201,10 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get deleteNoteButton => '削除';
+
+  @override
+  String get settingsEnterSendsTitle => 'Enter キーでメモを保存';
+
+  @override
+  String get settingsEnterSendsSubtitle => 'オフのときは Enter で改行します';
 }

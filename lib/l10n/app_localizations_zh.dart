@@ -199,4 +199,10 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get deleteNoteButton => '删除';
+
+  @override
+  String get settingsEnterSendsTitle => '按回车键保存笔记';
+
+  @override
+  String get settingsEnterSendsSubtitle => '关闭时，回车键换行';
 }

@@ -200,4 +200,10 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get deleteNoteButton => '삭제';
+
+  @override
+  String get settingsEnterSendsTitle => 'Enter 키로 메모 저장';
+
+  @override
+  String get settingsEnterSendsSubtitle => '끄면 Enter 키로 줄을 바꿉니다';
 }

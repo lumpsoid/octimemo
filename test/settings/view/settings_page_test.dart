@@ -79,4 +79,15 @@ void main() {
     );
     expect(store.stored['confirm_delete'], 'true');
   });
+
+  testWidgets('the Enter key switch', (tester) async {
+    await pumpPage(tester);
+
+    await tester.scrollUntilVisible(find.text('Enter key saves the note'), 100);
+    await tester.tap(find.text('Enter key saves the note'));
+    await tester.pumpAndSettle();
+
+    expect(controller.state.value.enterSends, isTrue);
+    expect(store.stored['enter_sends'], 'true');
+  });
 }

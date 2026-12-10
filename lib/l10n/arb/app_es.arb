@@ -61,5 +61,7 @@
     "settingsSwipeEditTowardStart": "Desliza a la izquierda para editar y a la derecha para eliminar",
     "settingsConfirmDeleteTitle": "Preguntar antes de eliminar",
     "deleteNoteQuestion": "¿Eliminar esta nota?",
-    "deleteNoteButton": "Eliminar"
+    "deleteNoteButton": "Eliminar",
+    "settingsEnterSendsTitle": "La tecla Intro guarda la nota",
+    "settingsEnterSendsSubtitle": "Si está desactivado, Intro empieza una línea nueva"
 }

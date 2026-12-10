@@ -495,6 +495,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Delete'**
   String get deleteNoteButton;
+
+  /// No description provided for @settingsEnterSendsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter key saves the note'**
+  String get settingsEnterSendsTitle;
+
+  /// No description provided for @settingsEnterSendsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'When off, Enter starts a new line'**
+  String get settingsEnterSendsSubtitle;
 }
 
 class _AppLocalizationsDelegate

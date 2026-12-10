@@ -210,4 +210,11 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get deleteNoteButton => 'Excluir';
+
+  @override
+  String get settingsEnterSendsTitle => 'A tecla Enter salva a nota';
+
+  @override
+  String get settingsEnterSendsSubtitle =>
+      'Desativado, Enter começa uma nova linha';
 }

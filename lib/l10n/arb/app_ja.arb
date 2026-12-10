@@ -61,5 +61,7 @@
     "settingsSwipeEditTowardStart": "左にスワイプで編集、右で削除",
     "settingsConfirmDeleteTitle": "削除前に確認する",
     "deleteNoteQuestion": "このメモを削除しますか？",
-    "deleteNoteButton": "削除"
+    "deleteNoteButton": "削除",
+    "settingsEnterSendsTitle": "Enter キーでメモを保存",
+    "settingsEnterSendsSubtitle": "オフのときは Enter で改行します"
 }

@@ -210,4 +210,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get deleteNoteButton => 'Eliminar';
+
+  @override
+  String get settingsEnterSendsTitle => 'La tecla Intro guarda la nota';
+
+  @override
+  String get settingsEnterSendsSubtitle =>
+      'Si está desactivado, Intro empieza una línea nueva';
 }

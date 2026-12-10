@@ -61,5 +61,7 @@
     "settingsSwipeEditTowardStart": "Влево — изменить, вправо — удалить",
     "settingsConfirmDeleteTitle": "Спрашивать перед удалением",
     "deleteNoteQuestion": "Удалить эту заметку?",
-    "deleteNoteButton": "Удалить"
+    "deleteNoteButton": "Удалить",
+    "settingsEnterSendsTitle": "Enter сохраняет заметку",
+    "settingsEnterSendsSubtitle": "Если выключено, Enter начинает новую строку"
 }

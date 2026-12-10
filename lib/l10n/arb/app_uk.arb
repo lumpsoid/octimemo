@@ -61,5 +61,7 @@
     "settingsSwipeEditTowardStart": "Ліворуч — змінити, праворуч — видалити",
     "settingsConfirmDeleteTitle": "Питати перед видаленням",
     "deleteNoteQuestion": "Видалити цю нотатку?",
-    "deleteNoteButton": "Видалити"
+    "deleteNoteButton": "Видалити",
+    "settingsEnterSendsTitle": "Enter зберігає нотатку",
+    "settingsEnterSendsSubtitle": "Якщо вимкнено, Enter починає новий рядок"
 }

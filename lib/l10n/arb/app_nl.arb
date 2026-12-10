@@ -61,5 +61,7 @@
     "settingsSwipeEditTowardStart": "Naar links vegen om te bewerken, naar rechts om te verwijderen",
     "settingsConfirmDeleteTitle": "Vragen voor verwijderen",
     "deleteNoteQuestion": "Deze notitie verwijderen?",
-    "deleteNoteButton": "Verwijderen"
+    "deleteNoteButton": "Verwijderen",
+    "settingsEnterSendsTitle": "Enter-toets slaat de notitie op",
+    "settingsEnterSendsSubtitle": "Uit: Enter begint een nieuwe regel"
 }

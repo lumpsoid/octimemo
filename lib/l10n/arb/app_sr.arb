@@ -61,5 +61,7 @@
     "settingsSwipeEditTowardStart": "Превуци улево за измену, удесно за брисање",
     "settingsConfirmDeleteTitle": "Питај пре брисања",
     "deleteNoteQuestion": "Обрисати ову белешку?",
-    "deleteNoteButton": "Обриши"
+    "deleteNoteButton": "Обриши",
+    "settingsEnterSendsTitle": "Тастер Enter чува белешку",
+    "settingsEnterSendsSubtitle": "Када је искључено, Enter почиње нови ред"
 }

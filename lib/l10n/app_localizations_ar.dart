@@ -207,4 +207,11 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get deleteNoteButton => 'حذف';
+
+  @override
+  String get settingsEnterSendsTitle => 'مفتاح الإدخال يحفظ الملاحظة';
+
+  @override
+  String get settingsEnterSendsSubtitle =>
+      'عند الإيقاف، يبدأ مفتاح الإدخال سطرًا جديدًا';
 }

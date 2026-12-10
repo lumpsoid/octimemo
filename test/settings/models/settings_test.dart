@@ -14,6 +14,7 @@ void main() {
       dateStyle: DateStyle.relative,
       swipe: SwipeLayout.editTowardStart,
       confirmDelete: true,
+      enterSends: true,
     );
     expect(Settings.fromStored(settings.toStored()), settings);
   });

@@ -17,6 +17,7 @@ final class Settings extends Equatable {
     this.dateStyle = DateStyle.iso,
     this.swipe = SwipeLayout.editTowardEnd,
     this.confirmDelete = false,
+    this.enterSends = false,
   });
 
   factory Settings.fromStored(Map<String, String> stored) => Settings(
@@ -25,6 +26,7 @@ final class Settings extends Equatable {
         dateStyle: DateStyle.parse(stored[_dateStyleKey]),
         swipe: SwipeLayout.parse(stored[_swipeKey]),
         confirmDelete: stored[_confirmDeleteKey] == _yes,
+        enterSends: stored[_enterSendsKey] == _yes,
       );
 
   static const _themeKey = 'theme';
@@ -32,6 +34,7 @@ final class Settings extends Equatable {
   static const _dateStyleKey = 'date_style';
   static const _swipeKey = 'swipe';
   static const _confirmDeleteKey = 'confirm_delete';
+  static const _enterSendsKey = 'enter_sends';
 
   /// How a true flag is stored; anything else is false.
   static const _yes = 'true';
@@ -63,12 +66,17 @@ final class Settings extends Equatable {
   /// Whether deleting a note asks first.
   final bool confirmDelete;
 
+  /// Whether the keyboard's Enter key saves the note instead of starting a
+  /// new line.
+  final bool enterSends;
+
   Map<String, String> toStored() => {
         _themeKey: theme.name,
         _languageKey: language?.languageCode ?? _systemLanguage,
         _dateStyleKey: dateStyle.name,
         _swipeKey: swipe.name,
         _confirmDeleteKey: '$confirmDelete',
+        _enterSendsKey: '$enterSends',
       };
 
   Settings withTheme(ThemeChoice theme) => _copy(theme: theme);
@@ -89,6 +97,8 @@ final class Settings extends Equatable {
   Settings withConfirmDelete({required bool confirm}) =>
       _copy(confirmDelete: confirm);
 
+  Settings withEnterSends({required bool sends}) => _copy(enterSends: sends);
+
   /// This with the given fields replaced; [language] is a function so it
   /// can be replaced by null.
   Settings _copy({
@@ -97,6 +107,7 @@ final class Settings extends Equatable {
     DateStyle? dateStyle,
     SwipeLayout? swipe,
     bool? confirmDelete,
+    bool? enterSends,
   }) =>
       Settings(
         theme: theme ?? this.theme,
@@ -104,8 +115,10 @@ final class Settings extends Equatable {
         dateStyle: dateStyle ?? this.dateStyle,
         swipe: swipe ?? this.swipe,
         confirmDelete: confirmDelete ?? this.confirmDelete,
+        enterSends: enterSends ?? this.enterSends,
       );
 
   @override
-  List<Object?> get props => [theme, language, dateStyle, swipe, confirmDelete];
+  List<Object?> get props =>
+      [theme, language, dateStyle, swipe, confirmDelete, enterSends];
 }

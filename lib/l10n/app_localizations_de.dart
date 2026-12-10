@@ -211,4 +211,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get deleteNoteButton => 'Löschen';
+
+  @override
+  String get settingsEnterSendsTitle => 'Eingabetaste speichert die Notiz';
+
+  @override
+  String get settingsEnterSendsSubtitle =>
+      'Wenn aus, beginnt die Eingabetaste eine neue Zeile';
 }

@@ -205,4 +205,11 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get deleteNoteButton => 'ลบ';
+
+  @override
+  String get settingsEnterSendsTitle => 'ปุ่ม Enter บันทึกโน้ต';
+
+  @override
+  String get settingsEnterSendsSubtitle =>
+      'เมื่อปิด ปุ่ม Enter จะขึ้นบรรทัดใหม่';
 }

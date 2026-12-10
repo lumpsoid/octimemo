@@ -112,5 +112,7 @@
     },
     "settingsConfirmDeleteTitle": "Ask before deleting",
     "deleteNoteQuestion": "Delete this note?",
-    "deleteNoteButton": "Delete"
+    "deleteNoteButton": "Delete",
+    "settingsEnterSendsTitle": "Enter key saves the note",
+    "settingsEnterSendsSubtitle": "When off, Enter starts a new line"
 }

@@ -61,5 +61,7 @@
     "settingsSwipeEditTowardStart": "Nach links wischen zum Bearbeiten, nach rechts zum Löschen",
     "settingsConfirmDeleteTitle": "Vor dem Löschen fragen",
     "deleteNoteQuestion": "Diese Notiz löschen?",
-    "deleteNoteButton": "Löschen"
+    "deleteNoteButton": "Löschen",
+    "settingsEnterSendsTitle": "Eingabetaste speichert die Notiz",
+    "settingsEnterSendsSubtitle": "Wenn aus, beginnt die Eingabetaste eine neue Zeile"
 }
