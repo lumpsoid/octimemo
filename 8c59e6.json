@@ -4,7 +4,7 @@
     "fields": {
       "body": "2026-12-10T12:13:13.351983+00:00",
       "status": "2026-12-10T11:39:11.088392+00:00",
-      "title": "2026-12-10T11:39:11.088392+00:00"
+      "title": "2026-12-10T12:13:15.564591+00:00"
     },
     "tags": {
       "perf": [
@@ -21,6 +21,6 @@
   "tags": [
     "perf"
   ],
-  "title": "perf: make the date filter an integer range check",
-  "updated": "2026-12-10T12:13:13.351983+00:00"
+  "title": "perf: make the query and date filters cheap per note",
+  "updated": "2026-12-10T12:13:15.564591+00:00"
 }
