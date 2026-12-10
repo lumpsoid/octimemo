@@ -1,50 +1,126 @@
-import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter/material.dart';
-import 'package:octimemo/common/selected_builder.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:octimemo/l10n/l10n.dart';
-import 'package:octimemo/models/note.dart';
 import 'package:octimemo/notes_overview/notes_overview.dart';
 
-class NotesList extends StatelessWidget {
+class NotesList extends StatefulWidget {
   const NotesList({required this.controller, required this.report, super.key});
 
   final OverviewController controller;
   final ReportOutcome report;
 
   @override
-  Widget build(BuildContext context) {
-    // Select the inputs of the filtering, not its result: input keystrokes
-    // change the state but neither of these, so they cost no filter pass
-    // and no deep list comparison.
-    return SelectedBuilder<OverviewState, (IList<Note>, NoteFilters)>(
-      valueListenable: controller.state,
-      selector: (state) => (state.notes, state.filters),
-      builder: (context, selected, _) {
-        final (all, filters) = selected;
-        final notes = filters.apply(all);
-        if (notes.isEmpty) {
-          return Center(child: Text(context.l10n.overviewNoNotesText));
-        }
-        final height = MediaQuery.sizeOf(context).height;
+  State<NotesList> createState() => _NotesListState();
+}
 
-        // Reversed scroll: index 0 is at the bottom and is the newest note.
-        return CustomScrollView(
-          reverse: true,
-          slivers: [
-            SliverList(
-              delegate: SliverChildBuilderDelegate(
-                (context, index) => NoteCard(
-                  note: notes[notes.length - 1 - index],
-                  controller: controller,
-                  report: report,
-                ),
-                childCount: notes.length,
-              ),
+/// Shows the notes the filters match. Filtering runs as a [FilterPass] in
+/// slices of about [_sliceBudget], so a keystroke in the search never waits
+/// for a scan of every note: the first slice runs at once and shows the
+/// newest matches, the rest run back to back as scheduler tasks between
+/// frames, and the list updates again when the pass is done.
+///
+/// Slices are not tied to frames: on a OnePlus 6 one slice per frame spent
+/// about two thirds of each frame on frame work and waiting for vsync, and
+/// a full pass over 30000 notes took 150-250 ms instead of about 40.
+class _NotesListState extends State<NotesList> {
+  /// Filtering time per slice: the longest a keystroke or a frame can wait
+  /// for a slice already running.
+  static const _sliceBudget = Duration(milliseconds: 4);
+
+  late FilterPass _pass;
+  bool _continueScheduled = false;
+
+  @override
+  void initState() {
+    super.initState();
+    final state = widget.controller.state.value;
+    _pass = _slice(FilterPass.start(state.notes, state.filters));
+    widget.controller.state.addListener(_onState);
+    _continueLater();
+  }
+
+  @override
+  void didUpdateWidget(NotesList oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.controller != widget.controller) {
+      oldWidget.controller.state.removeListener(_onState);
+      widget.controller.state.addListener(_onState);
+      _onState();
+    }
+  }
+
+  @override
+  void dispose() {
+    widget.controller.state.removeListener(_onState);
+    super.dispose();
+  }
+
+  /// Starts a new pass when the notes or filters changed; other state
+  /// changes (input keystrokes) keep the current one.
+  void _onState() {
+    final state = widget.controller.state.value;
+    final next = FilterPass.start(state.notes, state.filters, previous: _pass);
+    if (identical(next, _pass)) return;
+    setState(() => _pass = _slice(next));
+    _continueLater();
+  }
+
+  /// [pass] stepped for about [_sliceBudget].
+  static FilterPass _slice(FilterPass pass) {
+    final clock = Stopwatch()..start();
+    return pass.step(
+      pass.all.length,
+      enough: () => clock.elapsed >= _sliceBudget,
+    );
+  }
+
+  /// Runs the rest of the pass as scheduler tasks, one slice each, so input
+  /// and frames get their turn between slices. Only the last slice asks for
+  /// a rebuild; a pending task carries on with whichever pass is current.
+  void _continueLater() {
+    if (_continueScheduled || _pass.isDone) return;
+    _continueScheduled = true;
+    // Animation priority: runs while the search field animates open too.
+    SchedulerBinding.instance.scheduleTask(_continue, Priority.animation);
+  }
+
+  void _continue() {
+    _continueScheduled = false;
+    if (!mounted || _pass.isDone) return;
+    final next = _slice(_pass);
+    if (next.isDone) {
+      setState(() => _pass = next);
+    } else {
+      _pass = next;
+      _continueLater();
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final pass = _pass;
+    if (pass.isDone && pass.length == 0) {
+      return Center(child: Text(context.l10n.overviewNoNotesText));
+    }
+    final height = MediaQuery.sizeOf(context).height;
+
+    // Reversed scroll: index 0 is at the bottom and is the newest note, so
+    // matches found later (older) are added above, out of view.
+    return CustomScrollView(
+      reverse: true,
+      slivers: [
+        SliverList(
+          delegate: SliverChildBuilderDelegate(
+            (context, index) => NoteCard(
+              note: pass.newest(index),
+              controller: widget.controller,
+              report: widget.report,
             ),
-            SliverToBoxAdapter(child: SizedBox(height: height / 2)),
-          ],
-        );
-      },
+            childCount: pass.length,
+          ),
+        ),
+        SliverToBoxAdapter(child: SizedBox(height: height / 2)),
+      ],
     );
   }
 }

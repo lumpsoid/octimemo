@@ -23,6 +23,22 @@ void main() {
       expect(filter.apply(_note(2, 'buy bread', morning)), isFalse);
     });
 
+    test('matches non-ASCII text and regex characters literally', () {
+      bool matches(String query, String body) =>
+          QueryFilter(query).apply(_note(1, body, morning));
+      expect(matches('ВСТР', 'Встреча завтра'), isTrue);
+      expect(matches('ё', 'Ёлка'), isTrue);
+      expect(matches('a.c', 'abc'), isFalse);
+      expect(matches('(1+1)*', 'x (1+1)* y'), isTrue);
+    });
+
+    test('narrows a query it contains, ignoring case', () {
+      expect(QueryFilter('Milk').narrows(QueryFilter('mil')), isTrue);
+      expect(QueryFilter('buy milk').narrows(QueryFilter('MILK')), isTrue);
+      expect(QueryFilter('mil').narrows(QueryFilter('milk')), isFalse);
+      expect(QueryFilter('milo').narrows(QueryFilter('milk')), isFalse);
+    });
+
     test('empty query matches everything', () {
       expect(QueryFilter('').apply(_note(1, 'x', morning)), isTrue);
     });
@@ -78,6 +94,36 @@ void main() {
       final filters = const NoteFilters().withQuery('milk').withQuery('');
       expect(filters, const NoteFilters());
       expect(filters.isEmpty, isTrue);
+    });
+
+    group('narrows', () {
+      const none = NoteFilters();
+      final milk = none.withQuery('milk');
+
+      test('a longer query narrows a shorter one', () {
+        expect(none.withQuery('milk').narrows(none.withQuery('mi')), isTrue);
+      });
+
+      test('any filter narrows no filter', () {
+        expect(milk.narrows(none), isTrue);
+        expect(none.withDate(morning).narrows(none), isTrue);
+      });
+
+      test('adding a date to the same query narrows it', () {
+        expect(milk.withDate(morning).narrows(milk), isTrue);
+      });
+
+      test('a shorter, removed or different query widens', () {
+        expect(none.withQuery('mi').narrows(milk), isFalse);
+        expect(none.narrows(milk), isFalse);
+        expect(none.withQuery('mom').narrows(milk), isFalse);
+      });
+
+      test('a removed or changed date widens', () {
+        final dated = milk.withDate(morning);
+        expect(milk.narrows(dated), isFalse);
+        expect(milk.withDate(nextDay).narrows(dated), isFalse);
+      });
     });
 
     test('withoutDate keeps the query', () {
