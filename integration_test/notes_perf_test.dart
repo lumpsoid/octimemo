@@ -85,6 +85,12 @@ void main() {
         final date = ready.withDate(now.subtract(const Duration(days: 365)));
         record('state.loaded', _bench(() => empty.loaded(loaded)));
         record('state.withSaved', _bench(() => ready.withSaved(extra)));
+        // IList defers an add until the list is next read; the list shows
+        // it at once, so time the read too.
+        record(
+          'state.withSaved then read',
+          _bench(() => ready.withSaved(extra).notes[n ~/ 2]),
+        );
         record(
           'state.withRemoved',
           _bench(() => ready.withRemoved(loaded[n ~/ 2])),
