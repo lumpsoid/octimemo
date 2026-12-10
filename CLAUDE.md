@@ -82,8 +82,13 @@ to English for the newer ones.
 ## Known state
 
 - `flutter analyze` is clean (no issues); keep it that way.
-- `.github/workflows/main.yaml` triggers on `main`, but the branch is `master`,
-  so CI does not run.
+- CI (`.github/workflows/main.yaml`, Very Good workflows) runs on pushes and
+  PRs to `master`: format, analyze (infos fail it), tests, coverage >= 85%
+  excluding generated `lib/l10n/`, cspell on Markdown (project words in
+  `.github/cspell.json`).
+- CI pins Flutter `3.47.9`, the local SDK. Newer SDKs deprecate
+  `package:flutter/material.dart` for `material_ui`; bump the pin on purpose,
+  together with that migration, never implicitly.
 
 ## Repo overrides
 
