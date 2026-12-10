@@ -12,20 +12,20 @@ class AppLocalizationsRu extends AppLocalizations {
   String get overviewInputSearchHint => 'Поиск';
 
   @override
-  String get overviewOptionsMenuLabel => 'Options';
+  String get overviewOptionsMenuLabel => 'Параметры';
 
   @override
-  String get overviewDatePickerLabel => 'Filter by date';
+  String get overviewDatePickerLabel => 'Фильтр по дате';
 
   @override
-  String get search => 'Search';
+  String get search => 'Поиск';
 
   @override
-  String get close => 'Close';
+  String get close => 'Закрыть';
 
   @override
   String get overviewNotificationNoteCopied =>
-      'Note text copied to the clipboard';
+      'Текст заметки скопирован в буфер обмена';
 
   @override
   String get overviewNotificationDeleteText => 'Заметка была удалена';

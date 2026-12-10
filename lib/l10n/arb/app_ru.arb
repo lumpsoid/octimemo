@@ -20,5 +20,10 @@
     "overviewImportDialogTitle": "Выберите резервную копию заметок для импорта",
     "overviewLoadingOlderText": "Загрузка старых заметок…",
     "overviewOlderFailedText": "Не удалось загрузить старые заметки. Нажмите, чтобы повторить.",
-    "overviewNotificationNotAllLoaded": "Не удалось загрузить все заметки, поэтому ничего не сделано. Попробуйте ещё раз."
+    "overviewNotificationNotAllLoaded": "Не удалось загрузить все заметки, поэтому ничего не сделано. Попробуйте ещё раз.",
+    "overviewNotificationNoteCopied": "Текст заметки скопирован в буфер обмена",
+    "overviewOptionsMenuLabel": "Параметры",
+    "overviewDatePickerLabel": "Фильтр по дате",
+    "search": "Поиск",
+    "close": "Закрыть"
 }
