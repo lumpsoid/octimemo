@@ -107,4 +107,26 @@ void main() {
       const Settings(textSize: TextSize.large, compactList: true),
     );
   });
+
+  testWidgets('the system language can be picked back', (tester) async {
+    await pumpPage(tester, const Settings(language: Locale('de')));
+
+    await pick(tester, 'Language', 'System default');
+
+    expect(controller.state.value.language, isNull);
+    expect(store.stored['language'], 'system');
+  });
+
+  testWidgets('closing the dialog without a pick changes nothing',
+      (tester) async {
+    await pumpPage(tester, const Settings(language: Locale('de')));
+
+    await tester.tap(find.text('Language'));
+    await tester.pumpAndSettle();
+    await tester.tapAt(Offset.zero);
+    await tester.pumpAndSettle();
+
+    expect(controller.state.value.language, const Locale('de'));
+    expect(store.stored, isEmpty);
+  });
 }

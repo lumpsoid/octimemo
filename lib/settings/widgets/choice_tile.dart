@@ -22,7 +22,9 @@ class ChoiceTile<T> extends StatelessWidget {
   final IconData? icon;
 
   Future<void> _pick(BuildContext context) async {
-    final picked = await showDialog<T>(
+    // The pick comes back wrapped: a value can itself be null (the system
+    // language), and a bare null would read as the dialog dismissed.
+    final picked = await showDialog<(T,)>(
       context: context,
       builder: (dialogContext) => AlertDialog(
         title: Text(title),
@@ -30,7 +32,9 @@ class ChoiceTile<T> extends StatelessWidget {
         content: SingleChildScrollView(
           child: RadioGroup<T>(
             groupValue: current,
-            onChanged: (value) => Navigator.pop(dialogContext, value),
+            // RadioGroup reports T? for toggleable radios, which can be
+            // cleared; these are not, so the value is always one of values.
+            onChanged: (value) => Navigator.pop(dialogContext, (value as T,)),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -42,7 +46,9 @@ class ChoiceTile<T> extends StatelessWidget {
         ),
       ),
     );
-    if (picked != null && picked != current) onChanged(picked);
+    if (picked == null) return;
+    final (value,) = picked;
+    if (value != current) onChanged(value);
   }
 
   @override
