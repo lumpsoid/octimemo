@@ -286,4 +286,71 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('2 h ago'), findsOneWidget);
   });
+
+  group('with the swipe directions swapped', () {
+    const swapped = Settings(swipe: SwipeLayout.editTowardStart);
+
+    testWidgets('swipe left edits', (tester) async {
+      final store = FakeNotesStore([note]);
+      useFakeDeps(notes: store);
+
+      await tester.pumpApp(overviewScreen(swapped));
+      await tester.pumpAndSettle();
+      await tester.drag(find.text('stored note'), const Offset(-500, 0));
+      await tester.pumpAndSettle();
+
+      final field = tester.widget<TextField>(find.byType(TextField).first);
+      expect(field.controller!.text, 'stored note');
+      expect(store.stored, [note]);
+    });
+
+    testWidgets('swipe right deletes', (tester) async {
+      final store = FakeNotesStore([note]);
+      useFakeDeps(notes: store);
+
+      await tester.pumpApp(overviewScreen(swapped));
+      await tester.pumpAndSettle();
+      await tester.drag(find.text('stored note'), const Offset(500, 0));
+      await tester.pumpAndSettle();
+
+      expect(store.stored, isEmpty);
+      expect(find.text('Note deleted'), findsOneWidget);
+    });
+  });
+
+  group('asking before delete', () {
+    const asking = Settings(confirmDelete: true);
+
+    Future<void> swipeToDelete(WidgetTester tester) async {
+      await tester.pumpApp(overviewScreen(asking));
+      await tester.pumpAndSettle();
+      await tester.drag(find.text('stored note'), const Offset(-500, 0));
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('cancel keeps the note', (tester) async {
+      final store = FakeNotesStore([note]);
+      useFakeDeps(notes: store);
+
+      await swipeToDelete(tester);
+      expect(find.text('Delete this note?'), findsOneWidget);
+      await tester.tap(find.text('Cancel'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('stored note'), findsOneWidget);
+      expect(store.stored, [note]);
+    });
+
+    testWidgets('delete deletes', (tester) async {
+      final store = FakeNotesStore([note]);
+      useFakeDeps(notes: store);
+
+      await swipeToDelete(tester);
+      await tester.tap(find.text('Delete'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('stored note'), findsNothing);
+      expect(store.stored, isEmpty);
+    });
+  });
 }

@@ -2,6 +2,7 @@ import 'package:equatable/equatable.dart';
 import 'package:flutter/widgets.dart';
 import 'package:octimemo/l10n/app_localizations.dart';
 import 'package:octimemo/settings/models/date_style.dart';
+import 'package:octimemo/settings/models/swipe_layout.dart';
 import 'package:octimemo/settings/models/theme_choice.dart';
 
 /// Everything the user can set, as one immutable value. Each default is
@@ -14,17 +15,26 @@ final class Settings extends Equatable {
     this.theme = ThemeChoice.system,
     this.language,
     this.dateStyle = DateStyle.iso,
+    this.swipe = SwipeLayout.editTowardEnd,
+    this.confirmDelete = false,
   });
 
   factory Settings.fromStored(Map<String, String> stored) => Settings(
         theme: ThemeChoice.parse(stored[_themeKey]),
         language: _parseLanguage(stored[_languageKey]),
         dateStyle: DateStyle.parse(stored[_dateStyleKey]),
+        swipe: SwipeLayout.parse(stored[_swipeKey]),
+        confirmDelete: stored[_confirmDeleteKey] == _yes,
       );
 
   static const _themeKey = 'theme';
   static const _languageKey = 'language';
   static const _dateStyleKey = 'date_style';
+  static const _swipeKey = 'swipe';
+  static const _confirmDeleteKey = 'confirm_delete';
+
+  /// How a true flag is stored; anything else is false.
+  static const _yes = 'true';
 
   /// Stored for [language] null; not a language code.
   static const _systemLanguage = 'system';
@@ -47,10 +57,18 @@ final class Settings extends Equatable {
   /// How the notes' dates read.
   final DateStyle dateStyle;
 
+  /// Which way a note is swiped to edit it and which to delete it.
+  final SwipeLayout swipe;
+
+  /// Whether deleting a note asks first.
+  final bool confirmDelete;
+
   Map<String, String> toStored() => {
         _themeKey: theme.name,
         _languageKey: language?.languageCode ?? _systemLanguage,
         _dateStyleKey: dateStyle.name,
+        _swipeKey: swipe.name,
+        _confirmDeleteKey: '$confirmDelete',
       };
 
   Settings withTheme(ThemeChoice theme) => _copy(theme: theme);
@@ -66,19 +84,28 @@ final class Settings extends Equatable {
 
   Settings withDateStyle(DateStyle dateStyle) => _copy(dateStyle: dateStyle);
 
+  Settings withSwipe(SwipeLayout swipe) => _copy(swipe: swipe);
+
+  Settings withConfirmDelete({required bool confirm}) =>
+      _copy(confirmDelete: confirm);
+
   /// This with the given fields replaced; [language] is a function so it
   /// can be replaced by null.
   Settings _copy({
     ThemeChoice? theme,
     Locale? Function()? language,
     DateStyle? dateStyle,
+    SwipeLayout? swipe,
+    bool? confirmDelete,
   }) =>
       Settings(
         theme: theme ?? this.theme,
         language: language == null ? this.language : language(),
         dateStyle: dateStyle ?? this.dateStyle,
+        swipe: swipe ?? this.swipe,
+        confirmDelete: confirmDelete ?? this.confirmDelete,
       );
 
   @override
-  List<Object?> get props => [theme, language, dateStyle];
+  List<Object?> get props => [theme, language, dateStyle, swipe, confirmDelete];
 }

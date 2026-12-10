@@ -55,5 +55,11 @@
     "dateJustNow": "только что",
     "dateMinutesAgo": "{count} мин. назад",
     "dateHoursAgo": "{count} ч. назад",
-    "dateDaysAgo": "{count} дн. назад"
+    "dateDaysAgo": "{count} дн. назад",
+    "settingsSwipeTitle": "Действия при смахивании",
+    "settingsSwipeEditTowardEnd": "Вправо — изменить, влево — удалить",
+    "settingsSwipeEditTowardStart": "Влево — изменить, вправо — удалить",
+    "settingsConfirmDeleteTitle": "Спрашивать перед удалением",
+    "deleteNoteQuestion": "Удалить эту заметку?",
+    "deleteNoteButton": "Удалить"
 }

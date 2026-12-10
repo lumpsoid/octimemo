@@ -55,5 +55,11 @@
     "dateJustNow": "방금",
     "dateMinutesAgo": "{count}분 전",
     "dateHoursAgo": "{count}시간 전",
-    "dateDaysAgo": "{count}일 전"
+    "dateDaysAgo": "{count}일 전",
+    "settingsSwipeTitle": "스와이프 동작",
+    "settingsSwipeEditTowardEnd": "오른쪽으로 밀어 편집, 왼쪽으로 밀어 삭제",
+    "settingsSwipeEditTowardStart": "왼쪽으로 밀어 편집, 오른쪽으로 밀어 삭제",
+    "settingsConfirmDeleteTitle": "삭제 전에 확인",
+    "deleteNoteQuestion": "이 메모를 삭제할까요?",
+    "deleteNoteButton": "삭제"
 }

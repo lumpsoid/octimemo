@@ -55,5 +55,11 @@
     "dateJustNow": "щойно",
     "dateMinutesAgo": "{count} хв тому",
     "dateHoursAgo": "{count} год тому",
-    "dateDaysAgo": "{count} дн тому"
+    "dateDaysAgo": "{count} дн тому",
+    "settingsSwipeTitle": "Дії при гортанні",
+    "settingsSwipeEditTowardEnd": "Праворуч — змінити, ліворуч — видалити",
+    "settingsSwipeEditTowardStart": "Ліворуч — змінити, праворуч — видалити",
+    "settingsConfirmDeleteTitle": "Питати перед видаленням",
+    "deleteNoteQuestion": "Видалити цю нотатку?",
+    "deleteNoteButton": "Видалити"
 }

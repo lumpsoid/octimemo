@@ -55,5 +55,11 @@
     "dateJustNow": "zojuist",
     "dateMinutesAgo": "{count} min geleden",
     "dateHoursAgo": "{count} u geleden",
-    "dateDaysAgo": "{count} d geleden"
+    "dateDaysAgo": "{count} d geleden",
+    "settingsSwipeTitle": "Veegacties",
+    "settingsSwipeEditTowardEnd": "Naar rechts vegen om te bewerken, naar links om te verwijderen",
+    "settingsSwipeEditTowardStart": "Naar links vegen om te bewerken, naar rechts om te verwijderen",
+    "settingsConfirmDeleteTitle": "Vragen voor verwijderen",
+    "deleteNoteQuestion": "Deze notitie verwijderen?",
+    "deleteNoteButton": "Verwijderen"
 }

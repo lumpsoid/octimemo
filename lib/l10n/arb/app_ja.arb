@@ -55,5 +55,11 @@
     "dateJustNow": "たった今",
     "dateMinutesAgo": "{count}分前",
     "dateHoursAgo": "{count}時間前",
-    "dateDaysAgo": "{count}日前"
+    "dateDaysAgo": "{count}日前",
+    "settingsSwipeTitle": "スワイプ操作",
+    "settingsSwipeEditTowardEnd": "右にスワイプで編集、左で削除",
+    "settingsSwipeEditTowardStart": "左にスワイプで編集、右で削除",
+    "settingsConfirmDeleteTitle": "削除前に確認する",
+    "deleteNoteQuestion": "このメモを削除しますか？",
+    "deleteNoteButton": "削除"
 }

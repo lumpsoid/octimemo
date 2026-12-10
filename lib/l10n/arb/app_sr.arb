@@ -55,5 +55,11 @@
     "dateJustNow": "управо",
     "dateMinutesAgo": "пре {count} мин",
     "dateHoursAgo": "пре {count} ч",
-    "dateDaysAgo": "пре {count} д"
+    "dateDaysAgo": "пре {count} д",
+    "settingsSwipeTitle": "Радње превлачења",
+    "settingsSwipeEditTowardEnd": "Превуци удесно за измену, улево за брисање",
+    "settingsSwipeEditTowardStart": "Превуци улево за измену, удесно за брисање",
+    "settingsConfirmDeleteTitle": "Питај пре брисања",
+    "deleteNoteQuestion": "Обрисати ову белешку?",
+    "deleteNoteButton": "Обриши"
 }

@@ -181,4 +181,22 @@ class AppLocalizationsZh extends AppLocalizations {
   String dateDaysAgo(int count) {
     return '$count天前';
   }
+
+  @override
+  String get settingsSwipeTitle => '滑动操作';
+
+  @override
+  String get settingsSwipeEditTowardEnd => '右滑编辑，左滑删除';
+
+  @override
+  String get settingsSwipeEditTowardStart => '左滑编辑，右滑删除';
+
+  @override
+  String get settingsConfirmDeleteTitle => '删除前确认';
+
+  @override
+  String get deleteNoteQuestion => '删除这条笔记？';
+
+  @override
+  String get deleteNoteButton => '删除';
 }

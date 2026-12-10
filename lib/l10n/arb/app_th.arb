@@ -55,5 +55,11 @@
     "dateJustNow": "เมื่อสักครู่",
     "dateMinutesAgo": "{count} นาทีที่แล้ว",
     "dateHoursAgo": "{count} ชม. ที่แล้ว",
-    "dateDaysAgo": "{count} วันที่แล้ว"
+    "dateDaysAgo": "{count} วันที่แล้ว",
+    "settingsSwipeTitle": "การปัด",
+    "settingsSwipeEditTowardEnd": "ปัดขวาเพื่อแก้ไข ปัดซ้ายเพื่อลบ",
+    "settingsSwipeEditTowardStart": "ปัดซ้ายเพื่อแก้ไข ปัดขวาเพื่อลบ",
+    "settingsConfirmDeleteTitle": "ถามก่อนลบ",
+    "deleteNoteQuestion": "ลบบันทึกนี้หรือไม่",
+    "deleteNoteButton": "ลบ"
 }

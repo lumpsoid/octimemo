@@ -93,6 +93,28 @@ class SettingsPage extends StatelessWidget {
               onChanged: (style) =>
                   _change(context, (s) => s.withDateStyle(style)),
             ),
+            ChoiceTile<SwipeLayout>(
+              icon: Icons.swipe,
+              title: l10n.settingsSwipeTitle,
+              current: current.swipe,
+              values: SwipeLayout.values,
+              label: (layout) => switch (layout) {
+                SwipeLayout.editTowardEnd => l10n.settingsSwipeEditTowardEnd,
+                SwipeLayout.editTowardStart =>
+                  l10n.settingsSwipeEditTowardStart,
+              },
+              onChanged: (layout) =>
+                  _change(context, (s) => s.withSwipe(layout)),
+            ),
+            SwitchListTile(
+              secondary: const Icon(Icons.delete_outline),
+              title: Text(l10n.settingsConfirmDeleteTitle),
+              value: current.confirmDelete,
+              onChanged: (confirm) => _change(
+                context,
+                (s) => s.withConfirmDelete(confirm: confirm),
+              ),
+            ),
           ],
         ),
       ),

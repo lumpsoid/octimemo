@@ -12,6 +12,8 @@ void main() {
       theme: ThemeChoice.black,
       language: Locale('de'),
       dateStyle: DateStyle.relative,
+      swipe: SwipeLayout.editTowardStart,
+      confirmDelete: true,
     );
     expect(Settings.fromStored(settings.toStored()), settings);
   });
@@ -49,5 +51,13 @@ void main() {
     final german = const Settings().withLanguage(const Locale('de'));
     expect(german.language, const Locale('de'));
     expect(german.withLanguage(null).language, isNull);
+  });
+
+  test('swipe layouts edit and delete in opposite directions', () {
+    for (final layout in SwipeLayout.values) {
+      expect(layout.edit, isNot(layout.delete));
+    }
+    expect(SwipeLayout.editTowardEnd.edit, DismissDirection.startToEnd);
+    expect(SwipeLayout.editTowardStart.edit, DismissDirection.endToStart);
   });
 }

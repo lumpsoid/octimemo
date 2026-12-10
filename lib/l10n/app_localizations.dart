@@ -459,6 +459,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count} d ago'**
   String dateDaysAgo(int count);
+
+  /// No description provided for @settingsSwipeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Swipe actions'**
+  String get settingsSwipeTitle;
+
+  /// Swipe layout where swiping toward the end of the line edits. Name the physical directions as the language's script runs: right/left in left-to-right languages, left/right in right-to-left ones
+  ///
+  /// In en, this message translates to:
+  /// **'Swipe right to edit, left to delete'**
+  String get settingsSwipeEditTowardEnd;
+
+  /// Swipe layout where swiping toward the start of the line edits; the mirror of settingsSwipeEditTowardEnd
+  ///
+  /// In en, this message translates to:
+  /// **'Swipe left to edit, right to delete'**
+  String get settingsSwipeEditTowardStart;
+
+  /// No description provided for @settingsConfirmDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask before deleting'**
+  String get settingsConfirmDeleteTitle;
+
+  /// No description provided for @deleteNoteQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this note?'**
+  String get deleteNoteQuestion;
+
+  /// No description provided for @deleteNoteButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get deleteNoteButton;
 }
 
 class _AppLocalizationsDelegate

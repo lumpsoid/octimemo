@@ -55,5 +55,11 @@
     "dateJustNow": "agora mesmo",
     "dateMinutesAgo": "há {count} min",
     "dateHoursAgo": "há {count} h",
-    "dateDaysAgo": "há {count} d"
+    "dateDaysAgo": "há {count} d",
+    "settingsSwipeTitle": "Ações de deslizar",
+    "settingsSwipeEditTowardEnd": "Deslize para a direita para editar e para a esquerda para excluir",
+    "settingsSwipeEditTowardStart": "Deslize para a esquerda para editar e para a direita para excluir",
+    "settingsConfirmDeleteTitle": "Perguntar antes de excluir",
+    "deleteNoteQuestion": "Excluir esta nota?",
+    "deleteNoteButton": "Excluir"
 }

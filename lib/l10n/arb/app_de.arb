@@ -55,5 +55,11 @@
     "dateJustNow": "gerade eben",
     "dateMinutesAgo": "vor {count} Min.",
     "dateHoursAgo": "vor {count} Std.",
-    "dateDaysAgo": "vor {count} T."
+    "dateDaysAgo": "vor {count} T.",
+    "settingsSwipeTitle": "Wischgesten",
+    "settingsSwipeEditTowardEnd": "Nach rechts wischen zum Bearbeiten, nach links zum Löschen",
+    "settingsSwipeEditTowardStart": "Nach links wischen zum Bearbeiten, nach rechts zum Löschen",
+    "settingsConfirmDeleteTitle": "Vor dem Löschen fragen",
+    "deleteNoteQuestion": "Diese Notiz löschen?",
+    "deleteNoteButton": "Löschen"
 }

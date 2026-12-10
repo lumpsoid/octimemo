@@ -56,6 +56,45 @@ class _NoteCardState extends State<NoteCard> {
     _releasedPastThreshold = _pastThreshold;
   }
 
+  /// What shows behind the card swiped in [direction]: the edit or the
+  /// delete icon, on the side the swipe uncovers.
+  Widget _swipeBackground(DismissDirection direction) {
+    final edits = direction == widget.settings.swipe.edit;
+    final fromStart = direction == DismissDirection.startToEnd;
+    return Container(
+      alignment: fromStart
+          ? AlignmentDirectional.centerStart
+          : AlignmentDirectional.centerEnd,
+      padding: const EdgeInsets.symmetric(horizontal: 15),
+      child: edits
+          ? const Icon(Icons.edit_outlined, color: Colors.green)
+          : const Icon(Icons.delete_outline, color: Colors.red),
+    );
+  }
+
+  /// Asks whether to delete the note; null when the dialog is dismissed.
+  Future<bool?> _askDelete(BuildContext context) {
+    final l10n = context.l10n;
+    return showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        content: Text(l10n.deleteNoteQuestion),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: Text(
+              MaterialLocalizations.of(dialogContext).cancelButtonLabel,
+            ),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: Text(l10n.deleteNoteButton),
+          ),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final note = widget.note;
@@ -68,31 +107,19 @@ class _NoteCardState extends State<NoteCard> {
         child: Dismissible(
           key: Key(note.id.toString()),
           resizeDuration: const Duration(milliseconds: 200),
-          background: Container(
-            alignment: Alignment.centerLeft,
-            padding: const EdgeInsets.only(left: 15),
-            child: const Icon(
-              Icons.edit_outlined,
-              color: Colors.green,
-            ),
-          ),
-          secondaryBackground: Container(
-            alignment: Alignment.centerRight,
-            padding: const EdgeInsets.only(right: 15),
-            child: const Icon(
-              Icons.delete_outline,
-              color: Colors.red,
-            ),
-          ),
+          background: _swipeBackground(DismissDirection.startToEnd),
+          secondaryBackground: _swipeBackground(DismissDirection.endToStart),
           onUpdate: _onUpdate,
-          // Swipe right edits (the card stays), swipe left deletes.
           confirmDismiss: (direction) async {
             if (!_releasedPastThreshold) return false;
-            if (direction == DismissDirection.startToEnd) {
+            final swipe = widget.settings.swipe;
+            if (direction == swipe.edit) {
               widget.controller.startEdit(note);
               return false;
             }
-            return direction == DismissDirection.endToStart;
+            if (direction != swipe.delete) return false;
+            if (!widget.settings.confirmDelete) return true;
+            return await _askDelete(context) ?? false;
           },
           // The controller removes the note from state synchronously, before
           // the store call, so the dismissed card leaves the list at once.

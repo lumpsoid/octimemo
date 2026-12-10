@@ -190,4 +190,24 @@ class AppLocalizationsSr extends AppLocalizations {
   String dateDaysAgo(int count) {
     return 'пре $count д';
   }
+
+  @override
+  String get settingsSwipeTitle => 'Радње превлачења';
+
+  @override
+  String get settingsSwipeEditTowardEnd =>
+      'Превуци удесно за измену, улево за брисање';
+
+  @override
+  String get settingsSwipeEditTowardStart =>
+      'Превуци улево за измену, удесно за брисање';
+
+  @override
+  String get settingsConfirmDeleteTitle => 'Питај пре брисања';
+
+  @override
+  String get deleteNoteQuestion => 'Обрисати ову белешку?';
+
+  @override
+  String get deleteNoteButton => 'Обриши';
 }

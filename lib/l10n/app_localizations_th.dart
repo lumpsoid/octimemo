@@ -187,4 +187,22 @@ class AppLocalizationsTh extends AppLocalizations {
   String dateDaysAgo(int count) {
     return '$count วันที่แล้ว';
   }
+
+  @override
+  String get settingsSwipeTitle => 'การปัด';
+
+  @override
+  String get settingsSwipeEditTowardEnd => 'ปัดขวาเพื่อแก้ไข ปัดซ้ายเพื่อลบ';
+
+  @override
+  String get settingsSwipeEditTowardStart => 'ปัดซ้ายเพื่อแก้ไข ปัดขวาเพื่อลบ';
+
+  @override
+  String get settingsConfirmDeleteTitle => 'ถามก่อนลบ';
+
+  @override
+  String get deleteNoteQuestion => 'ลบบันทึกนี้หรือไม่';
+
+  @override
+  String get deleteNoteButton => 'ลบ';
 }

@@ -190,4 +190,24 @@ class AppLocalizationsNl extends AppLocalizations {
   String dateDaysAgo(int count) {
     return '$count d geleden';
   }
+
+  @override
+  String get settingsSwipeTitle => 'Veegacties';
+
+  @override
+  String get settingsSwipeEditTowardEnd =>
+      'Naar rechts vegen om te bewerken, naar links om te verwijderen';
+
+  @override
+  String get settingsSwipeEditTowardStart =>
+      'Naar links vegen om te bewerken, naar rechts om te verwijderen';
+
+  @override
+  String get settingsConfirmDeleteTitle => 'Vragen voor verwijderen';
+
+  @override
+  String get deleteNoteQuestion => 'Deze notitie verwijderen?';
+
+  @override
+  String get deleteNoteButton => 'Verwijderen';
 }

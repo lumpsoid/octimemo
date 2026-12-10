@@ -190,4 +190,24 @@ class AppLocalizationsEs extends AppLocalizations {
   String dateDaysAgo(int count) {
     return 'hace $count d';
   }
+
+  @override
+  String get settingsSwipeTitle => 'Acciones al deslizar';
+
+  @override
+  String get settingsSwipeEditTowardEnd =>
+      'Desliza a la derecha para editar y a la izquierda para eliminar';
+
+  @override
+  String get settingsSwipeEditTowardStart =>
+      'Desliza a la izquierda para editar y a la derecha para eliminar';
+
+  @override
+  String get settingsConfirmDeleteTitle => 'Preguntar antes de eliminar';
+
+  @override
+  String get deleteNoteQuestion => '¿Eliminar esta nota?';
+
+  @override
+  String get deleteNoteButton => 'Eliminar';
 }

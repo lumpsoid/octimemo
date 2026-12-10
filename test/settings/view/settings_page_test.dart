@@ -1,4 +1,4 @@
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:octimemo/settings/settings.dart';
 
@@ -64,5 +64,19 @@ void main() {
 
     expect(controller.state.value.dateStyle, DateStyle.relative);
     expect(store.stored['date_style'], 'relative');
+  });
+
+  testWidgets('swipe directions and asking before delete', (tester) async {
+    await pumpPage(tester);
+
+    await pick(tester, 'Swipe actions', 'Swipe left to edit, right to delete');
+    await tester.tap(find.text('Ask before deleting'));
+    await tester.pumpAndSettle();
+
+    expect(
+      controller.state.value,
+      const Settings(swipe: SwipeLayout.editTowardStart, confirmDelete: true),
+    );
+    expect(store.stored['confirm_delete'], 'true');
   });
 }

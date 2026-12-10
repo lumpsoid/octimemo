@@ -182,4 +182,22 @@ class AppLocalizationsKo extends AppLocalizations {
   String dateDaysAgo(int count) {
     return '$count일 전';
   }
+
+  @override
+  String get settingsSwipeTitle => '스와이프 동작';
+
+  @override
+  String get settingsSwipeEditTowardEnd => '오른쪽으로 밀어 편집, 왼쪽으로 밀어 삭제';
+
+  @override
+  String get settingsSwipeEditTowardStart => '왼쪽으로 밀어 편집, 오른쪽으로 밀어 삭제';
+
+  @override
+  String get settingsConfirmDeleteTitle => '삭제 전에 확인';
+
+  @override
+  String get deleteNoteQuestion => '이 메모를 삭제할까요?';
+
+  @override
+  String get deleteNoteButton => '삭제';
 }

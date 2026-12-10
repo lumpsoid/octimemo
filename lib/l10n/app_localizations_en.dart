@@ -187,4 +187,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String dateDaysAgo(int count) {
     return '$count d ago';
   }
+
+  @override
+  String get settingsSwipeTitle => 'Swipe actions';
+
+  @override
+  String get settingsSwipeEditTowardEnd =>
+      'Swipe right to edit, left to delete';
+
+  @override
+  String get settingsSwipeEditTowardStart =>
+      'Swipe left to edit, right to delete';
+
+  @override
+  String get settingsConfirmDeleteTitle => 'Ask before deleting';
+
+  @override
+  String get deleteNoteQuestion => 'Delete this note?';
+
+  @override
+  String get deleteNoteButton => 'Delete';
 }

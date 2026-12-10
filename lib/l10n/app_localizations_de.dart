@@ -191,4 +191,24 @@ class AppLocalizationsDe extends AppLocalizations {
   String dateDaysAgo(int count) {
     return 'vor $count T.';
   }
+
+  @override
+  String get settingsSwipeTitle => 'Wischgesten';
+
+  @override
+  String get settingsSwipeEditTowardEnd =>
+      'Nach rechts wischen zum Bearbeiten, nach links zum Löschen';
+
+  @override
+  String get settingsSwipeEditTowardStart =>
+      'Nach links wischen zum Bearbeiten, nach rechts zum Löschen';
+
+  @override
+  String get settingsConfirmDeleteTitle => 'Vor dem Löschen fragen';
+
+  @override
+  String get deleteNoteQuestion => 'Diese Notiz löschen?';
+
+  @override
+  String get deleteNoteButton => 'Löschen';
 }

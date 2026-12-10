@@ -55,5 +55,11 @@
     "dateJustNow": "الآن",
     "dateMinutesAgo": "منذ {count} د",
     "dateHoursAgo": "منذ {count} س",
-    "dateDaysAgo": "منذ {count} ي"
+    "dateDaysAgo": "منذ {count} ي",
+    "settingsSwipeTitle": "إجراءات السحب",
+    "settingsSwipeEditTowardEnd": "اسحب لليسار للتعديل ولليمين للحذف",
+    "settingsSwipeEditTowardStart": "اسحب لليمين للتعديل ولليسار للحذف",
+    "settingsConfirmDeleteTitle": "السؤال قبل الحذف",
+    "deleteNoteQuestion": "هل تريد حذف هذه الملاحظة؟",
+    "deleteNoteButton": "حذف"
 }

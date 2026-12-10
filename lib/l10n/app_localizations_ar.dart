@@ -188,4 +188,23 @@ class AppLocalizationsAr extends AppLocalizations {
   String dateDaysAgo(int count) {
     return 'منذ $count ي';
   }
+
+  @override
+  String get settingsSwipeTitle => 'إجراءات السحب';
+
+  @override
+  String get settingsSwipeEditTowardEnd => 'اسحب لليسار للتعديل ولليمين للحذف';
+
+  @override
+  String get settingsSwipeEditTowardStart =>
+      'اسحب لليمين للتعديل ولليسار للحذف';
+
+  @override
+  String get settingsConfirmDeleteTitle => 'السؤال قبل الحذف';
+
+  @override
+  String get deleteNoteQuestion => 'هل تريد حذف هذه الملاحظة؟';
+
+  @override
+  String get deleteNoteButton => 'حذف';
 }

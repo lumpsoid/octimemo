@@ -190,4 +190,24 @@ class AppLocalizationsUk extends AppLocalizations {
   String dateDaysAgo(int count) {
     return '$count дн тому';
   }
+
+  @override
+  String get settingsSwipeTitle => 'Дії при гортанні';
+
+  @override
+  String get settingsSwipeEditTowardEnd =>
+      'Праворуч — змінити, ліворуч — видалити';
+
+  @override
+  String get settingsSwipeEditTowardStart =>
+      'Ліворуч — змінити, праворуч — видалити';
+
+  @override
+  String get settingsConfirmDeleteTitle => 'Питати перед видаленням';
+
+  @override
+  String get deleteNoteQuestion => 'Видалити цю нотатку?';
+
+  @override
+  String get deleteNoteButton => 'Видалити';
 }

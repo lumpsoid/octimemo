@@ -183,4 +183,22 @@ class AppLocalizationsJa extends AppLocalizations {
   String dateDaysAgo(int count) {
     return '$count日前';
   }
+
+  @override
+  String get settingsSwipeTitle => 'スワイプ操作';
+
+  @override
+  String get settingsSwipeEditTowardEnd => '右にスワイプで編集、左で削除';
+
+  @override
+  String get settingsSwipeEditTowardStart => '左にスワイプで編集、右で削除';
+
+  @override
+  String get settingsConfirmDeleteTitle => '削除前に確認する';
+
+  @override
+  String get deleteNoteQuestion => 'このメモを削除しますか？';
+
+  @override
+  String get deleteNoteButton => '削除';
 }
