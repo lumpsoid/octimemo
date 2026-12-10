@@ -1,0 +1,283 @@
+// On-device performance benchmark for large note collections.
+//
+// Numbers only mean something in profile mode on a real phone:
+//
+//   flutter drive --profile --flavor development \
+//     --driver test_driver/perf_driver.dart \
+//     --target integration_test/notes_perf_test.dart
+//
+// Sizes default to 3650, 7300 and 30000 notes (2 years at 5, 10 and ~40 a
+// day); override with --dart-define=PERF_NOTES=1000,50000. Results print to
+// the console (lines starting with PERF) and land in build/perf/notes_perf.json.
+
+import 'dart:math';
+
+import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:integration_test/integration_test.dart';
+import 'package:octimemo/app/app.dart';
+import 'package:octimemo/deps.dart';
+import 'package:octimemo/io/clipboard_io.dart';
+import 'package:octimemo/io/files_io.dart';
+import 'package:octimemo/io/sqflite_notes_store.dart';
+import 'package:octimemo/models/note.dart';
+import 'package:octimemo/notes_overview/notes_overview.dart';
+import 'package:octimemo/notes_overview/widgets/action_row.dart';
+import 'package:path/path.dart';
+import 'package:sqflite/sqflite.dart';
+
+const _sizes = String.fromEnvironment(
+  'PERF_NOTES',
+  defaultValue: '3650,7300,30000',
+);
+
+/// Appears in about one note in ten, so a search narrows the list the way a
+/// real one would.
+const _rareWord = 'invoice';
+
+void main() {
+  final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
+  final report = <String, dynamic>{};
+  binding.reportData = report;
+
+  for (final n in _sizes.split(',').map(int.parse)) {
+    testWidgets(
+      '$n notes',
+      (tester) async {
+        final results = <String, Object>{};
+        report['notes_$n'] = results;
+        void record(String key, Object value) {
+          results[key] = value;
+          debugPrint('PERF [$n] $key: $value');
+        }
+
+        final now = DateTime.now();
+        final notes = _generate(n, now);
+        final path = join(await getDatabasesPath(), 'perf_$n.db');
+        await deleteDatabase(path);
+        var store = await SqfliteNotesStore.open(path: path);
+        await store.insertAll(notes);
+        await store.close();
+
+        // Store: a fresh open each run, as at app start.
+        final loads = <int>[];
+        late List<Note> loaded;
+        for (var i = 0; i < 5; i++) {
+          store = await SqfliteNotesStore.open(path: path);
+          final sw = Stopwatch()..start();
+          loaded = await store.loadAll();
+          loads.add(sw.elapsedMicroseconds);
+          await store.close();
+        }
+        record('store.loadAll', _stats(loads));
+
+        // Pure state transitions, as the controller runs them.
+        const empty = OverviewState();
+        final ready = empty.loaded(loaded);
+        final extra = Note.create(body: 'new', now: now);
+        final query = ready.withQuery(_rareWord);
+        final date = ready.withDate(now.subtract(const Duration(days: 365)));
+        record('state.loaded', _bench(() => empty.loaded(loaded)));
+        record('state.withSaved', _bench(() => ready.withSaved(extra)));
+        record(
+          'state.withRemoved',
+          _bench(() => ready.withRemoved(loaded[n ~/ 2])),
+        );
+        record('filter.query', _bench(() => query.visibleNotes));
+        record('filter.date', _bench(() => date.visibleNotes));
+        // What NotesList's selector does on an input keystroke while filtered.
+        for (final (name, state) in [('query', query), ('date', date)]) {
+          final shown = state.visibleNotes;
+          record(
+            'selector on input keystroke, $name filter on',
+            _bench(() => shown == state.withInputText('x').visibleNotes),
+          );
+        }
+
+        // The real app over the real store.
+        store = await SqfliteNotesStore.open(path: path);
+        Deps.current = Deps(
+          notes: store,
+          copyText: copyToSystemClipboard,
+          files: const PickerFiles(),
+          now: DateTime.now,
+        );
+
+        final frames = _Frames()..start();
+        final sw = Stopwatch()..start();
+        // On a device the real keyboard owns the text input channel, so
+        // enterText would type into nothing; route it through the fake.
+        tester.testTextInput.register();
+        await tester.pumpWidget(const App());
+        while (find.byType(NoteCard).evaluate().isEmpty) {
+          if (sw.elapsed > const Duration(seconds: 60)) {
+            fail('notes did not show within 60 s');
+          }
+          await tester.pump();
+        }
+        record('ui.start to first note (ms)', sw.elapsedMilliseconds);
+        record('ui.start frames', await frames.stop(tester));
+
+        final input = find.descendant(
+          of: find.byType(GlobalInputField),
+          matching: find.byType(TextField),
+        );
+        const typed = 'buy milk and call';
+
+        await _typing(tester, input, typed, 'ui.input, no filter', record);
+        await tester.enterText(input, '');
+        await tester.pumpAndSettle();
+
+        await tester.tap(find.byIcon(Icons.search).first);
+        await tester.pumpAndSettle();
+        final search = find.descendant(
+          of: find.byType(ActionRowOrFilter),
+          matching: find.byType(TextField),
+        );
+        await _typing(tester, search, _rareWord, 'ui.search', record);
+        // The timings only count if the search really narrowed the list.
+        expect(tester.widget<TextField>(search).controller!.text, _rareWord);
+        final shown = tester.widgetList<NoteCard>(find.byType(NoteCard));
+        expect(shown, isNotEmpty);
+        expect(shown.every((card) => card.note.body.contains(_rareWord)), true);
+        await _typing(
+          tester,
+          input,
+          typed,
+          'ui.input, query filter on',
+          record,
+        );
+
+        await tester.pumpWidget(const SizedBox());
+        await store.close();
+        await deleteDatabase(path);
+      },
+      // A locked or dark screen gives no frames, so pump() would wait
+      // forever; fail instead.
+      timeout: const Timeout(Duration(minutes: 5)),
+    );
+  }
+}
+
+/// Types [text] into [field] one character at a time and records each
+/// keystroke's time (the change handler plus the frame it causes) and the
+/// engine's frame timings while typing.
+Future<void> _typing(
+  WidgetTester tester,
+  Finder field,
+  String text,
+  String label,
+  void Function(String key, Object value) record,
+) async {
+  final times = <int>[];
+  final handlerTimes = <int>[];
+  final frames = _Frames()..start();
+  for (var i = 1; i <= text.length; i++) {
+    final sw = Stopwatch()..start();
+    await tester.enterText(field, text.substring(0, i));
+    handlerTimes.add(sw.elapsedMicroseconds);
+    await tester.pump();
+    times.add(sw.elapsedMicroseconds);
+  }
+  record('$label keystroke', _stats(times));
+  record('$label keystroke handler only', _stats(handlerTimes));
+  record('$label frames', await frames.stop(tester));
+}
+
+/// Collects the engine's [FrameTiming]s between [start] and [stop]. Needs no
+/// VM service connection, unlike `watchPerformance`.
+class _Frames {
+  final _timings = <FrameTiming>[];
+
+  void _collect(List<FrameTiming> timings) => _timings.addAll(timings);
+
+  void start() => SchedulerBinding.instance.addTimingsCallback(_collect);
+
+  /// Summary as build / raster ms (median / p90 / max), and how many frames
+  /// overran a 60 Hz budget (16.7 ms total span).
+  Future<String> stop(WidgetTester tester) async {
+    // The engine reports timings in batches; let the last batch arrive.
+    await Future<void>.delayed(const Duration(milliseconds: 300));
+    await tester.pump();
+    SchedulerBinding.instance.removeTimingsCallback(_collect);
+    if (_timings.isEmpty) return 'no frames';
+    final build = [for (final t in _timings) t.buildDuration.inMicroseconds];
+    final raster = [for (final t in _timings) t.rasterDuration.inMicroseconds];
+    final slow = _timings
+        .where((t) => t.totalSpan > const Duration(microseconds: 16667))
+        .length;
+    return 'build ${_stats(build)}, raster ${_stats(raster)}, '
+        '$slow of ${_timings.length} over 16.7 ms';
+  }
+}
+
+/// Runs [action] repeatedly for about half a second and summarises the runs.
+String _bench(Object? Function() action) {
+  final times = <int>[];
+  final total = Stopwatch()..start();
+  while (times.length < 5 ||
+      (times.length < 200 && total.elapsedMilliseconds < 500)) {
+    final sw = Stopwatch()..start();
+    action();
+    times.add(sw.elapsedMicroseconds);
+  }
+  return _stats(times);
+}
+
+String _stats(List<int> micros) {
+  final sorted = [...micros]..sort();
+  String ms(int us) => (us / 1000).toStringAsFixed(2);
+  final p90 = sorted[((sorted.length - 1) * 0.9).round()];
+  return '${ms(sorted[sorted.length ~/ 2])} / ${ms(p90)} / ${ms(sorted.last)}'
+      ' (${sorted.length} runs)';
+}
+
+/// [n] notes spread evenly over the two years before [now], 3 to 80 words
+/// each.
+List<Note> _generate(int n, DateTime now) {
+  const words = [
+    'call',
+    'mom',
+    'buy',
+    'milk',
+    'meeting',
+    'tomorrow',
+    'idea',
+    'app',
+    'remember',
+    'book',
+    'doctor',
+    'pay',
+    'rent',
+    'gym',
+    'read',
+    'article',
+    'fix',
+    'bike',
+    'project',
+    'notes',
+    'trip',
+    'tickets',
+    'gift',
+    'birthday',
+  ];
+  final random = Random(42);
+  final end = now.microsecondsSinceEpoch;
+  const span = 2 * 365 * Duration.microsecondsPerDay;
+  final step = span ~/ n;
+  return [
+    for (var i = 0; i < n; i++)
+      () {
+        final at = end - span + i * step;
+        final body = [
+          for (var w = 3 + random.nextInt(78); w > 0; w--)
+            switch (random.nextInt(250)) {
+              0 => _rareWord,
+              _ => words[random.nextInt(words.length)],
+            },
+        ].join(' ');
+        return Note(id: at, body: body, dateCreated: at, dateModified: at);
+      }(),
+  ];
+}
