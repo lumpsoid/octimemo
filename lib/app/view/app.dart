@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:octimemo/app/services/services.dart';
 import 'package:octimemo/deps.dart';
 import 'package:octimemo/l10n/app_localizations.dart';
@@ -46,12 +47,13 @@ class _AppState extends State<App> {
         locale: current.language,
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
-        builder: (context, child) {
-          // The theme in force, whichever way it was chosen.
-          final theme = Theme.of(context);
-          SystemUiService.applyStyle(theme, theme.brightness);
-          return child!;
-        },
+        // The theme in force, whichever way it was chosen. Annotating the
+        // whole app gives the navigation bar its colour under every page,
+        // app bar or not; see SystemUiService.styleFor.
+        builder: (context, child) => AnnotatedRegion<SystemUiOverlayStyle>(
+          value: SystemUiService.styleFor(Theme.of(context)),
+          child: child!,
+        ),
         home: NotesOverviewScreen(settings: settings),
       ),
     );
