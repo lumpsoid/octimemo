@@ -1,8 +1,8 @@
 name: release
 
-# Pushing a version tag (vX.Y.Z) builds the signed production APK and opens a
-# draft GitHub release with it. The tag must name the pubspec version and sit
-# on master or on a release/X.Y branch.
+# Pushing a version tag (vX.Y.Z) builds one signed production APK per ABI and
+# opens a draft GitHub release with them. The tag must name the pubspec
+# version and sit on master or on a release/X.Y branch.
 
 on:
   push:
@@ -41,7 +41,8 @@ jobs:
             exit 1
           fi
           echo "version=$tag_version" >> "$GITHUB_OUTPUT"
-          # Android versionCode: monotonic in the version, no manual bump.
+          # Base of the Android versionCode: monotonic in the version, no
+          # manual bump. Each ABI build appends its own digit.
           echo "build-number=$(( major * 10000 + minor * 100 + patch ))" >> "$GITHUB_OUTPUT"
 
       - name: Tag is on master or a release branch
@@ -62,18 +63,25 @@ jobs:
       coverage_excludes: "lib/l10n/*.dart"
       min_coverage: 85
 
-  release:
+  build:
     needs: [verify, gate]
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
+    strategy:
+      matrix:
+        # One build per ABI, not --split-per-abi: Flutter's split build sets
+        # versionCode = abi * 1000 + base, which collides across versions
+        # once base reaches 1000 (0.10.0). Here it is base * 10 + abi, so a
+        # newer version always wins and, within one version, arm64 beats
+        # arm32. Codes 1/2/4 match Flutter's own ABI numbering.
+        include:
+          - { abi: armeabi-v7a, platform: android-arm, code: 1 }
+          - { abi: arm64-v8a, platform: android-arm64, code: 2 }
+          - { abi: x86_64, platform: android-x64, code: 4 }
     env:
       VERSION: ${{ needs.verify.outputs.version }}
-      APK: octimemo-${{ needs.verify.outputs.version }}.apk
+      APK: octimemo-${{ needs.verify.outputs.version }}-${{ matrix.abi }}.apk
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
 
       - uses: actions/setup-java@v4
         with:
@@ -104,20 +112,43 @@ jobs:
           ANDROID_KEYSTORE_ALIAS: ${{ secrets.ANDROID_KEYSTORE_ALIAS }}
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           ANDROID_KEYSTORE_PRIVATE_KEY_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PRIVATE_KEY_PASSWORD }}
+          BUILD_NUMBER: ${{ needs.verify.outputs.build-number }}${{ matrix.code }}
         run: |
           flutter build apk --release \
             --flavor production -t lib/main_production.dart \
+            --target-platform ${{ matrix.platform }} \
             --build-name "$VERSION" \
-            --build-number "${{ needs.verify.outputs.build-number }}"
+            --build-number "$BUILD_NUMBER"
           mv build/app/outputs/flutter-apk/app-production-release.apk "$APK"
-          sha256sum "$APK" > "$APK.sha256"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.abi }}
+          path: ${{ env.APK }}
+          if-no-files-found: error
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
 
       - name: Create the draft release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          (cd dist && sha256sum -- *.apk > SHA256SUMS)
           .github/scripts/release_notes.sh "$GITHUB_REF_NAME" > "$RUNNER_TEMP/notes.md"
-          gh release create "$GITHUB_REF_NAME" "$APK" "$APK.sha256" \
+          gh release create "$GITHUB_REF_NAME" dist/*.apk dist/SHA256SUMS \
             --draft --verify-tag \
             --title "$GITHUB_REF_NAME" \
             --notes-file "$RUNNER_TEMP/notes.md"

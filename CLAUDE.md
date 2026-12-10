@@ -95,18 +95,21 @@ to English for the newer ones.
 
 Pushing a tag `vX.Y.Z` runs `.github/workflows/release.yaml`. It checks that
 the tag matches the pubspec `version` and sits on `master` or a
-`release/X.Y` branch, then reruns the gate, builds the signed production
-APK and opens a **draft** release with `octimemo-X.Y.Z.apk`, its `.sha256`
-and notes from `.github/scripts/release_notes.sh` (the feat, fix, perf and
+`release/X.Y` branch, then reruns the gate, builds one signed production
+APK per ABI (`octimemo-X.Y.Z-{armeabi-v7a,arm64-v8a,x86_64}.apk`) and opens
+a **draft** release with them, a `SHA256SUMS` file and notes from `.github/scripts/release_notes.sh` (the feat, fix, perf and
 breaking commits since the previous tag). Review the draft, then publish it.
 
 1. On a branch, set `version: X.Y.Z` in `pubspec.yaml` and commit it
    (`chore(release): X.Y.Z`); land it on `master` as usual.
 2. `git tag -a vX.Y.Z -m vX.Y.Z master && git push origin vX.Y.Z`.
 
-The Android versionCode comes from the version, `major*10000 + minor*100 +
-patch`, so the `+N` part of the pubspec version is ignored and minor and
-patch stay below 100.
+The Android versionCode comes from the version and the ABI,
+`(major*10000 + minor*100 + patch)*10 + abi` with abi 1 (arm32), 2 (arm64),
+4 (x86_64), so the `+N` part of the pubspec version is ignored and minor
+and patch stay below 100. Each ABI is a separate `--target-platform` build,
+not `--split-per-abi`: Flutter's split build uses `abi*1000 + versionCode`,
+which collides across versions once the base reaches 1000.
 
 Release branches are for patches only, when `master` already holds work
 that should not ship: `git switch -c release/X.Y vX.Y.0`, land the fix
