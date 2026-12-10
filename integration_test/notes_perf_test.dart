@@ -10,6 +10,7 @@
 // day); override with --dart-define=PERF_NOTES=1000,50000. Results print to
 // the console (lines starting with PERF) and land in build/perf/notes_perf.json.
 
+import 'dart:async';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
@@ -77,6 +78,28 @@ void main() {
         }
         record('store.loadAll', _stats(loads));
 
+        // How long a load blocks the main isolate (the spinner freezes for
+        // the longest stall), split into the query, which includes decoding
+        // the rows sent over the platform channel, and mapping rows to notes.
+        final queries = <int>[];
+        final queryStalls = <int>[];
+        final maps = <int>[];
+        for (var i = 0; i < 5; i++) {
+          final db = await openDatabase(path);
+          final stalls = _Stalls()..start();
+          final sw = Stopwatch()..start();
+          final rows = await db.query('notes', orderBy: 'id');
+          queries.add(sw.elapsedMicroseconds);
+          queryStalls.add(stalls.stop());
+          sw.reset();
+          rows.map(Note.fromDb).toList();
+          maps.add(sw.elapsedMicroseconds);
+          await db.close();
+        }
+        record('store.loadAll query', _stats(queries));
+        record('store.loadAll query longest stall', _stats(queryStalls));
+        record('store.loadAll mapping', _stats(maps));
+
         // Pure state transitions, as the controller runs them.
         const empty = OverviewState();
         final ready = empty.loaded(loaded);
@@ -121,13 +144,23 @@ void main() {
         // enterText would type into nothing; route it through the fake.
         tester.testTextInput.register();
         await tester.pumpWidget(const App());
+        // Wait with the engine driving frames, as in the app, so a stalled
+        // main isolate shows as a gap between the spinner's frames.
+        final gaps = _FrameGaps(sw)..start();
+        final binding = tester.binding as LiveTestWidgetsFlutterBinding;
+        final policy = binding.framePolicy;
+        binding.framePolicy =
+            LiveTestWidgetsFlutterBindingFramePolicy.benchmarkLive;
         while (find.byType(NoteCard).evaluate().isEmpty) {
           if (sw.elapsed > const Duration(seconds: 60)) {
             fail('notes did not show within 60 s');
           }
-          await tester.pump();
+          await Future<void>.delayed(const Duration(milliseconds: 5));
         }
+        binding.framePolicy = policy;
+        await tester.pump();
         record('ui.start to first note (ms)', sw.elapsedMilliseconds);
+        record('ui.start longest frame gap (ms)', gaps.stop());
         record('ui.start frames', await frames.stop(tester));
 
         final input = find.descendant(
@@ -283,6 +316,67 @@ class _Frames {
         .length;
     return 'build ${_stats(build)}, raster ${_stats(raster)}, '
         '$slow of ${_timings.length} over 16.7 ms';
+  }
+}
+
+/// The longest time the main isolate went without running a 1 ms timer
+/// between [start] and [stop], in microseconds.
+class _Stalls {
+  final _clock = Stopwatch();
+  Timer? _timer;
+  var _last = 0;
+  var _longest = 0;
+
+  void _tick() {
+    final now = _clock.elapsedMicroseconds;
+    _longest = max(_longest, now - _last);
+    _last = now;
+  }
+
+  void start() {
+    _clock.start();
+    _timer = Timer.periodic(const Duration(milliseconds: 1), (_) => _tick());
+  }
+
+  int stop() {
+    _tick();
+    _timer?.cancel();
+    return _longest;
+  }
+}
+
+/// The longest gap between two frames' vsync times between [start] and
+/// [stop], in ms, and when (on [_clock]) the frame that ended it ran. Only
+/// meaningful while something animates.
+class _FrameGaps {
+  _FrameGaps(this._clock);
+
+  final Stopwatch _clock;
+  Duration? _last;
+  var _longest = Duration.zero;
+  var _longestAt = 0;
+  var _active = false;
+
+  void start() {
+    _active = true;
+    // A persistent callback cannot be removed; [_active] retires it.
+    SchedulerBinding.instance.addPersistentFrameCallback((timeStamp) {
+      if (!_active) return;
+      if (_last case final last?) {
+        final gap = timeStamp - last;
+        if (gap > _longest) {
+          _longest = gap;
+          _longestAt = _clock.elapsedMilliseconds;
+        }
+      }
+      _last = timeStamp;
+    });
+  }
+
+  String stop() {
+    _active = false;
+    final ms = (_longest.inMicroseconds / 1000).toStringAsFixed(1);
+    return '$ms, ending at $_longestAt ms';
   }
 }
 
