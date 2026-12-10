@@ -3,7 +3,7 @@
     "deleted": null,
     "fields": {
       "body": "2026-12-10T15:17:58.594692+00:00",
-      "status": "2026-12-10T15:17:58.594692+00:00",
+      "status": "2026-12-10T16:18:58.165271+00:00",
       "title": "2026-12-10T15:17:58.594692+00:00"
     },
     "tags": {
@@ -17,10 +17,10 @@
   "body": "Export and import open their own page instead of running behind a snackbar. The page shows what the app is doing (waiting for older notes to finish loading, then exporting/importing), says that the export/import will continue once the load ends, and then shows a result page with a few stats (e.g. how many notes were exported or imported, how many were duplicates skipped, the file). Requested 2026-12-10 while doing 1bf078 (load newest notes first): until then, export and import silently wait for the full load and show a snackbar if it failed.",
   "created": "2026-12-10T15:17:58.594692+00:00",
   "id": "6841f0",
-  "status": "open",
+  "status": "doing",
   "tags": [
     "feat"
   ],
   "title": "feat: export and import pages with progress and result",
-  "updated": "2026-12-10T15:17:58.594692+00:00"
+  "updated": "2026-12-10T16:18:58.165271+00:00"
 }
