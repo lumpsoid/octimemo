@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:octimemo/deps.dart';
@@ -6,17 +7,21 @@ import 'package:octimemo/io/files_io.dart';
 import 'package:octimemo/io/notes_store.dart';
 import 'package:octimemo/models/note.dart';
 
-/// In-memory [NotesStore]. Set [failWrites] to make every write throw.
+/// In-memory [NotesStore]. Set [failWrites] to make every write throw, and
+/// [failLoad] to make loading throw.
 final class FakeNotesStore implements NotesStore {
   FakeNotesStore([Iterable<Note> notes = const []])
       : _notes = {for (final note in notes) note.id: note};
 
   final Map<int, Note> _notes;
   bool failWrites = false;
+  bool failLoad = false;
 
   @override
-  Future<List<Note>> loadAll() async =>
-      (_notes.values.toList()..sort((a, b) => a.id.compareTo(b.id)));
+  Future<List<Note>> loadAll() async {
+    if (failLoad) throw const FileSystemException('load failed');
+    return _notes.values.toList()..sort((a, b) => a.id.compareTo(b.id));
+  }
 
   @override
   Future<void> save(Note note) async {
@@ -34,7 +39,7 @@ final class FakeNotesStore implements NotesStore {
   Future<void> insertAll(List<Note> notes) async {
     _checkWrite();
     if (notes.any((note) => _notes.containsKey(note.id))) {
-      throw StateError('duplicate id');
+      throw const FileSystemException('duplicate id');
     }
     for (final note in notes) {
       _notes[note.id] = note;
@@ -42,39 +47,53 @@ final class FakeNotesStore implements NotesStore {
   }
 
   void _checkWrite() {
-    if (failWrites) throw StateError('write failed');
+    if (failWrites) throw const FileSystemException('write failed');
   }
 }
 
-/// Records what was copied; pass [copy] as a [CopyText].
+/// Records what was copied; pass [copy] as a [CopyText]. Set [fail] to make
+/// copying throw.
 final class FakeClipboard {
   final copied = <String>[];
+  bool fail = false;
 
-  Future<void> copy(String text) async => copied.add(text);
+  Future<void> copy(String text) async {
+    if (fail) throw const FileSystemException('fake failure');
+    copied.add(text);
+  }
 }
 
 /// Returns [pickedText] from [pickText] (null = user cancelled) and records
-/// saved files.
+/// saved files; [cancelSave] makes the save dialog cancel. Set [fail] to make
+/// every call throw.
 final class FakeFiles implements FilesIo {
   FakeFiles({this.pickedText});
 
   String? pickedText;
+  bool cancelSave = false;
+  bool fail = false;
   final saved = <({String fileName, Uint8List bytes})>[];
 
   @override
   Future<String?> pickText({
     required String dialogTitle,
     required List<String> extensions,
-  }) async =>
-      pickedText;
+  }) async {
+    if (fail) throw const FileSystemException('fake failure');
+    return pickedText;
+  }
 
   @override
-  Future<void> saveBytes({
+  Future<bool> saveBytes({
     required String dialogTitle,
     required String fileName,
     required Uint8List bytes,
-  }) async =>
-      saved.add((fileName: fileName, bytes: bytes));
+  }) async {
+    if (fail) throw const FileSystemException('fake failure');
+    if (cancelSave) return false;
+    saved.add((fileName: fileName, bytes: bytes));
+    return true;
+  }
 }
 
 /// Sets [Deps.current] to fakes and returns them; pass any to override.

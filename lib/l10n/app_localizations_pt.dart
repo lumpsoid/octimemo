@@ -53,4 +53,40 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get overviewTitleFilteredText => 'Notas Filtradas';
+
+  @override
+  String get overviewNotificationExported => 'Notes exported';
+
+  @override
+  String overviewNotificationImported(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Imported $count notes',
+      one: 'Imported 1 note',
+      zero: 'No new notes to import',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get overviewNotificationBackupMalformed =>
+      'This file is not a notes backup';
+
+  @override
+  String get overviewNotificationBackupUnsupported =>
+      'This backup was made by a newer version of the app';
+
+  @override
+  String get overviewNotificationActionFailed =>
+      'Something went wrong. Please try again.';
+
+  @override
+  String get overviewLoadFailedText => 'Could not load notes';
+
+  @override
+  String get overviewExportDialogTitle => 'Choose where to save the backup';
+
+  @override
+  String get overviewImportDialogTitle => 'Choose a notes backup to import';
 }

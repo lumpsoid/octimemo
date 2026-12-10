@@ -1,0 +1,187 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:octimemo/models/note.dart';
+import 'package:octimemo/notes_overview/models/models.dart';
+
+Note _note(int id, String body) =>
+    Note(id: id, body: body, dateCreated: id, dateModified: id);
+
+void main() {
+  final now = DateTime.utc(2026, 12, 10, 9);
+  final micros = now.microsecondsSinceEpoch;
+  final a = _note(1, 'alpha');
+  final b = _note(2, 'beta');
+  final ready = const OverviewState().loaded([b, a]);
+
+  group('loading', () {
+    test('starts loading with nothing in it', () {
+      const state = OverviewState();
+      expect(state.status, OverviewStatus.loading);
+      expect(state.notes, isEmpty);
+      expect(state.input, const Composing());
+    });
+
+    test('loaded is ready and sorts notes by id', () {
+      expect(ready.status, OverviewStatus.ready);
+      expect(ready.notes, [a, b]);
+    });
+
+    test('loadFailed', () {
+      expect(const OverviewState().loadFailed().status, OverviewStatus.failed);
+    });
+  });
+
+  group('input', () {
+    test('withInputText keeps the mode', () {
+      expect(ready.withInputText('x').input, const Composing('x'));
+      expect(
+        ready.editing(a).withInputText('x').input,
+        const Editing(noteId: 1, text: 'x'),
+      );
+    });
+
+    test('editing fills the input with the note', () {
+      expect(ready.editing(a).input, const Editing(noteId: 1, text: 'alpha'));
+    });
+
+    test('withInputCleared goes back to an empty Composing', () {
+      expect(ready.editing(a).withInputCleared().input, const Composing());
+    });
+  });
+
+  group('submission', () {
+    test('empty text: nothing to submit', () {
+      expect(ready.submission(now), isA<NothingToSubmit>());
+      expect(
+        ready.editing(a).withInputText('').submission(now),
+        isA<NothingToSubmit>(),
+      );
+    });
+
+    test('composing: a new note created at now', () {
+      expect(
+        ready.withInputText('new').submission(now),
+        isA<SaveNote>().having(
+          (s) => s.note,
+          'note',
+          Note.create(body: 'new', now: now),
+        ),
+      );
+    });
+
+    test('editing with unchanged text: nothing to save', () {
+      expect(ready.editing(a).submission(now), isA<UnchangedNote>());
+    });
+
+    test('editing with new text: same id, modified at now', () {
+      expect(
+        ready.editing(a).withInputText('changed').submission(now),
+        isA<SaveNote>().having(
+          (s) => s.note,
+          'note',
+          Note(id: 1, body: 'changed', dateCreated: 1, dateModified: micros),
+        ),
+      );
+    });
+
+    test('editing a note that is gone: saved as a new note', () {
+      final state = ready.editing(a).withRemoved(a).editing(a);
+      expect(
+        state.withInputText('kept').submission(now),
+        isA<SaveNote>().having(
+          (s) => s.note,
+          'note',
+          Note.create(body: 'kept', now: now),
+        ),
+      );
+    });
+  });
+
+  group('notes', () {
+    test('withSaved adds in id order', () {
+      final c = _note(3, 'gamma');
+      final zero = _note(0, 'zero');
+      expect(ready.withSaved(c).withSaved(zero).notes, [zero, a, b, c]);
+    });
+
+    test('withSaved replaces a note with the same id', () {
+      final edited = a.copyWith(body: 'edited');
+      expect(ready.withSaved(edited).notes, [edited, b]);
+    });
+
+    test('withSavedAll adds several', () {
+      final c = _note(3, 'gamma');
+      expect(const OverviewState().loaded([b]).withSavedAll([c, a]).notes, [
+        a,
+        b,
+        c,
+      ]);
+    });
+
+    test('withRemoved drops the note and keeps it for undo', () {
+      final state = ready.withRemoved(a);
+      expect(state.notes, [b]);
+      expect(state.lastDeleted, a);
+    });
+
+    test('withRemoved ends editing of that note only', () {
+      expect(ready.editing(a).withRemoved(a).input, const Composing());
+      expect(
+        ready.editing(b).withRemoved(a).input,
+        const Editing(noteId: 2, text: 'beta'),
+      );
+    });
+
+    test('restoration: the deleted note under an id from now', () {
+      expect(ready.restoration(now), isNull);
+      expect(
+        ready.withRemoved(a).restoration(now),
+        Note(id: micros, body: 'alpha', dateCreated: 1, dateModified: 1),
+      );
+    });
+
+    test('withRestored saves it and leaves nothing to undo', () {
+      final removed = ready.withRemoved(a);
+      final restored = removed.restoration(now)!;
+      final state = removed.withRestored(restored);
+      expect(state.notes, [b, restored]);
+      expect(state.lastDeleted, isNull);
+    });
+
+    test('noteById', () {
+      expect(ready.noteById(2), b);
+      expect(ready.noteById(9), isNull);
+    });
+  });
+
+  group('filters, search and back', () {
+    test('visibleNotes applies the filters', () {
+      expect(ready.visibleNotes, [a, b]);
+      expect(ready.withQuery('BET').visibleNotes, [b]);
+    });
+
+    test('canPop only with search closed and no filters', () {
+      expect(ready.canPop, isTrue);
+      expect(ready.withSearchOpen().canPop, isFalse);
+      expect(ready.withQuery('x').canPop, isFalse);
+      expect(ready.withDate(now).canPop, isFalse);
+      expect(ready.withDate(now).withoutDate().canPop, isTrue);
+    });
+
+    test('closing search drops its query but keeps the date', () {
+      final state = ready
+          .withSearchOpen()
+          .withQuery('x')
+          .withDate(now)
+          .withSearchClosed();
+      expect(state.searchOpen, isFalse);
+      expect(state.filters, const NoteFilters().withDate(now));
+    });
+
+    test('back closes search and clears every filter', () {
+      final state = ready.withSearchOpen().withQuery('x').withDate(now).back();
+      expect(state.searchOpen, isFalse);
+      expect(state.filters.isEmpty, isTrue);
+      expect(state.canPop, isTrue);
+    });
+  });
+}

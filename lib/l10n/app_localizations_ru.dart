@@ -53,4 +53,43 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get overviewTitleFilteredText => 'Отфильтрованные заметки';
+
+  @override
+  String get overviewNotificationExported => 'Заметки экспортированы';
+
+  @override
+  String overviewNotificationImported(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Импортировано $count заметок',
+      few: 'Импортировано $count заметки',
+      one: 'Импортирована $count заметка',
+      zero: 'Нет новых заметок для импорта',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get overviewNotificationBackupMalformed =>
+      'Этот файл не является резервной копией заметок';
+
+  @override
+  String get overviewNotificationBackupUnsupported =>
+      'Эта резервная копия создана более новой версией приложения';
+
+  @override
+  String get overviewNotificationActionFailed =>
+      'Что-то пошло не так. Попробуйте ещё раз.';
+
+  @override
+  String get overviewLoadFailedText => 'Не удалось загрузить заметки';
+
+  @override
+  String get overviewExportDialogTitle =>
+      'Выберите, куда сохранить резервную копию';
+
+  @override
+  String get overviewImportDialogTitle =>
+      'Выберите резервную копию заметок для импорта';
 }

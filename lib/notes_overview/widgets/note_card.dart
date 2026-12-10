@@ -1,14 +1,18 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:octimemo/models/note.dart';
 import 'package:octimemo/notes_overview/notes_overview.dart';
 
 class NoteCard extends StatelessWidget {
-  const NoteCard({required this.note, required this.viewModel, super.key});
+  const NoteCard({
+    required this.note,
+    required this.controller,
+    required this.report,
+    super.key,
+  });
 
   final Note note;
-  final NotesOverviewViewModel viewModel;
+  final OverviewController controller;
+  final ReportOutcome report;
 
   @override
   Widget build(BuildContext context) {
@@ -33,38 +37,23 @@ class NoteCard extends StatelessWidget {
             color: Colors.red,
           ),
         ),
-        confirmDismiss: (DismissDirection direction) async {
-          // edit
+        // Swipe right edits (the card stays), swipe left deletes.
+        confirmDismiss: (direction) async {
           if (direction == DismissDirection.startToEnd) {
-            unawaited(
-              viewModel.startEditing(
-                note.id,
-                note.body,
-              ),
-            );
+            controller.startEdit(note);
             return false;
           }
-          // delete
-          if (direction == DismissDirection.endToStart) {
-            return true;
-          }
-          return false;
+          return direction == DismissDirection.endToStart;
         },
-        onDismissed: (DismissDirection direction) async {
-          // edit
-          // if (direction == DismissDirection.startToEnd) {
-          // }
-          // delete
-          if (direction == DismissDirection.endToStart) {
-            unawaited(viewModel.deleteNote(note.id));
-          }
-        },
+        // The controller removes the note from state synchronously, before
+        // the store call, so the dismissed card leaves the list at once.
+        onDismissed: (_) async => report(await controller.delete(note.id)),
         child: InkWell(
           borderRadius: BorderRadius.circular(3),
           overlayColor: WidgetStateProperty.all(
             Theme.of(context).colorScheme.surfaceContainerHighest.withAlpha(40),
           ),
-          onLongPress: () => viewModel.copyToClipboard(note.body),
+          onLongPress: () async => report(await controller.copy(note)),
           child: SizedBox(
             width: double.infinity,
             child: Column(

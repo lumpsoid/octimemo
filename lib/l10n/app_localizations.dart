@@ -213,6 +213,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Filtered Memos'**
   String get overviewTitleFilteredText;
+
+  /// No description provided for @overviewNotificationExported.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes exported'**
+  String get overviewNotificationExported;
+
+  /// No description provided for @overviewNotificationImported.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No new notes to import} =1{Imported 1 note} other{Imported {count} notes}}'**
+  String overviewNotificationImported(int count);
+
+  /// No description provided for @overviewNotificationBackupMalformed.
+  ///
+  /// In en, this message translates to:
+  /// **'This file is not a notes backup'**
+  String get overviewNotificationBackupMalformed;
+
+  /// No description provided for @overviewNotificationBackupUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'This backup was made by a newer version of the app'**
+  String get overviewNotificationBackupUnsupported;
+
+  /// No description provided for @overviewNotificationActionFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Please try again.'**
+  String get overviewNotificationActionFailed;
+
+  /// No description provided for @overviewLoadFailedText.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load notes'**
+  String get overviewLoadFailedText;
+
+  /// No description provided for @overviewExportDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose where to save the backup'**
+  String get overviewExportDialogTitle;
+
+  /// No description provided for @overviewImportDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a notes backup to import'**
+  String get overviewImportDialogTitle;
 }
 
 class _AppLocalizationsDelegate
