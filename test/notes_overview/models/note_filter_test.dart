@@ -23,6 +23,15 @@ void main() {
       expect(filter.apply(_note(2, 'buy bread', morning)), isFalse);
     });
 
+    test('matches non-ASCII text and regex characters literally', () {
+      bool matches(String query, String body) =>
+          QueryFilter(query).apply(_note(1, body, morning));
+      expect(matches('ВСТР', 'Встреча завтра'), isTrue);
+      expect(matches('ё', 'Ёлка'), isTrue);
+      expect(matches('a.c', 'abc'), isFalse);
+      expect(matches('(1+1)*', 'x (1+1)* y'), isTrue);
+    });
+
     test('narrows a query it contains, ignoring case', () {
       expect(QueryFilter('Milk').narrows(QueryFilter('mil')), isTrue);
       expect(QueryFilter('buy milk').narrows(QueryFilter('MILK')), isTrue);
