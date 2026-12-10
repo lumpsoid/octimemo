@@ -27,9 +27,10 @@ must match.
 ## Architecture
 
 One app package, no local packages, no service locator. Each `main_*.dart`
-opens the database, then assigns `Deps.current` (`lib/deps.dart`: the IO
-borders `notes`, `copyText`, `files` and the clock `now`, all required)
-before `bootstrap`. Only abstractions go in `Deps`. A page reads
+opens the databases, then assigns `Deps.current` (`lib/deps.dart`: the IO
+borders `notes`, `settings`, `copyText`, `files` and the clock `now`, all
+required) and loads the settings before `bootstrap`, so the first frame has
+the right theme. Only abstractions go in `Deps`. A page reads
 `Deps.current` once in `initState` to build what it owns and passes that to
 its widgets by constructor; widgets never touch `Deps`. Tests call
 `useFakeDeps()` from `test/helpers/fakes.dart`.
@@ -39,11 +40,13 @@ its widgets by constructor; widgets never touch `Deps`. Tests call
   `delete`, `insertAll`) with `SqfliteNotesStore` over the sqflite `notes` table; `FilesIo` (system
   picker + file read/write); `CopyText` (clipboard, a function type). A failed
   write fails its future; the store keeps no in-memory copy, so whoever shows
-  notes holds them and updates after a write succeeds. Fakes for tests live in
+  notes holds them and updates after a write succeeds. `SettingsStore`
+  (`load`, `save`) holds string values by key in its own `settings.db`; it
+  knows nothing about the keys. Fakes for tests live in
   `test/helpers/fakes.dart`; sqflite itself is tested in memory via
   `sqflite_common_ffi`.
 - `lib/models/` — `Note`, one file per model.
-- `lib/notes_overview` — the only feature, functional core / imperative
+- `lib/notes_overview` — the notes screen, functional core / imperative
   shell. The rule: **the controller sequences, the pure module decides.**
   - `models/` (pure: no IO, no clock, no async): `OverviewState`, one
     immutable value for the whole screen, with transition methods
@@ -87,6 +90,15 @@ its widgets by constructor; widgets never touch `Deps`. Tests call
   note with `rotateId(now)`. Export format and import dedup are pure, in
   `lib/notes_overview/core/notes_codec.dart` (versioned; legacy files
   without `version` still import).
+- `lib/settings` — the settings, the same split. `Settings` (pure, one
+  immutable value) parses the stored strings at construction, each value
+  falling back to its default alone, and every default is how the app
+  behaved before settings existed. Enums are stored by name: renaming a
+  value resets it. A new setting is a field, a key, a `with…` method and
+  a row on `SettingsPage`. `SettingsController` lives in `App` above
+  `MaterialApp` (theme, locale); a change shows after its save succeeds,
+  and changes are chained. Pages pass `settings.state` down by
+  constructor; widgets select what they use with `SelectedBuilder`.
 
 Localization: ARB files in `lib/l10n/arb/` (template `app_en.arb`); generated
 `app_localizations*.dart` are committed in `lib/l10n/`. Access strings via
