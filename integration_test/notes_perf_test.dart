@@ -32,6 +32,11 @@ const _sizes = String.fromEnvironment(
   defaultValue: '3650,7300,30000',
 );
 
+/// How many times the search is typed: one word gives only a few
+/// keystrokes, too few for a stable median.
+const _searchRounds =
+    int.fromEnvironment('PERF_SEARCH_ROUNDS', defaultValue: 6);
+
 /// Appears in about one note in ten, so a search narrows the list the way a
 /// real one would.
 const _rareWord = 'invoice';
@@ -135,7 +140,14 @@ void main() {
           of: find.byType(ActionRowOrFilter),
           matching: find.byType(TextField),
         );
-        await _typing(tester, search, _rareWord, 'ui.search', record);
+        await _typing(
+          tester,
+          search,
+          _rareWord,
+          'ui.search',
+          record,
+          rounds: _searchRounds,
+        );
         // The timings only count if the search really narrowed the list.
         expect(tester.widget<TextField>(search).controller!.text, _rareWord);
         final shown = tester.widgetList<NoteCard>(find.byType(NoteCard));
@@ -160,33 +172,50 @@ void main() {
   }
 }
 
-/// Types [text] into [field] one character at a time and records each
-/// keystroke's time (the change handler plus the frame it causes) and the
-/// engine's frame timings while typing.
+/// Types [text] into [field] one character at a time, [rounds] times, and
+/// records each keystroke's time (the change handler plus the frame it
+/// causes) and the engine's frame timings while typing. Between rounds the
+/// field is cleared, untimed and with its frames left out.
 Future<void> _typing(
   WidgetTester tester,
   Finder field,
   String text,
   String label,
-  void Function(String key, Object value) record,
-) async {
+  void Function(String key, Object value) record, {
+  int rounds = 1,
+}) async {
   final times = <int>[];
   final handlerTimes = <int>[];
-  final frames = _Frames()..start();
-  for (var i = 1; i <= text.length; i++) {
-    final sw = Stopwatch()..start();
-    await tester.enterText(field, text.substring(0, i));
-    handlerTimes.add(sw.elapsedMicroseconds);
-    await tester.pump();
-    times.add(sw.elapsedMicroseconds);
+  final byLength = [for (var i = 0; i < text.length; i++) <int>[]];
+  final frames = _Frames();
+  for (var round = 0; round < rounds; round++) {
+    if (round > 0) {
+      await tester.enterText(field, '');
+      await tester.pumpAndSettle();
+    }
+    frames.start();
+    for (var i = 1; i <= text.length; i++) {
+      final sw = Stopwatch()..start();
+      await tester.enterText(field, text.substring(0, i));
+      handlerTimes.add(sw.elapsedMicroseconds);
+      await tester.pump();
+      times.add(sw.elapsedMicroseconds);
+      byLength[i - 1].add(sw.elapsedMicroseconds);
+    }
+    await frames.pause(tester);
   }
   record('$label keystroke', _stats(times));
+  if (rounds > 1) {
+    // Median per typed length: the first characters match most notes.
+    final medians = [for (final t in byLength) _median(t)];
+    record('$label keystroke median by length', medians.join(' / '));
+  }
   record('$label keystroke handler only', _stats(handlerTimes));
-  record('$label frames', await frames.stop(tester));
+  record('$label frames', frames.summary());
 }
 
-/// Collects the engine's [FrameTiming]s between [start] and [stop]. Needs no
-/// VM service connection, unlike `watchPerformance`.
+/// Collects the engine's [FrameTiming]s between [start] and [pause] or
+/// [stop]. Needs no VM service connection, unlike `watchPerformance`.
 class _Frames {
   final _timings = <FrameTiming>[];
 
@@ -194,13 +223,23 @@ class _Frames {
 
   void start() => SchedulerBinding.instance.addTimingsCallback(_collect);
 
-  /// Summary as build / raster ms (median / p90 / max), and how many frames
-  /// overran a 60 Hz budget (16.7 ms total span).
-  Future<String> stop(WidgetTester tester) async {
+  /// Stops collecting; [start] resumes into the same timings.
+  Future<void> pause(WidgetTester tester) async {
     // The engine reports timings in batches; let the last batch arrive.
     await Future<void>.delayed(const Duration(milliseconds: 300));
     await tester.pump();
     SchedulerBinding.instance.removeTimingsCallback(_collect);
+  }
+
+  /// Stops collecting and returns the [summary].
+  Future<String> stop(WidgetTester tester) async {
+    await pause(tester);
+    return summary();
+  }
+
+  /// Build / raster ms (median / p90 / max), and how many frames overran a
+  /// 60 Hz budget (16.7 ms total span).
+  String summary() {
     if (_timings.isEmpty) return 'no frames';
     final build = [for (final t in _timings) t.buildDuration.inMicroseconds];
     final raster = [for (final t in _timings) t.rasterDuration.inMicroseconds];
@@ -224,6 +263,9 @@ String _bench(Object? Function() action) {
   }
   return _stats(times);
 }
+
+String _median(List<int> micros) =>
+    ((([...micros]..sort())[micros.length ~/ 2]) / 1000).toStringAsFixed(1);
 
 String _stats(List<int> micros) {
   final sorted = [...micros]..sort();
