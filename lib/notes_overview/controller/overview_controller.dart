@@ -49,14 +49,58 @@ final class OverviewController {
 
   var _disposed = false;
 
+  /// How many of the newest notes load first: a few screens' worth, so
+  /// the screen fills at once and the rest load behind them.
+  static const newestPageSize = 200;
+
+  /// The running or last load of the older notes.
+  Future<void> _olderLoad = Future.value();
+
+  /// Loads the newest notes, shows them, then loads the older ones.
   Future<void> load() async {
+    final List<Note> newest;
     try {
-      final notes = await _notes.loadAll();
-      _current = _current.loaded(notes);
+      newest = await _notes.loadNewest(newestPageSize);
     } on Exception catch (error, stack) {
       _log.severe('Loading notes failed', error, stack);
       _current = _current.loadFailed();
+      return;
     }
+    _current = _current.loadedNewest(newest, pageSize: newestPageSize);
+    await (_olderLoad = _loadOlder());
+  }
+
+  /// Loads the older notes again if they failed; otherwise waits for the
+  /// load already under way, if any.
+  Future<void> retryOlder() {
+    if (_current.load is OlderFailed) {
+      _current = _current.retryingOlder();
+      _olderLoad = _loadOlder();
+    }
+    return _olderLoad;
+  }
+
+  Future<void> _loadOlder() async {
+    if (_current.load case LoadingOlder(:final olderThan)) {
+      final List<Note> older;
+      try {
+        older = await _notes.loadOlderThan(olderThan);
+      } on Exception catch (error, stack) {
+        _log.severe('Loading older notes failed', error, stack);
+        _current = _current.olderLoadFailed();
+        return;
+      }
+      // Read the state after the await: the user may have searched, saved
+      // or edited while the older notes loaded.
+      _current = _current.loadedOlder(older);
+    }
+  }
+
+  /// Waits until every note is loaded, trying the older notes once more if
+  /// they failed; false when they still did not load.
+  Future<bool> _everyNoteLoaded() async {
+    await retryOlder();
+    return _current.load is AllLoaded;
   }
 
   // Input
@@ -116,6 +160,7 @@ final class OverviewController {
   // Backup
 
   Future<OverviewOutcome> export({required String dialogTitle}) async {
+    if (!await _everyNoteLoaded()) return const NotesNotLoaded();
     try {
       final saved = await _files.saveBytes(
         dialogTitle: dialogTitle,
@@ -141,6 +186,8 @@ final class OverviewController {
       return const ActionFailed();
     }
     if (content == null) return const Done();
+    // Checked after the picker: the user picks while the notes load.
+    if (!await _everyNoteLoaded()) return const NotesNotLoaded();
 
     switch (decodeNotesExport(content)) {
       case MalformedExport():

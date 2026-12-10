@@ -35,8 +35,8 @@ its widgets by constructor; widgets never touch `Deps`. Tests call
 `useFakeDeps()` from `test/helpers/fakes.dart`.
 
 - `lib/io/` — the IO borders, plain request/response with no streams:
-  `NotesStore` (`loadAll`, `save` = insert-or-replace, `delete`, `insertAll`)
-  with `SqfliteNotesStore` over the sqflite `notes` table; `FilesIo` (system
+  `NotesStore` (`loadNewest`, `loadOlderThan`, `save` = insert-or-replace,
+  `delete`, `insertAll`) with `SqfliteNotesStore` over the sqflite `notes` table; `FilesIo` (system
   picker + file read/write); `CopyText` (clipboard, a function type). A failed
   write fails its future; the store keeps no in-memory copy, so whoever shows
   notes holds them and updates after a write succeeds. Fakes for tests live in
@@ -47,7 +47,7 @@ its widgets by constructor; widgets never touch `Deps`. Tests call
   shell. The rule: **the controller sequences, the pure module decides.**
   - `models/` (pure: no IO, no clock, no async): `OverviewState`, one
     immutable value for the whole screen, with transition methods
-    (`loaded`, `withSaved`, `withRemoved`, `editing`, `withQuery`, `back`, …)
+    (`loadedNewest`, `withSaved`, `withRemoved`, `editing`, `withQuery`, `back`, …)
     and derived getters (`canPop`, `visibleNotes`), never stored. `InputMode`
     is sealed (`Composing` | `Editing(noteId)`); `NoteFilters` holds at most
     one `QueryFilter` and one `DateFilter`; decisions come back as sealed
@@ -61,6 +61,13 @@ its widgets by constructor; widgets never touch `Deps`. Tests call
     leaves state as it was and returns `ActionFailed`. Exception: `delete`
     removes the note synchronously (a dismissed `Dismissible` must leave the
     tree at once) and restores it if the store fails.
+  - Loading is paged: `load` shows the newest `newestPageSize` notes, then
+    loads the older ones behind them; `OverviewState.load` (sealed
+    `NotesLoad`) tracks it, and the list shows a row above the oldest note
+    until they arrive. Anything needing every note (export, import) awaits
+    that load first. Read `_current` after an `await`, never in the same
+    expression (`_current = _current.x(await …)` applies `x` to a stale
+    state).
   - `view/`: the page builds the controller from `Deps.current` in
     `initState`, disposes it, and passes it plus a `ReportOutcome` callback
     to widgets by constructor. `_report` is the only place outcomes become

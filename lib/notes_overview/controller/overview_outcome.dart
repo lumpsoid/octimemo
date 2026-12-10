@@ -44,6 +44,12 @@ final class BackupUnsupported extends OverviewOutcome {
   const BackupUnsupported();
 }
 
+/// The older notes did not load, so an action that needs every note
+/// (export, import) did nothing.
+final class NotesNotLoaded extends OverviewOutcome {
+  const NotesNotLoaded();
+}
+
 /// An IO call failed; state is as it was before the action.
 final class ActionFailed extends OverviewOutcome {
   const ActionFailed();

@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -40,14 +41,118 @@ void main() {
   tearDown(() => controller.dispose());
 
   test('load reads the store', () {
-    expect(state().status, OverviewStatus.ready);
+    expect(state().load, const AllLoaded());
     expect(state().notes, [a, b]);
   });
 
   test('load failure marks the state failed', () async {
     store.failLoad = true;
     await controller.load();
-    expect(state().status, OverviewStatus.failed);
+    expect(state().load, const LoadFailed());
+  });
+
+  group('more notes than the newest page', () {
+    const pageSize = OverviewController.newestPageSize;
+    // One note more than the newest page holds; the oldest has id 1.
+    final many = [for (var i = 1; i <= pageSize + 1; i++) _note(i, '$i')];
+
+    setUp(() async {
+      controller.dispose();
+      store = FakeNotesStore(many);
+      controller = OverviewController(
+        notes: store,
+        copyText: clipboard.copy,
+        files: files,
+        now: () => now,
+      );
+    });
+
+    /// Starts [OverviewController.load] and returns once the newest page
+    /// shows, with the older notes held back until [release]s completes.
+    Future<void> loadNewest(Completer<void> release) async {
+      store.holdOlder = release.future;
+      unawaited(controller.load());
+      while (state().load is LoadingNotes) {
+        await Future<void>.delayed(Duration.zero);
+      }
+    }
+
+    test('shows the newest page, then every note', () async {
+      final release = Completer<void>();
+      await loadNewest(release);
+      expect(state().load, const LoadingOlder(2));
+      expect(state().notes, many.sublist(1));
+
+      release.complete();
+      await controller.retryOlder();
+      expect(state().load, const AllLoaded());
+      expect(state().notes, many);
+    });
+
+    test('changes made while older notes load are kept', () async {
+      final release = Completer<void>();
+      await loadNewest(release);
+      controller
+        ..changeQuery('note')
+        ..changeInput('new');
+      expect(await controller.submit(), isA<Done>());
+
+      release.complete();
+      await controller.retryOlder();
+      final created = Note.create(body: 'new', now: now);
+      expect(state().notes, [...many, created]);
+      expect(state().filters, isNot(const NoteFilters()));
+    });
+
+    test('older notes failing keep the newest; retry loads them', () async {
+      store.failOlder = true;
+      await controller.load();
+      expect(state().load, const OlderFailed(2));
+      expect(state().notes, many.sublist(1));
+
+      store.failOlder = false;
+      await controller.retryOlder();
+      expect(state().notes, many);
+    });
+
+    test('export waits for the older notes', () async {
+      final release = Completer<void>();
+      await loadNewest(release);
+      final exported = controller.export(dialogTitle: 't');
+      release.complete();
+      expect(await exported, isA<NotesExported>());
+      expect(
+        decodeNotesExport(utf8.decode(files.saved.single.bytes)),
+        isA<DecodedNotes>().having((d) => d.notes, 'notes', many),
+      );
+    });
+
+    test('export retries the older notes once they failed', () async {
+      store.failOlder = true;
+      await controller.load();
+      store.failOlder = false;
+      expect(
+        await controller.export(dialogTitle: 't'),
+        isA<NotesExported>(),
+      );
+    });
+
+    test('export and import do nothing without every note', () async {
+      store.failOlder = true;
+      await controller.load();
+      expect(
+        await controller.export(dialogTitle: 't'),
+        isA<NotesNotLoaded>(),
+      );
+      expect(files.saved, isEmpty);
+
+      files.pickedText = utf8.decode(encodeNotesExport([_note(0, 'new')]));
+      expect(
+        await controller.import(dialogTitle: 't'),
+        isA<NotesNotLoaded>(),
+      );
+      expect(store.stored, many);
+    });
   });
 
   group('submit', () {
@@ -56,14 +161,14 @@ void main() {
       expect(await controller.submit(), isA<Done>());
 
       final created = Note.create(body: 'new', now: now);
-      expect(await store.loadAll(), [a, b, created]);
+      expect(store.stored, [a, b, created]);
       expect(state().notes, [a, b, created]);
       expect(state().input, const Composing());
     });
 
     test('empty input saves nothing', () async {
       expect(await controller.submit(), isA<InputEmpty>());
-      expect(await store.loadAll(), [a, b]);
+      expect(store.stored, [a, b]);
     });
 
     test('edits a note in place', () async {
@@ -74,7 +179,7 @@ void main() {
 
       final edited =
           Note(id: 1, body: 'changed', dateCreated: 1, dateModified: micros);
-      expect(await store.loadAll(), [edited, b]);
+      expect(store.stored, [edited, b]);
       expect(state().notes, [edited, b]);
       expect(state().input, const Composing());
     });
@@ -102,7 +207,7 @@ void main() {
       expect(state().notes, [b]); // before the store call finishes
 
       expect(await pending, isA<NoteDeleted>());
-      expect(await store.loadAll(), [b]);
+      expect(store.stored, [b]);
     });
 
     test('a failed delete puts the note back; nothing to undo', () async {
@@ -118,14 +223,14 @@ void main() {
 
       final restored =
           Note(id: micros, body: 'alpha', dateCreated: 1, dateModified: 1);
-      expect(await store.loadAll(), [b, restored]);
+      expect(store.stored, [b, restored]);
       expect(state().notes, [b, restored]);
       expect(state().lastDeleted, isNull);
     });
 
     test('undo with nothing deleted does nothing', () async {
       expect(await controller.undoDelete(), isA<Done>());
-      expect(await store.loadAll(), [a, b]);
+      expect(store.stored, [a, b]);
     });
 
     test('a failed undo keeps it undoable', () async {
@@ -183,7 +288,7 @@ void main() {
         await controller.import(dialogTitle: 't'),
         isA<NotesImported>().having((i) => i.count, 'count', 1),
       );
-      expect(await store.loadAll(), [a, b, c]);
+      expect(store.stored, [a, b, c]);
       expect(state().notes, [a, b, c]);
     });
 
@@ -197,7 +302,7 @@ void main() {
         await controller.import(dialogTitle: 't'),
         isA<BackupMalformed>(),
       );
-      expect(await store.loadAll(), [a, b]);
+      expect(store.stored, [a, b]);
     });
 
     test('unsupported version', () async {

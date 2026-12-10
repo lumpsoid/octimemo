@@ -10,6 +10,7 @@
 // day); override with --dart-define=PERF_NOTES=1000,50000. Results print to
 // the console (lines starting with PERF) and land in build/perf/notes_perf.json.
 
+import 'dart:async';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
@@ -65,25 +66,68 @@ void main() {
         await store.insertAll(notes);
         await store.close();
 
-        // Store: a fresh open each run, as at app start.
-        final loads = <int>[];
-        late List<Note> loaded;
+        // Store: a fresh open each run, as at app start; the newest page,
+        // then the notes older than it, as the controller loads them.
+        const pageSize = OverviewController.newestPageSize;
+        final newestLoads = <int>[];
+        final olderLoads = <int>[];
+        late List<Note> newest;
+        late List<Note> older;
         for (var i = 0; i < 5; i++) {
           store = await SqfliteNotesStore.open(path: path);
           final sw = Stopwatch()..start();
-          loaded = await store.loadAll();
-          loads.add(sw.elapsedMicroseconds);
+          newest = await store.loadNewest(pageSize);
+          newestLoads.add(sw.elapsedMicroseconds);
+          sw.reset();
+          older = newest.isEmpty
+              ? const []
+              : await store.loadOlderThan(newest.first.id);
+          olderLoads.add(sw.elapsedMicroseconds);
           await store.close();
         }
-        record('store.loadAll', _stats(loads));
+        record('store.loadNewest', _stats(newestLoads));
+        record('store.loadOlderThan', _stats(olderLoads));
+        final loaded = [...older, ...newest];
+
+        // How long loading the older notes blocks the main isolate (the
+        // longest stall), split into the query, which includes decoding the
+        // rows sent over the platform channel, and mapping rows to notes.
+        final queries = <int>[];
+        final queryStalls = <int>[];
+        final maps = <int>[];
+        for (var i = 0; i < 5; i++) {
+          final db = await openDatabase(path);
+          final stalls = _Stalls()..start();
+          final sw = Stopwatch()..start();
+          final rows = await db.query(
+            'notes',
+            where: 'id < ?',
+            whereArgs: [newest.first.id],
+            orderBy: 'id',
+          );
+          queries.add(sw.elapsedMicroseconds);
+          queryStalls.add(stalls.stop());
+          sw.reset();
+          rows.map(Note.fromDb).toList();
+          maps.add(sw.elapsedMicroseconds);
+          await db.close();
+        }
+        record('store.loadOlderThan query', _stats(queries));
+        record('store.loadOlderThan query longest stall', _stats(queryStalls));
+        record('store.loadOlderThan mapping', _stats(maps));
 
         // Pure state transitions, as the controller runs them.
         const empty = OverviewState();
-        final ready = empty.loaded(loaded);
+        final partial = empty.loadedNewest(newest, pageSize: pageSize);
+        final ready = partial.loadedOlder(older);
         final extra = Note.create(body: 'new', now: now);
         final query = ready.withQuery(_rareWord);
         final date = ready.withDate(now.subtract(const Duration(days: 365)));
-        record('state.loaded', _bench(() => empty.loaded(loaded)));
+        record(
+          'state.loadedNewest',
+          _bench(() => empty.loadedNewest(newest, pageSize: pageSize)),
+        );
+        record('state.loadedOlder', _bench(() => partial.loadedOlder(older)));
         record('state.withSaved', _bench(() => ready.withSaved(extra)));
         // IList defers an add until the list is next read; the list shows
         // it at once, so time the read too.
@@ -121,13 +165,34 @@ void main() {
         // enterText would type into nothing; route it through the fake.
         tester.testTextInput.register();
         await tester.pumpWidget(const App());
+        // Wait with the engine driving frames, as in the app, so a stalled
+        // main isolate shows as a gap between the spinner's frames.
+        final gaps = _FrameGaps(sw)..start();
+        final binding = tester.binding as LiveTestWidgetsFlutterBinding;
+        final policy = binding.framePolicy;
+        binding.framePolicy =
+            LiveTestWidgetsFlutterBindingFramePolicy.benchmarkLive;
         while (find.byType(NoteCard).evaluate().isEmpty) {
           if (sw.elapsed > const Duration(seconds: 60)) {
             fail('notes did not show within 60 s');
           }
-          await tester.pump();
+          await Future<void>.delayed(const Duration(milliseconds: 5));
         }
-        record('ui.start to first note (ms)', sw.elapsedMilliseconds);
+        final firstNote = sw.elapsedMilliseconds;
+        final gap = gaps.stop();
+        final list = tester.widget<NotesList>(find.byType(NotesList));
+        while (list.controller.state.value.load is! AllLoaded) {
+          if (sw.elapsed > const Duration(seconds: 60)) {
+            fail('older notes did not load within 60 s');
+          }
+          await Future<void>.delayed(const Duration(milliseconds: 5));
+        }
+        final everyNote = sw.elapsedMilliseconds;
+        binding.framePolicy = policy;
+        await tester.pump();
+        record('ui.start to first note (ms)', firstNote);
+        record('ui.start to every note loaded (ms)', everyNote);
+        record('ui.start longest frame gap to first note (ms)', gap);
         record('ui.start frames', await frames.stop(tester));
 
         final input = find.descendant(
@@ -283,6 +348,67 @@ class _Frames {
         .length;
     return 'build ${_stats(build)}, raster ${_stats(raster)}, '
         '$slow of ${_timings.length} over 16.7 ms';
+  }
+}
+
+/// The longest time the main isolate went without running a 1 ms timer
+/// between [start] and [stop], in microseconds.
+class _Stalls {
+  final _clock = Stopwatch();
+  Timer? _timer;
+  var _last = 0;
+  var _longest = 0;
+
+  void _tick() {
+    final now = _clock.elapsedMicroseconds;
+    _longest = max(_longest, now - _last);
+    _last = now;
+  }
+
+  void start() {
+    _clock.start();
+    _timer = Timer.periodic(const Duration(milliseconds: 1), (_) => _tick());
+  }
+
+  int stop() {
+    _tick();
+    _timer?.cancel();
+    return _longest;
+  }
+}
+
+/// The longest gap between two frames' vsync times between [start] and
+/// [stop], in ms, and when (on [_clock]) the frame that ended it ran. Only
+/// meaningful while something animates.
+class _FrameGaps {
+  _FrameGaps(this._clock);
+
+  final Stopwatch _clock;
+  Duration? _last;
+  var _longest = Duration.zero;
+  var _longestAt = 0;
+  var _active = false;
+
+  void start() {
+    _active = true;
+    // A persistent callback cannot be removed; [_active] retires it.
+    SchedulerBinding.instance.addPersistentFrameCallback((timeStamp) {
+      if (!_active) return;
+      if (_last case final last?) {
+        final gap = timeStamp - last;
+        if (gap > _longest) {
+          _longest = gap;
+          _longestAt = _clock.elapsedMilliseconds;
+        }
+      }
+      _last = timeStamp;
+    });
+  }
+
+  String stop() {
+    _active = false;
+    final ms = (_longest.inMicroseconds / 1000).toStringAsFixed(1);
+    return '$ms, ending at $_longestAt ms';
   }
 }
 

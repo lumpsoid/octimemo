@@ -20,17 +20,32 @@ void main() {
 
   tearDown(() => store.close());
 
+  /// Every note, oldest first: far more than the tests store.
+  Future<List<Note>> all() => store.loadNewest(1000);
+
   test('a fresh database is empty', () async {
-    expect(await store.loadAll(), isEmpty);
+    expect(await all(), isEmpty);
+  });
+
+  test('loadNewest returns the newest notes, oldest first', () async {
+    await store.insertAll([_note(3, 'c'), _note(1, 'a'), _note(2, 'b')]);
+    expect(await store.loadNewest(2), [_note(2, 'b'), _note(3, 'c')]);
+    expect(await store.loadNewest(0), isEmpty);
+  });
+
+  test('loadOlderThan returns the notes below an id, oldest first', () async {
+    await store.insertAll([_note(3, 'c'), _note(1, 'a'), _note(2, 'b')]);
+    expect(await store.loadOlderThan(3), [_note(1, 'a'), _note(2, 'b')]);
+    expect(await store.loadOlderThan(1), isEmpty);
   });
 
   test('save inserts, and replaces a note with the same id', () async {
     await store.save(_note(2, 'b'));
     await store.save(_note(1, 'a'));
-    expect(await store.loadAll(), [_note(1, 'a'), _note(2, 'b')]);
+    expect(await all(), [_note(1, 'a'), _note(2, 'b')]);
 
     await store.save(_note(1, 'a edited'));
-    expect(await store.loadAll(), [_note(1, 'a edited'), _note(2, 'b')]);
+    expect(await all(), [_note(1, 'a edited'), _note(2, 'b')]);
   });
 
   test('delete removes only that note; a missing id is fine', () async {
@@ -39,13 +54,13 @@ void main() {
     await store.delete(1);
     await store.delete(42);
 
-    expect(await store.loadAll(), [_note(2, 'b')]);
+    expect(await all(), [_note(2, 'b')]);
   });
 
   test('insertAll adds every note', () async {
     await store.insertAll([_note(3, 'c'), _note(1, 'a'), _note(2, 'b')]);
     expect(
-      await store.loadAll(),
+      await all(),
       [_note(1, 'a'), _note(2, 'b'), _note(3, 'c')],
     );
   });
@@ -57,7 +72,7 @@ void main() {
       store.insertAll([_note(2, 'b'), _note(1, 'duplicate id')]),
       throwsA(isA<DatabaseException>()),
     );
-    expect(await store.loadAll(), [_note(1, 'a')]);
+    expect(await all(), [_note(1, 'a')]);
   });
 
   test('a write on a closed database fails instead of passing silently',

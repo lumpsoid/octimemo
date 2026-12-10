@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:octimemo/models/note.dart';
@@ -43,7 +45,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(
-      await store.loadAll(),
+      store.stored,
       [Note.create(body: 'hello', now: deps.now())],
     );
   });
@@ -59,14 +61,14 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('stored note'), findsNothing);
-    expect(await store.loadAll(), isEmpty);
+    expect(store.stored, isEmpty);
     expect(find.text('Note was deleted'), findsOneWidget);
 
     await tester.tap(find.text('Undo'));
     await tester.pumpAndSettle();
 
     expect(find.text('stored note'), findsOneWidget);
-    expect(await store.loadAll(), hasLength(1));
+    expect(store.stored, hasLength(1));
   });
 
   testWidgets('swipe right puts the note in the input for editing',
@@ -112,5 +114,63 @@ void main() {
     await tester.pump();
 
     expect(find.text('Text field is empty'), findsOneWidget);
+  });
+
+  group('more notes than the newest page', () {
+    final many = [
+      for (var i = 1; i <= OverviewController.newestPageSize + 1; i++)
+        Note(id: i, body: 'note $i', dateCreated: i, dateModified: i),
+    ];
+
+    /// Types a search no note matches, so the list shows only the older
+    /// notes row, without scrolling past the newest page. Pumps for a
+    /// while instead of settling: the row's spinner never settles.
+    Future<void> searchForNothing(WidgetTester tester) async {
+      await tester.tap(find.byIcon(Icons.search));
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+      await tester.enterText(find.byType(TextField).last, 'nothing matches');
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+    }
+
+    testWidgets('says older notes are loading, not that none match',
+        (tester) async {
+      final store = FakeNotesStore(many);
+      final release = Completer<void>();
+      store.holdOlder = release.future;
+      useFakeDeps(notes: store);
+
+      await tester.pumpApp(const NotesOverviewScreen());
+      // The row's spinner never settles; pump instead.
+      await tester.pump();
+      await tester.pump();
+      expect(find.text('note ${many.length}'), findsOneWidget);
+      await searchForNothing(tester);
+      expect(find.text('Loading older notes…'), findsOneWidget);
+      expect(find.text('No notes'), findsNothing);
+
+      release.complete();
+      await tester.pumpAndSettle();
+      expect(find.text('Loading older notes…'), findsNothing);
+      expect(find.text('No notes'), findsOneWidget);
+    });
+
+    testWidgets('offers a retry when older notes fail to load', (tester) async {
+      final store = FakeNotesStore(many)..failOlder = true;
+      useFakeDeps(notes: store);
+
+      await tester.pumpApp(const NotesOverviewScreen());
+      await tester.pumpAndSettle();
+      await searchForNothing(tester);
+      const failed = "Couldn't load older notes. Tap to retry.";
+      expect(find.text(failed), findsOneWidget);
+
+      store.failOlder = false;
+      await tester.tap(find.text(failed));
+      await tester.pumpAndSettle();
+      expect(find.text(failed), findsNothing);
+      expect(find.text('No notes'), findsOneWidget);
+    });
   });
 }

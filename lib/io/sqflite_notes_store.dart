@@ -38,8 +38,19 @@ final class SqfliteNotesStore implements NotesStore {
     ''');
 
   @override
-  Future<List<Note>> loadAll() async {
-    final rows = await _db.query(_table, orderBy: 'id');
+  Future<List<Note>> loadNewest(int count) async {
+    final rows = await _db.query(_table, orderBy: 'id DESC', limit: count);
+    return rows.reversed.map(Note.fromDb).toList();
+  }
+
+  @override
+  Future<List<Note>> loadOlderThan(int id) async {
+    final rows = await _db.query(
+      _table,
+      where: 'id < ?',
+      whereArgs: [id],
+      orderBy: 'id',
+    );
     return rows.map(Note.fromDb).toList();
   }
 
