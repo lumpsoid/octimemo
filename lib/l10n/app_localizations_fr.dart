@@ -217,4 +217,25 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get settingsEnterSendsSubtitle =>
       'Désactivé, Entrée commence une nouvelle ligne';
+
+  @override
+  String get settingsTextSizeTitle => 'Taille du texte';
+
+  @override
+  String get settingsTextSizeSmall => 'Petite';
+
+  @override
+  String get settingsTextSizeNormal => 'Par défaut';
+
+  @override
+  String get settingsTextSizeLarge => 'Grande';
+
+  @override
+  String get settingsTextSizeLargest => 'Très grande';
+
+  @override
+  String get settingsCompactListTitle => 'Liste compacte';
+
+  @override
+  String get settingsCompactListSubtitle => 'Moins d\'espace entre les notes';
 }

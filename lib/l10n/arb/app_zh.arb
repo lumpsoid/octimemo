@@ -63,5 +63,12 @@
     "deleteNoteQuestion": "删除这条笔记？",
     "deleteNoteButton": "删除",
     "settingsEnterSendsTitle": "按回车键保存笔记",
-    "settingsEnterSendsSubtitle": "关闭时，回车键换行"
+    "settingsEnterSendsSubtitle": "关闭时，回车键换行",
+    "settingsTextSizeTitle": "文字大小",
+    "settingsTextSizeSmall": "小",
+    "settingsTextSizeNormal": "默认",
+    "settingsTextSizeLarge": "大",
+    "settingsTextSizeLargest": "特大",
+    "settingsCompactListTitle": "紧凑列表",
+    "settingsCompactListSubtitle": "减小笔记间距"
 }

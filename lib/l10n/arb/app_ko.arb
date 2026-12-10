@@ -63,5 +63,12 @@
     "deleteNoteQuestion": "이 메모를 삭제할까요?",
     "deleteNoteButton": "삭제",
     "settingsEnterSendsTitle": "Enter 키로 메모 저장",
-    "settingsEnterSendsSubtitle": "끄면 Enter 키로 줄을 바꿉니다"
+    "settingsEnterSendsSubtitle": "끄면 Enter 키로 줄을 바꿉니다",
+    "settingsTextSizeTitle": "글자 크기",
+    "settingsTextSizeSmall": "작게",
+    "settingsTextSizeNormal": "기본",
+    "settingsTextSizeLarge": "크게",
+    "settingsTextSizeLargest": "아주 크게",
+    "settingsCompactListTitle": "좁게 보기",
+    "settingsCompactListSubtitle": "메모 사이 간격을 줄입니다"
 }

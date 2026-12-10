@@ -212,4 +212,25 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get settingsEnterSendsSubtitle =>
       'เมื่อปิด ปุ่ม Enter จะขึ้นบรรทัดใหม่';
+
+  @override
+  String get settingsTextSizeTitle => 'ขนาดตัวอักษร';
+
+  @override
+  String get settingsTextSizeSmall => 'เล็ก';
+
+  @override
+  String get settingsTextSizeNormal => 'ค่าเริ่มต้น';
+
+  @override
+  String get settingsTextSizeLarge => 'ใหญ่';
+
+  @override
+  String get settingsTextSizeLargest => 'ใหญ่ที่สุด';
+
+  @override
+  String get settingsCompactListTitle => 'รายการแบบกะทัดรัด';
+
+  @override
+  String get settingsCompactListSubtitle => 'ลดระยะห่างระหว่างบันทึก';
 }

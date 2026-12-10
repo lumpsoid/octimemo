@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:octimemo/common/selected_builder.dart';
 import 'package:octimemo/deps.dart';
@@ -187,11 +188,14 @@ class _NotesOverviewScreenState extends State<NotesOverviewScreen> {
         Expanded(
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 6),
-            child: NotesList(
-              controller: controller,
+            child: _SizedText(
               settings: widget.settings.state,
-              now: _now,
-              report: _report,
+              child: NotesList(
+                controller: controller,
+                settings: widget.settings.state,
+                now: _now,
+                report: _report,
+              ),
             ),
           ),
         ),
@@ -206,10 +210,13 @@ class _NotesOverviewScreenState extends State<NotesOverviewScreen> {
             ),
           ),
         ),
-        GlobalInputField(
-          controller: controller,
+        _SizedText(
           settings: widget.settings.state,
-          report: _report,
+          child: GlobalInputField(
+            controller: controller,
+            settings: widget.settings.state,
+            report: _report,
+          ),
         ),
         DecoratedBox(
           decoration: BoxDecoration(
@@ -226,6 +233,30 @@ class _NotesOverviewScreenState extends State<NotesOverviewScreen> {
           ),
         ),
       ],
+    );
+  }
+}
+
+/// Scales the text in [child] by the text size setting, on top of the
+/// phone's own.
+class _SizedText extends StatelessWidget {
+  const _SizedText({required this.settings, required this.child});
+
+  final ValueListenable<Settings> settings;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return SelectedBuilder<Settings, TextSize>(
+      valueListenable: settings,
+      selector: (settings) => settings.textSize,
+      builder: (context, size, child) => MediaQuery(
+        data: MediaQuery.of(context).copyWith(
+          textScaler: size.scale(MediaQuery.textScalerOf(context)),
+        ),
+        child: child!,
+      ),
+      child: child,
     );
   }
 }

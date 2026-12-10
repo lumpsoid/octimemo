@@ -63,5 +63,12 @@
     "deleteNoteQuestion": "Diese Notiz löschen?",
     "deleteNoteButton": "Löschen",
     "settingsEnterSendsTitle": "Eingabetaste speichert die Notiz",
-    "settingsEnterSendsSubtitle": "Wenn aus, beginnt die Eingabetaste eine neue Zeile"
+    "settingsEnterSendsSubtitle": "Wenn aus, beginnt die Eingabetaste eine neue Zeile",
+    "settingsTextSizeTitle": "Textgröße",
+    "settingsTextSizeSmall": "Klein",
+    "settingsTextSizeNormal": "Standard",
+    "settingsTextSizeLarge": "Groß",
+    "settingsTextSizeLargest": "Sehr groß",
+    "settingsCompactListTitle": "Kompakte Liste",
+    "settingsCompactListSubtitle": "Weniger Abstand zwischen Notizen"
 }

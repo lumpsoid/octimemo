@@ -99,7 +99,7 @@ class _NoteCardState extends State<NoteCard> {
   Widget build(BuildContext context) {
     final note = widget.note;
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 10),
+      padding: EdgeInsets.symmetric(vertical: widget.settings.noteSpacing),
       child: Listener(
         onPointerDown: _onPointerDown,
         onPointerUp: _onPointerEnd,

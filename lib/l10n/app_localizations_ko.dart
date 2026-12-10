@@ -206,4 +206,25 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get settingsEnterSendsSubtitle => '끄면 Enter 키로 줄을 바꿉니다';
+
+  @override
+  String get settingsTextSizeTitle => '글자 크기';
+
+  @override
+  String get settingsTextSizeSmall => '작게';
+
+  @override
+  String get settingsTextSizeNormal => '기본';
+
+  @override
+  String get settingsTextSizeLarge => '크게';
+
+  @override
+  String get settingsTextSizeLargest => '아주 크게';
+
+  @override
+  String get settingsCompactListTitle => '좁게 보기';
+
+  @override
+  String get settingsCompactListSubtitle => '메모 사이 간격을 줄입니다';
 }

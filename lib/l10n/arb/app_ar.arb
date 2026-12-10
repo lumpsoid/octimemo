@@ -63,5 +63,12 @@
     "deleteNoteQuestion": "هل تريد حذف هذه الملاحظة؟",
     "deleteNoteButton": "حذف",
     "settingsEnterSendsTitle": "مفتاح الإدخال يحفظ الملاحظة",
-    "settingsEnterSendsSubtitle": "عند الإيقاف، يبدأ مفتاح الإدخال سطرًا جديدًا"
+    "settingsEnterSendsSubtitle": "عند الإيقاف، يبدأ مفتاح الإدخال سطرًا جديدًا",
+    "settingsTextSizeTitle": "حجم النص",
+    "settingsTextSizeSmall": "صغير",
+    "settingsTextSizeNormal": "افتراضي",
+    "settingsTextSizeLarge": "كبير",
+    "settingsTextSizeLargest": "الأكبر",
+    "settingsCompactListTitle": "قائمة مضغوطة",
+    "settingsCompactListSubtitle": "مسافة أقل بين الملاحظات"
 }

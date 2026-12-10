@@ -63,5 +63,12 @@
     "deleteNoteQuestion": "Обрисати ову белешку?",
     "deleteNoteButton": "Обриши",
     "settingsEnterSendsTitle": "Тастер Enter чува белешку",
-    "settingsEnterSendsSubtitle": "Када је искључено, Enter почиње нови ред"
+    "settingsEnterSendsSubtitle": "Када је искључено, Enter почиње нови ред",
+    "settingsTextSizeTitle": "Величина текста",
+    "settingsTextSizeSmall": "Мала",
+    "settingsTextSizeNormal": "Подразумевана",
+    "settingsTextSizeLarge": "Велика",
+    "settingsTextSizeLargest": "Највећа",
+    "settingsCompactListTitle": "Збијена листа",
+    "settingsCompactListSubtitle": "Мање простора између белешки"
 }

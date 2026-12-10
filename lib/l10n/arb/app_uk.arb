@@ -63,5 +63,12 @@
     "deleteNoteQuestion": "Видалити цю нотатку?",
     "deleteNoteButton": "Видалити",
     "settingsEnterSendsTitle": "Enter зберігає нотатку",
-    "settingsEnterSendsSubtitle": "Якщо вимкнено, Enter починає новий рядок"
+    "settingsEnterSendsSubtitle": "Якщо вимкнено, Enter починає новий рядок",
+    "settingsTextSizeTitle": "Розмір тексту",
+    "settingsTextSizeSmall": "Дрібний",
+    "settingsTextSizeNormal": "Звичайний",
+    "settingsTextSizeLarge": "Великий",
+    "settingsTextSizeLargest": "Найбільший",
+    "settingsCompactListTitle": "Компактний список",
+    "settingsCompactListSubtitle": "Менше місця між нотатками"
 }

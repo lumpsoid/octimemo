@@ -3,6 +3,7 @@ import 'package:flutter/widgets.dart';
 import 'package:octimemo/l10n/app_localizations.dart';
 import 'package:octimemo/settings/models/date_style.dart';
 import 'package:octimemo/settings/models/swipe_layout.dart';
+import 'package:octimemo/settings/models/text_size.dart';
 import 'package:octimemo/settings/models/theme_choice.dart';
 
 /// Everything the user can set, as one immutable value. Each default is
@@ -18,6 +19,8 @@ final class Settings extends Equatable {
     this.swipe = SwipeLayout.editTowardEnd,
     this.confirmDelete = false,
     this.enterSends = false,
+    this.textSize = TextSize.normal,
+    this.compactList = false,
   });
 
   factory Settings.fromStored(Map<String, String> stored) => Settings(
@@ -27,6 +30,8 @@ final class Settings extends Equatable {
         swipe: SwipeLayout.parse(stored[_swipeKey]),
         confirmDelete: stored[_confirmDeleteKey] == _yes,
         enterSends: stored[_enterSendsKey] == _yes,
+        textSize: TextSize.parse(stored[_textSizeKey]),
+        compactList: stored[_compactListKey] == _yes,
       );
 
   static const _themeKey = 'theme';
@@ -35,6 +40,8 @@ final class Settings extends Equatable {
   static const _swipeKey = 'swipe';
   static const _confirmDeleteKey = 'confirm_delete';
   static const _enterSendsKey = 'enter_sends';
+  static const _textSizeKey = 'text_size';
+  static const _compactListKey = 'compact_list';
 
   /// How a true flag is stored; anything else is false.
   static const _yes = 'true';
@@ -70,6 +77,15 @@ final class Settings extends Equatable {
   /// new line.
   final bool enterSends;
 
+  /// How large the notes and the input read.
+  final TextSize textSize;
+
+  /// Whether the notes sit closer together, to fit more on screen.
+  final bool compactList;
+
+  /// The space above and below each note.
+  double get noteSpacing => compactList ? 3 : 10;
+
   Map<String, String> toStored() => {
         _themeKey: theme.name,
         _languageKey: language?.languageCode ?? _systemLanguage,
@@ -77,6 +93,8 @@ final class Settings extends Equatable {
         _swipeKey: swipe.name,
         _confirmDeleteKey: '$confirmDelete',
         _enterSendsKey: '$enterSends',
+        _textSizeKey: textSize.name,
+        _compactListKey: '$compactList',
       };
 
   Settings withTheme(ThemeChoice theme) => _copy(theme: theme);
@@ -99,6 +117,11 @@ final class Settings extends Equatable {
 
   Settings withEnterSends({required bool sends}) => _copy(enterSends: sends);
 
+  Settings withTextSize(TextSize textSize) => _copy(textSize: textSize);
+
+  Settings withCompactList({required bool compact}) =>
+      _copy(compactList: compact);
+
   /// This with the given fields replaced; [language] is a function so it
   /// can be replaced by null.
   Settings _copy({
@@ -108,6 +131,8 @@ final class Settings extends Equatable {
     SwipeLayout? swipe,
     bool? confirmDelete,
     bool? enterSends,
+    TextSize? textSize,
+    bool? compactList,
   }) =>
       Settings(
         theme: theme ?? this.theme,
@@ -116,9 +141,19 @@ final class Settings extends Equatable {
         swipe: swipe ?? this.swipe,
         confirmDelete: confirmDelete ?? this.confirmDelete,
         enterSends: enterSends ?? this.enterSends,
+        textSize: textSize ?? this.textSize,
+        compactList: compactList ?? this.compactList,
       );
 
   @override
-  List<Object?> get props =>
-      [theme, language, dateStyle, swipe, confirmDelete, enterSends];
+  List<Object?> get props => [
+        theme,
+        language,
+        dateStyle,
+        swipe,
+        confirmDelete,
+        enterSends,
+        textSize,
+        compactList,
+      ];
 }

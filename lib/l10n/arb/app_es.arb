@@ -63,5 +63,12 @@
     "deleteNoteQuestion": "¿Eliminar esta nota?",
     "deleteNoteButton": "Eliminar",
     "settingsEnterSendsTitle": "La tecla Intro guarda la nota",
-    "settingsEnterSendsSubtitle": "Si está desactivado, Intro empieza una línea nueva"
+    "settingsEnterSendsSubtitle": "Si está desactivado, Intro empieza una línea nueva",
+    "settingsTextSizeTitle": "Tamaño del texto",
+    "settingsTextSizeSmall": "Pequeño",
+    "settingsTextSizeNormal": "Predeterminado",
+    "settingsTextSizeLarge": "Grande",
+    "settingsTextSizeLargest": "Muy grande",
+    "settingsCompactListTitle": "Lista compacta",
+    "settingsCompactListSubtitle": "Menos espacio entre notas"
 }

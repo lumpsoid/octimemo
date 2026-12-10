@@ -114,5 +114,12 @@
     "deleteNoteQuestion": "Delete this note?",
     "deleteNoteButton": "Delete",
     "settingsEnterSendsTitle": "Enter key saves the note",
-    "settingsEnterSendsSubtitle": "When off, Enter starts a new line"
+    "settingsEnterSendsSubtitle": "When off, Enter starts a new line",
+    "settingsTextSizeTitle": "Text size",
+    "settingsTextSizeSmall": "Small",
+    "settingsTextSizeNormal": "Default",
+    "settingsTextSizeLarge": "Large",
+    "settingsTextSizeLargest": "Largest",
+    "settingsCompactListTitle": "Compact list",
+    "settingsCompactListSubtitle": "Less space between notes"
 }

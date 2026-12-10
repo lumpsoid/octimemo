@@ -63,5 +63,12 @@
     "deleteNoteQuestion": "Deze notitie verwijderen?",
     "deleteNoteButton": "Verwijderen",
     "settingsEnterSendsTitle": "Enter-toets slaat de notitie op",
-    "settingsEnterSendsSubtitle": "Uit: Enter begint een nieuwe regel"
+    "settingsEnterSendsSubtitle": "Uit: Enter begint een nieuwe regel",
+    "settingsTextSizeTitle": "Tekstgrootte",
+    "settingsTextSizeSmall": "Klein",
+    "settingsTextSizeNormal": "Standaard",
+    "settingsTextSizeLarge": "Groot",
+    "settingsTextSizeLargest": "Zeer groot",
+    "settingsCompactListTitle": "Compacte lijst",
+    "settingsCompactListSubtitle": "Minder ruimte tussen notities"
 }

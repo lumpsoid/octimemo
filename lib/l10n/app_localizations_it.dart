@@ -215,4 +215,25 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get settingsEnterSendsSubtitle => 'Se disattivato, Invio va a capo';
+
+  @override
+  String get settingsTextSizeTitle => 'Dimensione del testo';
+
+  @override
+  String get settingsTextSizeSmall => 'Piccola';
+
+  @override
+  String get settingsTextSizeNormal => 'Predefinita';
+
+  @override
+  String get settingsTextSizeLarge => 'Grande';
+
+  @override
+  String get settingsTextSizeLargest => 'Molto grande';
+
+  @override
+  String get settingsCompactListTitle => 'Elenco compatto';
+
+  @override
+  String get settingsCompactListSubtitle => 'Meno spazio tra le note';
 }

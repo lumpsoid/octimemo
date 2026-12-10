@@ -213,4 +213,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsEnterSendsSubtitle => 'When off, Enter starts a new line';
+
+  @override
+  String get settingsTextSizeTitle => 'Text size';
+
+  @override
+  String get settingsTextSizeSmall => 'Small';
+
+  @override
+  String get settingsTextSizeNormal => 'Default';
+
+  @override
+  String get settingsTextSizeLarge => 'Large';
+
+  @override
+  String get settingsTextSizeLargest => 'Largest';
+
+  @override
+  String get settingsCompactListTitle => 'Compact list';
+
+  @override
+  String get settingsCompactListSubtitle => 'Less space between notes';
 }

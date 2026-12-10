@@ -63,5 +63,12 @@
     "deleteNoteQuestion": "Eliminare questa nota?",
     "deleteNoteButton": "Elimina",
     "settingsEnterSendsTitle": "Il tasto Invio salva la nota",
-    "settingsEnterSendsSubtitle": "Se disattivato, Invio va a capo"
+    "settingsEnterSendsSubtitle": "Se disattivato, Invio va a capo",
+    "settingsTextSizeTitle": "Dimensione del testo",
+    "settingsTextSizeSmall": "Piccola",
+    "settingsTextSizeNormal": "Predefinita",
+    "settingsTextSizeLarge": "Grande",
+    "settingsTextSizeLargest": "Molto grande",
+    "settingsCompactListTitle": "Elenco compatto",
+    "settingsCompactListSubtitle": "Meno spazio tra le note"
 }

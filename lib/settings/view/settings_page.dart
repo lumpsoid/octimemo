@@ -79,6 +79,30 @@ class SettingsPage extends StatelessWidget {
               onChanged: (language) =>
                   _change(context, (s) => s.withLanguage(language)),
             ),
+            ChoiceTile<TextSize>(
+              icon: Icons.format_size,
+              title: l10n.settingsTextSizeTitle,
+              current: current.textSize,
+              values: TextSize.values,
+              label: (size) => switch (size) {
+                TextSize.small => l10n.settingsTextSizeSmall,
+                TextSize.normal => l10n.settingsTextSizeNormal,
+                TextSize.large => l10n.settingsTextSizeLarge,
+                TextSize.largest => l10n.settingsTextSizeLargest,
+              },
+              onChanged: (size) =>
+                  _change(context, (s) => s.withTextSize(size)),
+            ),
+            SwitchListTile(
+              secondary: const Icon(Icons.density_small),
+              title: Text(l10n.settingsCompactListTitle),
+              subtitle: Text(l10n.settingsCompactListSubtitle),
+              value: current.compactList,
+              onChanged: (compact) => _change(
+                context,
+                (s) => s.withCompactList(compact: compact),
+              ),
+            ),
             _SectionHeader(l10n.settingsNotesSection),
             ChoiceTile<DateStyle>(
               icon: Icons.schedule,

@@ -214,4 +214,25 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get settingsEnterSendsSubtitle =>
       'عند الإيقاف، يبدأ مفتاح الإدخال سطرًا جديدًا';
+
+  @override
+  String get settingsTextSizeTitle => 'حجم النص';
+
+  @override
+  String get settingsTextSizeSmall => 'صغير';
+
+  @override
+  String get settingsTextSizeNormal => 'افتراضي';
+
+  @override
+  String get settingsTextSizeLarge => 'كبير';
+
+  @override
+  String get settingsTextSizeLargest => 'الأكبر';
+
+  @override
+  String get settingsCompactListTitle => 'قائمة مضغوطة';
+
+  @override
+  String get settingsCompactListSubtitle => 'مسافة أقل بين الملاحظات';
 }

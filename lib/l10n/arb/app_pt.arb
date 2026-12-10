@@ -63,5 +63,12 @@
     "deleteNoteQuestion": "Excluir esta nota?",
     "deleteNoteButton": "Excluir",
     "settingsEnterSendsTitle": "A tecla Enter salva a nota",
-    "settingsEnterSendsSubtitle": "Desativado, Enter começa uma nova linha"
+    "settingsEnterSendsSubtitle": "Desativado, Enter começa uma nova linha",
+    "settingsTextSizeTitle": "Tamanho do texto",
+    "settingsTextSizeSmall": "Pequeno",
+    "settingsTextSizeNormal": "Padrão",
+    "settingsTextSizeLarge": "Grande",
+    "settingsTextSizeLargest": "Muito grande",
+    "settingsCompactListTitle": "Lista compacta",
+    "settingsCompactListSubtitle": "Menos espaço entre as notas"
 }

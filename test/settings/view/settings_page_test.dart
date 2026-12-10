@@ -10,6 +10,11 @@ void main() {
   late SettingsController controller;
 
   Future<void> pumpPage(WidgetTester tester, [Settings? initial]) async {
+    // Tall enough to show every setting without scrolling.
+    tester.view
+      ..physicalSize = const Size(800, 2000)
+      ..devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
     store = FakeSettingsStore();
     controller = SettingsController(
       store: store,
@@ -83,11 +88,23 @@ void main() {
   testWidgets('the Enter key switch', (tester) async {
     await pumpPage(tester);
 
-    await tester.scrollUntilVisible(find.text('Enter key saves the note'), 100);
     await tester.tap(find.text('Enter key saves the note'));
     await tester.pumpAndSettle();
 
     expect(controller.state.value.enterSends, isTrue);
     expect(store.stored['enter_sends'], 'true');
+  });
+
+  testWidgets('text size and the compact list', (tester) async {
+    await pumpPage(tester);
+
+    await pick(tester, 'Text size', 'Large');
+    await tester.tap(find.text('Compact list'));
+    await tester.pumpAndSettle();
+
+    expect(
+      controller.state.value,
+      const Settings(textSize: TextSize.large, compactList: true),
+    );
   });
 }

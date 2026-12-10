@@ -63,5 +63,12 @@
     "deleteNoteQuestion": "ลบบันทึกนี้หรือไม่",
     "deleteNoteButton": "ลบ",
     "settingsEnterSendsTitle": "ปุ่ม Enter บันทึกโน้ต",
-    "settingsEnterSendsSubtitle": "เมื่อปิด ปุ่ม Enter จะขึ้นบรรทัดใหม่"
+    "settingsEnterSendsSubtitle": "เมื่อปิด ปุ่ม Enter จะขึ้นบรรทัดใหม่",
+    "settingsTextSizeTitle": "ขนาดตัวอักษร",
+    "settingsTextSizeSmall": "เล็ก",
+    "settingsTextSizeNormal": "ค่าเริ่มต้น",
+    "settingsTextSizeLarge": "ใหญ่",
+    "settingsTextSizeLargest": "ใหญ่ที่สุด",
+    "settingsCompactListTitle": "รายการแบบกะทัดรัด",
+    "settingsCompactListSubtitle": "ลดระยะห่างระหว่างบันทึก"
 }

@@ -217,4 +217,25 @@ class AppLocalizationsSr extends AppLocalizations {
   @override
   String get settingsEnterSendsSubtitle =>
       'Када је искључено, Enter почиње нови ред';
+
+  @override
+  String get settingsTextSizeTitle => 'Величина текста';
+
+  @override
+  String get settingsTextSizeSmall => 'Мала';
+
+  @override
+  String get settingsTextSizeNormal => 'Подразумевана';
+
+  @override
+  String get settingsTextSizeLarge => 'Велика';
+
+  @override
+  String get settingsTextSizeLargest => 'Највећа';
+
+  @override
+  String get settingsCompactListTitle => 'Збијена листа';
+
+  @override
+  String get settingsCompactListSubtitle => 'Мање простора између белешки';
 }

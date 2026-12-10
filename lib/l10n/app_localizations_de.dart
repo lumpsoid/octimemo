@@ -218,4 +218,25 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get settingsEnterSendsSubtitle =>
       'Wenn aus, beginnt die Eingabetaste eine neue Zeile';
+
+  @override
+  String get settingsTextSizeTitle => 'Textgröße';
+
+  @override
+  String get settingsTextSizeSmall => 'Klein';
+
+  @override
+  String get settingsTextSizeNormal => 'Standard';
+
+  @override
+  String get settingsTextSizeLarge => 'Groß';
+
+  @override
+  String get settingsTextSizeLargest => 'Sehr groß';
+
+  @override
+  String get settingsCompactListTitle => 'Kompakte Liste';
+
+  @override
+  String get settingsCompactListSubtitle => 'Weniger Abstand zwischen Notizen';
 }

@@ -207,4 +207,25 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get settingsEnterSendsSubtitle => 'オフのときは Enter で改行します';
+
+  @override
+  String get settingsTextSizeTitle => '文字サイズ';
+
+  @override
+  String get settingsTextSizeSmall => '小';
+
+  @override
+  String get settingsTextSizeNormal => '標準';
+
+  @override
+  String get settingsTextSizeLarge => '大';
+
+  @override
+  String get settingsTextSizeLargest => '特大';
+
+  @override
+  String get settingsCompactListTitle => 'コンパクト表示';
+
+  @override
+  String get settingsCompactListSubtitle => 'メモの間隔を狭くします';
 }

@@ -63,5 +63,12 @@
     "deleteNoteQuestion": "Supprimer cette note ?",
     "deleteNoteButton": "Supprimer",
     "settingsEnterSendsTitle": "La touche Entrée enregistre la note",
-    "settingsEnterSendsSubtitle": "Désactivé, Entrée commence une nouvelle ligne"
+    "settingsEnterSendsSubtitle": "Désactivé, Entrée commence une nouvelle ligne",
+    "settingsTextSizeTitle": "Taille du texte",
+    "settingsTextSizeSmall": "Petite",
+    "settingsTextSizeNormal": "Par défaut",
+    "settingsTextSizeLarge": "Grande",
+    "settingsTextSizeLargest": "Très grande",
+    "settingsCompactListTitle": "Liste compacte",
+    "settingsCompactListSubtitle": "Moins d'espace entre les notes"
 }

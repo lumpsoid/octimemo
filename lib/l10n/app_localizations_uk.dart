@@ -217,4 +217,25 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get settingsEnterSendsSubtitle =>
       'Якщо вимкнено, Enter починає новий рядок';
+
+  @override
+  String get settingsTextSizeTitle => 'Розмір тексту';
+
+  @override
+  String get settingsTextSizeSmall => 'Дрібний';
+
+  @override
+  String get settingsTextSizeNormal => 'Звичайний';
+
+  @override
+  String get settingsTextSizeLarge => 'Великий';
+
+  @override
+  String get settingsTextSizeLargest => 'Найбільший';
+
+  @override
+  String get settingsCompactListTitle => 'Компактний список';
+
+  @override
+  String get settingsCompactListSubtitle => 'Менше місця між нотатками';
 }

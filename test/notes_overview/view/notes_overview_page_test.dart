@@ -380,4 +380,33 @@ void main() {
     expect(field.textInputAction, TextInputAction.newline);
     expect(field.keyboardType, TextInputType.multiline);
   });
+
+  testWidgets('text size scales the notes on top of the phone setting',
+      (tester) async {
+    useFakeDeps(notes: FakeNotesStore([note]));
+    tester.platformDispatcher.textScaleFactorTestValue = 2;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+
+    await tester
+        .pumpApp(overviewScreen(const Settings(textSize: TextSize.largest)));
+    await tester.pumpAndSettle();
+
+    final scaler = MediaQuery.textScalerOf(
+      tester.element(find.text('stored note')),
+    );
+    expect(scaler.scale(10), closeTo(26, 0.001));
+  });
+
+  testWidgets('a compact list puts the notes closer', (tester) async {
+    useFakeDeps(notes: FakeNotesStore([note]));
+    double height() => tester.getSize(find.byType(NoteCard)).height;
+
+    await tester.pumpApp(overviewScreen());
+    await tester.pumpAndSettle();
+    final comfortable = height();
+    await tester.pumpApp(overviewScreen(const Settings(compactList: true)));
+    await tester.pumpAndSettle();
+
+    expect(height(), comfortable - 14);
+  });
 }

@@ -507,6 +507,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'When off, Enter starts a new line'**
   String get settingsEnterSendsSubtitle;
+
+  /// No description provided for @settingsTextSizeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Text size'**
+  String get settingsTextSizeTitle;
+
+  /// No description provided for @settingsTextSizeSmall.
+  ///
+  /// In en, this message translates to:
+  /// **'Small'**
+  String get settingsTextSizeSmall;
+
+  /// No description provided for @settingsTextSizeNormal.
+  ///
+  /// In en, this message translates to:
+  /// **'Default'**
+  String get settingsTextSizeNormal;
+
+  /// No description provided for @settingsTextSizeLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'Large'**
+  String get settingsTextSizeLarge;
+
+  /// No description provided for @settingsTextSizeLargest.
+  ///
+  /// In en, this message translates to:
+  /// **'Largest'**
+  String get settingsTextSizeLargest;
+
+  /// No description provided for @settingsCompactListTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Compact list'**
+  String get settingsCompactListTitle;
+
+  /// No description provided for @settingsCompactListSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Less space between notes'**
+  String get settingsCompactListSubtitle;
 }
 
 class _AppLocalizationsDelegate

@@ -205,4 +205,25 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get settingsEnterSendsSubtitle => '关闭时，回车键换行';
+
+  @override
+  String get settingsTextSizeTitle => '文字大小';
+
+  @override
+  String get settingsTextSizeSmall => '小';
+
+  @override
+  String get settingsTextSizeNormal => '默认';
+
+  @override
+  String get settingsTextSizeLarge => '大';
+
+  @override
+  String get settingsTextSizeLargest => '特大';
+
+  @override
+  String get settingsCompactListTitle => '紧凑列表';
+
+  @override
+  String get settingsCompactListSubtitle => '减小笔记间距';
 }

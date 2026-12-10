@@ -63,5 +63,12 @@
     "deleteNoteQuestion": "Удалить эту заметку?",
     "deleteNoteButton": "Удалить",
     "settingsEnterSendsTitle": "Enter сохраняет заметку",
-    "settingsEnterSendsSubtitle": "Если выключено, Enter начинает новую строку"
+    "settingsEnterSendsSubtitle": "Если выключено, Enter начинает новую строку",
+    "settingsTextSizeTitle": "Размер текста",
+    "settingsTextSizeSmall": "Мелкий",
+    "settingsTextSizeNormal": "Обычный",
+    "settingsTextSizeLarge": "Крупный",
+    "settingsTextSizeLargest": "Самый крупный",
+    "settingsCompactListTitle": "Компактный список",
+    "settingsCompactListSubtitle": "Меньше места между заметками"
 }

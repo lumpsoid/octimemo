@@ -15,6 +15,8 @@ void main() {
       swipe: SwipeLayout.editTowardStart,
       confirmDelete: true,
       enterSends: true,
+      textSize: TextSize.large,
+      compactList: true,
     );
     expect(Settings.fromStored(settings.toStored()), settings);
   });
@@ -60,5 +62,11 @@ void main() {
     }
     expect(SwipeLayout.editTowardEnd.edit, DismissDirection.startToEnd);
     expect(SwipeLayout.editTowardStart.edit, DismissDirection.endToStart);
+  });
+
+  test('the default text size leaves the phone scaling alone', () {
+    const system = TextScaler.linear(1.5);
+    expect(TextSize.normal.scale(system), same(system));
+    expect(TextSize.small.scale(system).scale(10), closeTo(13.5, 0.001));
   });
 }

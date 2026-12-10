@@ -216,4 +216,25 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get settingsEnterSendsSubtitle => 'Uit: Enter begint een nieuwe regel';
+
+  @override
+  String get settingsTextSizeTitle => 'Tekstgrootte';
+
+  @override
+  String get settingsTextSizeSmall => 'Klein';
+
+  @override
+  String get settingsTextSizeNormal => 'Standaard';
+
+  @override
+  String get settingsTextSizeLarge => 'Groot';
+
+  @override
+  String get settingsTextSizeLargest => 'Zeer groot';
+
+  @override
+  String get settingsCompactListTitle => 'Compacte lijst';
+
+  @override
+  String get settingsCompactListSubtitle => 'Minder ruimte tussen notities';
 }

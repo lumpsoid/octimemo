@@ -216,4 +216,25 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get settingsEnterSendsSubtitle =>
       'Если выключено, Enter начинает новую строку';
+
+  @override
+  String get settingsTextSizeTitle => 'Размер текста';
+
+  @override
+  String get settingsTextSizeSmall => 'Мелкий';
+
+  @override
+  String get settingsTextSizeNormal => 'Обычный';
+
+  @override
+  String get settingsTextSizeLarge => 'Крупный';
+
+  @override
+  String get settingsTextSizeLargest => 'Самый крупный';
+
+  @override
+  String get settingsCompactListTitle => 'Компактный список';
+
+  @override
+  String get settingsCompactListSubtitle => 'Меньше места между заметками';
 }
