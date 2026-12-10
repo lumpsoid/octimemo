@@ -8,9 +8,11 @@ on:
   push:
     branches:
       - master
+      - "release/**"
   pull_request:
     branches:
       - master
+      - "release/**"
 
 jobs:
   semantic-pull-request:
