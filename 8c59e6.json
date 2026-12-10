@@ -2,7 +2,7 @@
   "_meta": {
     "deleted": null,
     "fields": {
-      "body": "2026-12-10T11:39:11.088392+00:00",
+      "body": "2026-12-10T12:13:13.351983+00:00",
       "status": "2026-12-10T11:39:11.088392+00:00",
       "title": "2026-12-10T11:39:11.088392+00:00"
     },
@@ -14,7 +14,7 @@
     },
     "v": 2
   },
-  "body": "DateFilter.apply (note_filter.dart) builds a local DateTime for every note via getDateCreated() and compares year/month/day. Compute the day's [start, end) in microseconds once when the filter is created and compare note.dateCreated ints. It was the slowest filter in the desktop benchmark (about 2.6x the query filter). Also lowercase the query once in QueryFilter instead of once per note. Decide with the on-device numbers from integration_test/notes_perf_test.dart.",
+  "body": "DateFilter.apply (note_filter.dart) builds a local DateTime for every note via getDateCreated() and compares year/month/day. Compute the day's [start, end) in microseconds once when the filter is created and compare note.dateCreated ints. It was the slowest filter in the desktop benchmark (about 2.6x the query filter). Also lowercase the query once in QueryFilter instead of once per note. Decide with the on-device numbers from integration_test/notes_perf_test.dart.\n\nMeasured 2026-12-10, OnePlus 6, profile (median ms, 3650 / 7300 / 30000): date filter 2.3 / 4.6 / 19.5; query filter 10.5 / 21.6 / 96. The query filter (toLowerCase on every body, every pass) is ~5x the date filter: lowercasing the query once is not enough; consider caching lowercased bodies.",
   "created": "2026-12-10T11:39:11.088392+00:00",
   "id": "8c59e6",
   "status": "open",
@@ -22,5 +22,5 @@
     "perf"
   ],
   "title": "perf: make the date filter an integer range check",
-  "updated": "2026-12-10T11:39:11.088392+00:00"
+  "updated": "2026-12-10T12:13:13.351983+00:00"
 }
