@@ -47,4 +47,70 @@ void main() {
       [Note.create(body: 'hello', now: deps.now())],
     );
   });
+
+  testWidgets('swipe left deletes at once and undo brings it back',
+      (tester) async {
+    final store = FakeNotesStore([note]);
+    useFakeDeps(notes: store);
+
+    await tester.pumpApp(const NotesOverviewScreen());
+    await tester.pumpAndSettle();
+    await tester.drag(find.text('stored note'), const Offset(-500, 0));
+    await tester.pumpAndSettle();
+
+    expect(find.text('stored note'), findsNothing);
+    expect(await store.loadAll(), isEmpty);
+    expect(find.text('Note was deleted'), findsOneWidget);
+
+    await tester.tap(find.text('Undo'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('stored note'), findsOneWidget);
+    expect(await store.loadAll(), hasLength(1));
+  });
+
+  testWidgets('swipe right puts the note in the input for editing',
+      (tester) async {
+    useFakeDeps(notes: FakeNotesStore([note]));
+
+    await tester.pumpApp(const NotesOverviewScreen());
+    await tester.pumpAndSettle();
+    await tester.drag(find.text('stored note'), const Offset(500, 0));
+    await tester.pumpAndSettle();
+
+    final field = tester.widget<TextField>(find.byType(TextField).first);
+    expect(field.controller!.text, 'stored note');
+    expect(find.byIcon(Icons.cancel_outlined), findsOneWidget);
+  });
+
+  testWidgets('a search shows the matching notes, not the first ones',
+      (tester) async {
+    useFakeDeps(
+      notes: FakeNotesStore([
+        const Note(id: 1, body: 'apple', dateCreated: 1, dateModified: 1),
+        const Note(id: 2, body: 'banana', dateCreated: 2, dateModified: 2),
+      ]),
+    );
+
+    await tester.pumpApp(const NotesOverviewScreen());
+    await tester.pumpAndSettle();
+    await tester.tap(find.byIcon(Icons.search));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField).last, 'apple');
+    await tester.pumpAndSettle();
+
+    expect(find.text('banana'), findsNothing);
+    expect(find.text('apple'), findsWidgets);
+  });
+
+  testWidgets('sending an empty input says so', (tester) async {
+    useFakeDeps();
+
+    await tester.pumpApp(const NotesOverviewScreen());
+    await tester.pumpAndSettle();
+    await tester.tap(find.byIcon(Icons.send));
+    await tester.pump();
+
+    expect(find.text('Text field is empty'), findsOneWidget);
+  });
 }

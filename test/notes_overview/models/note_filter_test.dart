@@ -2,6 +2,7 @@ import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:octimemo/models/note.dart';
 import 'package:octimemo/notes_overview/models/note_filter.dart';
+import 'package:octimemo/notes_overview/models/note_filters.dart';
 
 Note _note(int id, String body, DateTime created) => Note(
       id: id,
@@ -41,40 +42,38 @@ void main() {
     });
   });
 
-  group('FilterManager', () {
+  group('NoteFilters', () {
     final notes = [
       _note(1, 'buy milk', morning),
       _note(2, 'buy bread', nextDay),
       _note(3, 'call mom', morning),
     ].lock;
 
-    test('returns all notes when no filter is set', () {
-      expect(FilterManager(const IMap.empty()).applyFilters(notes), notes);
+    test('empty returns all notes', () {
+      expect(const NoteFilters().isEmpty, isTrue);
+      expect(const NoteFilters().apply(notes), notes);
     });
 
-    test('combines filters with AND', () {
-      final manager = FilterManager(const IMap.empty())
-        ..setFilter(const QueryFilter('buy'))
-        ..setFilter(DateFilter(morning));
-      expect(manager.applyFilters(notes).map((n) => n.id), [1]);
+    test('combines query and date with AND', () {
+      final filters = const NoteFilters().withQuery('buy').withDate(morning);
+      expect(filters.apply(notes).map((n) => n.id), [1]);
     });
 
-    test('setting a filter of the same type replaces it', () {
-      final manager = FilterManager(const IMap.empty())
-        ..setFilter(const QueryFilter('milk'))
-        ..setFilter(const QueryFilter('mom'));
-      expect(manager.applyFilters(notes).map((n) => n.id), [3]);
+    test('a new query replaces the old one', () {
+      final filters = const NoteFilters().withQuery('milk').withQuery('mom');
+      expect(filters.apply(notes).map((n) => n.id), [3]);
     });
 
-    test('removeFilter and clearFilters drop filters', () {
-      final manager = FilterManager(const IMap.empty())
-        ..setFilter(const QueryFilter('milk'))
-        ..setFilter(DateFilter(morning))
-        ..removeFilter(QueryFilter);
-      expect(manager.applyFilters(notes).map((n) => n.id), [1, 3]);
+    test('an empty query removes the query filter', () {
+      final filters = const NoteFilters().withQuery('milk').withQuery('');
+      expect(filters, const NoteFilters());
+      expect(filters.isEmpty, isTrue);
+    });
 
-      manager.clearFilters();
-      expect(manager.applyFilters(notes), notes);
+    test('withoutDate keeps the query', () {
+      final filters =
+          const NoteFilters().withQuery('buy').withDate(morning).withoutDate();
+      expect(filters.apply(notes).map((n) => n.id), [1, 2]);
     });
   });
 }

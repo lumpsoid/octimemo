@@ -1,10 +1,15 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:octimemo/common/selected_builder.dart';
 import 'package:octimemo/deps.dart';
 import 'package:octimemo/l10n/l10n.dart';
 import 'package:octimemo/notes_overview/notes_overview.dart';
 import 'package:octimemo/notes_overview/widgets/action_row.dart';
+
+/// Shows an [OverviewOutcome] to the user. Widgets call it with whatever a
+/// controller method returned.
+typedef ReportOutcome = void Function(OverviewOutcome outcome);
 
 class NotesOverviewScreen extends StatefulWidget {
   const NotesOverviewScreen({super.key});
@@ -14,102 +19,79 @@ class NotesOverviewScreen extends StatefulWidget {
 }
 
 class _NotesOverviewScreenState extends State<NotesOverviewScreen> {
-  late final NotesOverviewViewModel viewModel;
-  late StreamSubscription<NotesOverviewEffect?> _effect;
+  late final OverviewController controller;
 
   @override
   void initState() {
     super.initState();
     final deps = Deps.current;
-    viewModel = NotesOverviewViewModel(
-      store: deps.notes,
+    controller = OverviewController(
+      notes: deps.notes,
       copyText: deps.copyText,
       files: deps.files,
       now: deps.now,
     );
-    _effect = viewModel.effect.listen(_processEffect);
-    viewModel.init();
+    unawaited(controller.load());
   }
 
   @override
   void dispose() {
-    _effect.cancel();
-    viewModel.dispose();
+    controller.dispose();
     super.dispose();
   }
 
-  void _processEffect(NotesOverviewEffect? effect) {
+  void _report(OverviewOutcome outcome) {
+    if (!mounted) return;
     final l10n = context.l10n;
-    final textTheme = TextTheme.of(context);
-    final snackbarTextStyle = textTheme.bodyLarge?.copyWith(
-      color: Theme.of(context).colorScheme.onInverseSurface,
-    );
-
-    switch (effect) {
-      case NoteDeletedEffect():
-        ScaffoldMessenger.of(context)
-          ..hideCurrentSnackBar()
-          ..showSnackBar(
-            SnackBar(
-              onVisible: viewModel.clearEffect,
-              action: SnackBarAction(
-                label: l10n.overviewNotificationDeleteUndoButton,
-                onPressed: viewModel.restoreNote,
-              ),
-              content: Text(
-                l10n.overviewNotificationDeleteText,
-                style: snackbarTextStyle,
-              ),
-            ),
-          );
-      case ShowMessageEvent():
-        ScaffoldMessenger.of(context)
-          ..hideCurrentSnackBar()
-          ..showSnackBar(
-            SnackBar(
-              onVisible: viewModel.clearEffect,
-              content: Text(
-                effect.message,
-                style: snackbarTextStyle,
-              ),
-            ),
-          );
-      case CopiedToClipboardEvent():
-        ScaffoldMessenger.of(context)
-          ..hideCurrentSnackBar()
-          ..showSnackBar(
-            SnackBar(
-              onVisible: viewModel.clearEffect,
-              content: Text(
-                l10n.overviewNotificationNoteCopied,
-                style: snackbarTextStyle,
-              ),
-            ),
-          );
-      case EmptyGlobalInputEffect():
-        ScaffoldMessenger.of(context)
-          ..hideCurrentSnackBar()
-          ..showSnackBar(
-            SnackBar(
-              onVisible: viewModel.clearEffect,
-              content: Text(
-                context.l10n.overviewNotificationEmptyText,
-                style: snackbarTextStyle,
-              ),
-            ),
-          );
-      case OpenMenuEffect():
-        _showOptionsBottomSheet(context);
-
-      case ErrorEvent():
-        break;
-
-      default:
-        break;
+    final SnackBarAction? action;
+    final String? message;
+    switch (outcome) {
+      case Done():
+        return;
+      case NoteDeleted():
+        message = l10n.overviewNotificationDeleteText;
+        action = SnackBarAction(
+          label: l10n.overviewNotificationDeleteUndoButton,
+          onPressed: () async => _report(await controller.undoDelete()),
+        );
+      case InputEmpty():
+        message = l10n.overviewNotificationEmptyText;
+        action = null;
+      case NoteCopied():
+        message = l10n.overviewNotificationNoteCopied;
+        action = null;
+      case NotesExported():
+        message = l10n.overviewNotificationExported;
+        action = null;
+      case NotesImported(:final count):
+        message = l10n.overviewNotificationImported(count);
+        action = null;
+      case BackupMalformed():
+        message = l10n.overviewNotificationBackupMalformed;
+        action = null;
+      case BackupUnsupported():
+        message = l10n.overviewNotificationBackupUnsupported;
+        action = null;
+      case ActionFailed():
+        message = l10n.overviewNotificationActionFailed;
+        action = null;
     }
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          action: action,
+          content: Text(
+            message,
+            style: TextTheme.of(context).bodyLarge?.copyWith(
+                  color: ColorScheme.of(context).onInverseSurface,
+                ),
+          ),
+        ),
+      );
   }
 
-  void _showOptionsBottomSheet(BuildContext context) {
+  void _showOptionsBottomSheet() {
     final l10n = context.l10n;
 
     showModalBottomSheet<void>(
@@ -117,7 +99,7 @@ class _NotesOverviewScreenState extends State<NotesOverviewScreen> {
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
       ),
-      builder: (BuildContext context) {
+      builder: (BuildContext sheetContext) {
         return SafeArea(
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -125,17 +107,25 @@ class _NotesOverviewScreenState extends State<NotesOverviewScreen> {
               ListTile(
                 leading: const Icon(Icons.download),
                 title: Text(l10n.overviewImportOptionText),
-                onTap: () {
-                  Navigator.pop(context);
-                  viewModel.importNotes();
+                onTap: () async {
+                  Navigator.pop(sheetContext);
+                  _report(
+                    await controller.import(
+                      dialogTitle: l10n.overviewImportDialogTitle,
+                    ),
+                  );
                 },
               ),
               ListTile(
                 leading: const Icon(Icons.upload),
                 title: Text(l10n.overviewExportOptionText),
-                onTap: () {
-                  Navigator.pop(context);
-                  viewModel.exportNotes();
+                onTap: () async {
+                  Navigator.pop(sheetContext);
+                  _report(
+                    await controller.export(
+                      dialogTitle: l10n.overviewExportDialogTitle,
+                    ),
+                  );
                 },
               ),
             ],
@@ -147,65 +137,74 @@ class _NotesOverviewScreenState extends State<NotesOverviewScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return ValueListenableBuilder<bool>(
-      valueListenable: viewModel.canPop,
+    return SelectedBuilder<OverviewState, bool>(
+      valueListenable: controller.state,
+      selector: (state) => state.canPop,
       builder: (context, canPop, child) {
         return PopScope(
           canPop: canPop,
-          onPopInvokedWithResult: viewModel.onPop,
+          onPopInvokedWithResult: (didPop, _) {
+            if (!didPop) controller.back();
+          },
           child: child!,
         );
       },
       child: Scaffold(
         body: SafeArea(
           bottom: false,
-          child: ValueListenableBuilder<NotesOverviewStatus>(
-            valueListenable: viewModel.status,
-            builder: (context, status, _) {
-              if (status == NotesOverviewStatus.loading) {
-                return const Center(child: CircularProgressIndicator());
-              }
-
-              final width = MediaQuery.sizeOf(context).width * 0.6;
-              return Column(
-                children: [
-                  Expanded(
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 6),
-                      child: NotesList(viewModel: viewModel),
-                    ),
-                  ),
-                  Container(
-                    height: 1,
-                    width: width,
-                    decoration: BoxDecoration(
-                      border: Border(
-                        bottom: BorderSide(
-                          color: ColorScheme.of(context).onSurface.withAlpha(
-                                76,
-                              ),
-                        ),
-                      ),
-                    ),
-                  ),
-                  GlobalInputField(viewModel: viewModel),
-                  DecoratedBox(
-                    decoration: BoxDecoration(
-                      color: ColorScheme.of(context).surfaceContainerLow,
-                    ),
-                    child: SafeArea(
-                      top: false,
-                      left: false,
-                      right: false,
-                      child: ActionRowOrFilter(viewModel: viewModel),
-                    ),
-                  ),
-                ],
-              );
+          child: SelectedBuilder<OverviewState, OverviewStatus>(
+            valueListenable: controller.state,
+            selector: (state) => state.status,
+            builder: (context, status, _) => switch (status) {
+              OverviewStatus.loading =>
+                const Center(child: CircularProgressIndicator()),
+              OverviewStatus.failed =>
+                Center(child: Text(context.l10n.overviewLoadFailedText)),
+              OverviewStatus.ready => _body(context),
             },
           ),
         ),
       ),
+    );
+  }
+
+  Widget _body(BuildContext context) {
+    final width = MediaQuery.sizeOf(context).width * 0.6;
+    return Column(
+      children: [
+        Expanded(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 6),
+            child: NotesList(controller: controller, report: _report),
+          ),
+        ),
+        Container(
+          height: 1,
+          width: width,
+          decoration: BoxDecoration(
+            border: Border(
+              bottom: BorderSide(
+                color: ColorScheme.of(context).onSurface.withAlpha(76),
+              ),
+            ),
+          ),
+        ),
+        GlobalInputField(controller: controller, report: _report),
+        DecoratedBox(
+          decoration: BoxDecoration(
+            color: ColorScheme.of(context).surfaceContainerLow,
+          ),
+          child: SafeArea(
+            top: false,
+            left: false,
+            right: false,
+            child: ActionRowOrFilter(
+              controller: controller,
+              onOpenMenu: _showOptionsBottomSheet,
+            ),
+          ),
+        ),
+      ],
     );
   }
 }

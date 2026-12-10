@@ -1,4 +1,3 @@
-import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter/foundation.dart';
 import 'package:octimemo/models/note.dart';
 
@@ -65,76 +64,4 @@ class QueryFilter implements NoteFilter {
 
   @override
   int get hashCode => query.hashCode;
-}
-
-// Compound filter
-class CompoundFilter implements NoteFilter {
-  const CompoundFilter(this.filters);
-  final List<NoteFilter> filters;
-
-  @override
-  bool apply(Note note) {
-    // All filters must match (AND logic)
-    return filters.every((filter) => filter.apply(note));
-  }
-
-  @override
-  String get id => 'compound_${filters.map((f) => f.id).join('_')}';
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is CompoundFilter &&
-          runtimeType == other.runtimeType &&
-          listEquals(filters, other.filters);
-
-  @override
-  int get hashCode => Object.hashAll(filters);
-}
-
-// Filter manager class
-class FilterManager extends ValueNotifier<IMap<Type, NoteFilter>> {
-  FilterManager(super.value);
-
-  IMap<Type, NoteFilter> get activeFilters => value;
-
-  // Add or replace a filter by its type
-  void setFilter(NoteFilter filter) {
-    value = value.add(filter.runtimeType, filter);
-  }
-
-  // Remove a filter by type
-  void removeFilter(Type filterType) {
-    value = value.remove(filterType);
-  }
-
-  // Check if a filter type exists
-  bool hasFilterType(Type filterType) {
-    return value.containsKey(filterType);
-  }
-
-  // Get a filter by type
-  T? getFilterByType<T extends NoteFilter>() {
-    final filter = value[T];
-    return filter is T ? filter : null;
-  }
-
-  // Apply all active filters to a list of notes
-  IList<Note> applyFilters(IList<Note> notes) {
-    final filters = value.values.toList();
-    if (filters.isEmpty) return notes;
-
-    return notes
-        .where(
-          (note) => filters.every(
-            (filter) => filter.apply(note),
-          ),
-        )
-        .toIList();
-  }
-
-  // Clear all filters
-  void clearFilters() {
-    value = IMap<Type, NoteFilter>();
-  }
 }

@@ -1,20 +1,20 @@
 import 'package:flutter/material.dart';
+import 'package:octimemo/common/selected_builder.dart';
 import 'package:octimemo/notes_overview/notes_overview.dart';
 
 class DatePickerButton extends StatelessWidget {
-  const DatePickerButton({required this.viewModel, super.key});
+  const DatePickerButton({required this.controller, super.key});
 
-  final NotesOverviewViewModel viewModel;
+  final OverviewController controller;
 
   @override
   Widget build(BuildContext context) {
-    return ValueListenableBuilder(
-      valueListenable: viewModel.filters,
-      builder: (context, filters, _) {
-        final dateSelected = filters.containsKey(DateFilter);
-
+    return SelectedBuilder<OverviewState, bool>(
+      valueListenable: controller.state,
+      selector: (state) => state.filters.date != null,
+      builder: (context, dateSelected, _) {
         final onTap = dateSelected
-            ? viewModel.clearDate
+            ? controller.clearDate
             : () async {
                 final dateNow = DateTime.now();
                 final datePicked = await showDatePicker(
@@ -26,7 +26,7 @@ class DatePickerButton extends StatelessWidget {
                 if (datePicked == null) {
                   return;
                 }
-                viewModel.selectDate(datePicked);
+                controller.selectDate(datePicked);
               };
 
         final buttonIcon =

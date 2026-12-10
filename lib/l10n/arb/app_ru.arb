@@ -9,5 +9,13 @@
     "overviewImportOptionText": "Импорт",
     "overviewExportOptionText": "Экспорт",
     "overviewTitleText": "Заметки",
-    "overviewTitleFilteredText": "Отфильтрованные заметки"
+    "overviewTitleFilteredText": "Отфильтрованные заметки",
+    "overviewNotificationExported": "Заметки экспортированы",
+    "overviewNotificationImported": "{count, plural, =0{Нет новых заметок для импорта} one{Импортирована {count} заметка} few{Импортировано {count} заметки} other{Импортировано {count} заметок}}",
+    "overviewNotificationBackupMalformed": "Этот файл не является резервной копией заметок",
+    "overviewNotificationBackupUnsupported": "Эта резервная копия создана более новой версией приложения",
+    "overviewNotificationActionFailed": "Что-то пошло не так. Попробуйте ещё раз.",
+    "overviewLoadFailedText": "Не удалось загрузить заметки",
+    "overviewExportDialogTitle": "Выберите, куда сохранить резервную копию",
+    "overviewImportDialogTitle": "Выберите резервную копию заметок для импорта"
 }

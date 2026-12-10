@@ -1,11 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:octimemo/common/selected_builder.dart';
 import 'package:octimemo/l10n/l10n.dart';
 import 'package:octimemo/notes_overview/notes_overview.dart';
 
 class ActionRowOrFilter extends StatefulWidget {
-  const ActionRowOrFilter({required this.viewModel, super.key});
+  const ActionRowOrFilter({
+    required this.controller,
+    required this.onOpenMenu,
+    super.key,
+  });
 
-  final NotesOverviewViewModel viewModel;
+  final OverviewController controller;
+  final VoidCallback onOpenMenu;
 
   @override
   State<ActionRowOrFilter> createState() => _ActionRowOrFilterState();
@@ -21,12 +27,14 @@ class _ActionRowOrFilterState extends State<ActionRowOrFilter>
   final TextEditingController _searchController = TextEditingController();
   final FocusNode _searchFocusNode = FocusNode();
 
-  NotesOverviewViewModel get viewModel => widget.viewModel;
+  OverviewController get controller => widget.controller;
+  late bool _searchOpen;
 
   @override
   void initState() {
     super.initState();
-    viewModel.isActiveSearch.addListener(_toggleSearch);
+    _searchOpen = controller.state.value.searchOpen;
+    controller.state.addListener(_followSearch);
 
     _animationController = AnimationController(
       vsync: this,
@@ -54,17 +62,21 @@ class _ActionRowOrFilterState extends State<ActionRowOrFilter>
 
   @override
   void dispose() {
-    viewModel.isActiveSearch.removeListener(_toggleSearch);
+    controller.state.removeListener(_followSearch);
     _animationController.dispose();
     _searchController.dispose();
     _searchFocusNode.dispose();
     super.dispose();
   }
 
-  void _toggleSearch() {
-    final activated = viewModel.isActiveSearch.value;
+  /// Animates when search opens or closes, whoever changed it (the buttons
+  /// or a back gesture). Closing also drops the query from state.
+  void _followSearch() {
+    final open = controller.state.value.searchOpen;
+    if (open == _searchOpen) return;
+    _searchOpen = open;
 
-    if (activated) {
+    if (open) {
       _animationController.forward();
       Future.delayed(const Duration(milliseconds: 200), () {
         if (mounted) _searchFocusNode.requestFocus();
@@ -73,7 +85,6 @@ class _ActionRowOrFilterState extends State<ActionRowOrFilter>
       _animationController.reverse();
       _searchFocusNode.unfocus();
       _searchController.clear();
-      viewModel.clearQuery();
     }
   }
 
@@ -90,8 +101,9 @@ class _ActionRowOrFilterState extends State<ActionRowOrFilter>
             alignment: Alignment.center,
             children: [
               // Action buttons row (options and date picker)
-              ValueListenableBuilder(
-                valueListenable: viewModel.isActiveSearch,
+              SelectedBuilder<OverviewState, bool>(
+                valueListenable: controller.state,
+                selector: (state) => state.searchOpen,
                 builder: (context, activated, child) {
                   return IgnorePointer(
                     ignoring: activated,
@@ -107,7 +119,7 @@ class _ActionRowOrFilterState extends State<ActionRowOrFilter>
                       _ActionButton(
                         icon: Icons.menu,
                         label: l10n.overviewOptionsMenuLabel,
-                        onTap: viewModel.openMenu,
+                        onTap: widget.onOpenMenu,
                       ),
 
                       // Right side: Date picker with nice animation
@@ -116,11 +128,11 @@ class _ActionRowOrFilterState extends State<ActionRowOrFilter>
                           _ActionButton(
                             icon: Icons.date_range,
                             label: l10n.overviewDatePickerLabel,
-                            child: DatePickerButton(viewModel: viewModel),
+                            child: DatePickerButton(controller: controller),
                           ),
                           const SizedBox(width: 8),
                           _SearchToggleButton(
-                            onTap: viewModel.toggleSearch,
+                            onTap: controller.openSearch,
                           ),
                         ],
                       ),
@@ -139,7 +151,7 @@ class _ActionRowOrFilterState extends State<ActionRowOrFilter>
                         opacity: _searchOpacityAnimation.value,
                         child: IconButton(
                           icon: const Icon(Icons.arrow_back),
-                          onPressed: viewModel.toggleSearch,
+                          onPressed: controller.closeSearch,
                           tooltip: l10n.close,
                         ),
                       ),
@@ -151,7 +163,7 @@ class _ActionRowOrFilterState extends State<ActionRowOrFilter>
                           child: TextField(
                             controller: _searchController,
                             focusNode: _searchFocusNode,
-                            onChanged: viewModel.changeQuery,
+                            onChanged: controller.changeQuery,
                             decoration: InputDecoration(
                               hintText: l10n.overviewInputSearchHint,
                               border: InputBorder.none,
@@ -162,7 +174,7 @@ class _ActionRowOrFilterState extends State<ActionRowOrFilter>
                                       icon: const Icon(Icons.clear),
                                       onPressed: () {
                                         _searchController.clear();
-                                        viewModel.clearQuery();
+                                        controller.changeQuery('');
                                       },
                                     )
                                   : null,

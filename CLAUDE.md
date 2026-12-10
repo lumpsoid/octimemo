@@ -43,14 +43,31 @@ its widgets by constructor; widgets never touch `Deps`. Tests call
   `test/helpers/fakes.dart`; sqflite itself is tested in memory via
   `sqflite_common_ffi`.
 - `lib/models/` — `Note`, one file per model.
-- `lib/notes_overview` — the only feature. `NotesOverviewViewModel` (created and
-  disposed by the page, not bloc despite `bloc_test` in dev deps) exposes state as
-  `ValueNotifier`s and one-shot UI side effects as a broadcast
-  `Stream<NotesOverviewEffect?>` (snackbars, focus, filling the input). The
-  page listens to that stream in `_processEffect`; widgets rebuild via the
-  helpers in `lib/common/` (`multi_builder`, `composed_builder`,
-  `selected_builder`). Filtering is a set of `NoteFilter`s (`QueryFilter`,
-  `DateFilter`) in `FilterManager`, applied client-side to the full list.
+- `lib/notes_overview` — the only feature, functional core / imperative
+  shell. The rule: **the controller sequences, the pure module decides.**
+  - `models/` (pure: no IO, no clock, no async): `OverviewState`, one
+    immutable value for the whole screen, with transition methods
+    (`loaded`, `withSaved`, `withRemoved`, `editing`, `withQuery`, `back`, …)
+    and derived getters (`canPop`, `visibleNotes`), never stored. `InputMode`
+    is sealed (`Composing` | `Editing(noteId)`); `NoteFilters` holds at most
+    one `QueryFilter` and one `DateFilter`; decisions come back as sealed
+    values (`submission(now)` → `Submission`). When a controller method needs
+    a real `if` about notes, move it here as a sealed outcome.
+  - `core/notes_codec.dart` (pure): export format, filename and import dedup.
+  - `controller/`: `OverviewController` owns one
+    `ValueNotifier<OverviewState>` and the IO borders; each method runs IO
+    and a transition and returns a sealed `OverviewOutcome`. State changes
+    only after the IO succeeds; a failed IO call (`on Exception`) is logged,
+    leaves state as it was and returns `ActionFailed`. Exception: `delete`
+    removes the note synchronously (a dismissed `Dismissible` must leave the
+    tree at once) and restores it if the store fails.
+  - `view/`: the page builds the controller from `Deps.current` in
+    `initState`, disposes it, and passes it plus a `ReportOutcome` callback
+    to widgets by constructor. `_report` is the only place outcomes become
+    UI (l10n snackbars, undo action). No effect stream: widgets that need
+    to react to a change (input field text and focus, search animation)
+    listen to `controller.state`; rebuilds use `SelectedBuilder`
+    (`lib/common/`) to select only what they show.
 - Note ids are generated client-side from a `now` passed in
   (`Note.create(body:, now:)`, microseconds); undo re-inserts the deleted
   note with `rotateId(now)`. Export format and import dedup are pure, in
@@ -59,15 +76,13 @@ its widgets by constructor; widgets never touch `Deps`. Tests call
 
 Localization: ARB files in `lib/l10n/arb/` (template `app_en.arb`); generated
 `app_localizations*.dart` are committed in `lib/l10n/`. Access strings via
-`context.l10n`. Some view-model messages are still hard-coded English.
+`context.l10n`. Only `en` and `ru` carry every key; other locales fall back
+to English for the newer ones.
 
 ## Known state
 
 - `flutter analyze` is not clean: it reports pre-existing infos (long lines,
-  `unique_notification.dart`, pubspec ordering). Add no new ones; `test/` is
-  clean.
-- Until the overview controller lands, `NotesOverviewViewModel` re-reads the
-  whole store after every write, and write failures in it are not caught.
+  pubspec ordering). Add no new ones; `test/` is clean.
 - `.github/workflows/main.yaml` triggers on `main`, but the branch is `master`,
   so CI does not run.
 

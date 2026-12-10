@@ -65,6 +65,12 @@ class Note extends Equatable {
     );
   }
 
+  /// This note with [body], marked modified at [now].
+  Note edited(String body, DateTime now) => copyWith(
+        body: body,
+        dateModified: now.microsecondsSinceEpoch,
+      );
+
   Note copyWith({
     int? id,
     String? body,

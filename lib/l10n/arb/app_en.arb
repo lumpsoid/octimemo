@@ -34,5 +34,14 @@
     "overviewImportOptionText": "Import",
     "overviewExportOptionText": "Export",
     "overviewTitleText": "Memos",
-    "overviewTitleFilteredText": "Filtered Memos"
+    "overviewTitleFilteredText": "Filtered Memos",
+    "overviewNotificationExported": "Notes exported",
+    "overviewNotificationImported": "{count, plural, =0{No new notes to import} =1{Imported 1 note} other{Imported {count} notes}}",
+    "@overviewNotificationImported": {"placeholders": {"count": {"type": "int"}}},
+    "overviewNotificationBackupMalformed": "This file is not a notes backup",
+    "overviewNotificationBackupUnsupported": "This backup was made by a newer version of the app",
+    "overviewNotificationActionFailed": "Something went wrong. Please try again.",
+    "overviewLoadFailedText": "Could not load notes",
+    "overviewExportDialogTitle": "Choose where to save the backup",
+    "overviewImportDialogTitle": "Choose a notes backup to import"
 }

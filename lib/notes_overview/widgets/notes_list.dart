@@ -1,58 +1,42 @@
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter/material.dart';
-import 'package:octimemo/common/composed_builder.dart';
+import 'package:octimemo/common/selected_builder.dart';
 import 'package:octimemo/l10n/l10n.dart';
 import 'package:octimemo/models/note.dart';
 import 'package:octimemo/notes_overview/notes_overview.dart';
 
 class NotesList extends StatelessWidget {
-  const NotesList({required this.viewModel, super.key});
+  const NotesList({required this.controller, required this.report, super.key});
 
-  final NotesOverviewViewModel viewModel;
+  final OverviewController controller;
+  final ReportOutcome report;
 
   @override
   Widget build(BuildContext context) {
-    final l10n = context.l10n;
-
-    return ComposedBuilder2<IList<Note>, IMap<Type, NoteFilter>, IList<Note>>(
-      first: viewModel.notes,
-      second: viewModel.filters,
-      composer: (notes, filters) {
-        if (filters.isNotEmpty) {
-          return viewModel.getFilteredNotes();
-        } else {
-          return notes;
-        }
-      },
-      builder: (context, composedNotes, _) {
-        if (composedNotes.isEmpty) {
-          return Center(
-            child: Text(
-              l10n.overviewNoNotesText,
-            ),
-          );
+    return SelectedBuilder<OverviewState, IList<Note>>(
+      valueListenable: controller.state,
+      selector: (state) => state.visibleNotes,
+      builder: (context, notes, _) {
+        if (notes.isEmpty) {
+          return Center(child: Text(context.l10n.overviewNoNotesText));
         }
         final height = MediaQuery.sizeOf(context).height;
 
+        // Reversed scroll: index 0 is at the bottom and is the newest note.
         return CustomScrollView(
           reverse: true,
           slivers: [
             SliverList(
               delegate: SliverChildBuilderDelegate(
-                (context, index) {
-                  return NoteCard(
-                    note: viewModel.getNoteReversed(index),
-                    viewModel: viewModel,
-                  );
-                },
-                childCount: composedNotes.length,
+                (context, index) => NoteCard(
+                  note: notes[notes.length - 1 - index],
+                  controller: controller,
+                  report: report,
+                ),
+                childCount: notes.length,
               ),
             ),
-            SliverToBoxAdapter(
-              child: SizedBox(
-                height: height / 2,
-              ),
-            ),
+            SliverToBoxAdapter(child: SizedBox(height: height / 2)),
           ],
         );
       },

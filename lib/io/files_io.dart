@@ -12,8 +12,9 @@ abstract interface class FilesIo {
     required List<String> extensions,
   });
 
-  /// Lets the user choose where to save [bytes] as [fileName].
-  Future<void> saveBytes({
+  /// Lets the user choose where to save [bytes] as [fileName]. Returns
+  /// `false` if the user cancelled.
+  Future<bool> saveBytes({
     required String dialogTitle,
     required String fileName,
     required Uint8List bytes,
@@ -42,15 +43,17 @@ final class PickerFiles implements FilesIo {
   }
 
   @override
-  Future<void> saveBytes({
+  Future<bool> saveBytes({
     required String dialogTitle,
     required String fileName,
     required Uint8List bytes,
-  }) =>
-      FilePicker.saveFile(
-        dialogTitle: dialogTitle,
-        fileName: fileName,
-        initialDirectory: 'Download',
-        bytes: bytes,
-      );
+  }) async {
+    final path = await FilePicker.saveFile(
+      dialogTitle: dialogTitle,
+      fileName: fileName,
+      initialDirectory: 'Download',
+      bytes: bytes,
+    );
+    return path != null;
+  }
 }

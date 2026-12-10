@@ -10,6 +10,10 @@ import 'package:octimemo/models/note.dart';
 /// string inside `{"notes": [...]}`; they are still read.
 const exportFormatVersion = 2;
 
+/// The export file's name for an export made at [now].
+String exportFileName(DateTime now) =>
+    'notes_export_${now.year}-${now.month}-${now.day}.json';
+
 /// Encodes [notes] as the export file's bytes, in the current format.
 Uint8List encodeNotesExport(Iterable<Note> notes) => utf8.encode(
       jsonEncode({
