@@ -10,14 +10,6 @@ class Note extends Equatable {
     required this.dateModified,
   });
 
-  const Note.empty()
-      : this(
-          id: 0,
-          body: '',
-          dateCreated: 0,
-          dateModified: 0,
-        );
-
   Note.fromBody(String body)
       : this(
           id: Note.newId(),
@@ -61,8 +53,6 @@ class Note extends Equatable {
 
   /// The date the note was last time modified in microseconds since epoch.
   final int dateModified;
-
-  bool get isEmpty => id == 0;
 
   Map<String, dynamic> toDb() {
     return {

@@ -26,16 +26,19 @@ must match.
 
 ## Architecture
 
-One app package, no local packages. Two layers, wired with `get_it` in
-`lib/service_locator/service_locator.dart` (called from each `main_*.dart`
-before `bootstrap`):
+One app package, no local packages. The store is registered with `get_it` in
+`lib/service_locator/service_locator.dart`, called from each `main_*.dart`
+after the database is opened and awaited, before `bootstrap`:
 
-- `lib/data/` — `NoteSqfliteApi` owns the sqflite `notes` table;
-  `lib/data/models/note.dart` is the `Note` model. The API keeps an in-memory
-  `BehaviorSubject<IList<Note>>` mirror: writes update the DB *and* patch the
-  subject directly; the DB is only re-read at startup (`initializeDb` →
-  `fetchNotes`). A write path that skips the subject will not reach the UI.
-  Operations return fpdart `Task`s, so callers must `.run()` them.
+- `lib/io/` — the IO borders, plain request/response with no streams:
+  `NotesStore` (`loadAll`, `save` = insert-or-replace, `delete`, `insertAll`)
+  with `SqfliteNotesStore` over the sqflite `notes` table; `FilesIo` (system
+  picker + file read/write); `CopyText` (clipboard, a function type). A failed
+  write fails its future; the store keeps no in-memory copy, so whoever shows
+  notes holds them and updates after a write succeeds. Fakes for tests live in
+  `test/helpers/fakes.dart`; sqflite itself is tested in memory via
+  `sqflite_common_ffi`.
+- `lib/models/` — `Note`, one file per model.
 - `lib/notes_overview` — the only feature. `NotesOverviewViewModel` (a lazy
   singleton, not bloc despite `bloc_test` in dev deps) exposes state as
   `ValueNotifier`s and one-shot UI side effects as a broadcast
@@ -53,9 +56,11 @@ Localization: ARB files in `lib/l10n/arb/` (template `app_en.arb`); generated
 
 ## Known state
 
-- `flutter analyze` is not clean: it reports pre-existing issues (including
-  two strict-cast errors in `note_sqflite_api.dart` `importNotes`) in code
-  the ongoing refactor replaces. Add no new ones; `test/` is clean.
+- `flutter analyze` is not clean: it reports pre-existing infos (long lines,
+  `unique_notification.dart`, pubspec ordering). Add no new ones; `test/` is
+  clean.
+- Until the overview controller lands, `NotesOverviewViewModel` re-reads the
+  whole store after every write, and write failures in it are not caught.
 - `.github/workflows/main.yaml` triggers on `main`, but the branch is `master`,
   so CI does not run.
 

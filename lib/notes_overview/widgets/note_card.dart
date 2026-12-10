@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:octimemo/data/models/note.dart';
+import 'package:octimemo/models/note.dart';
 import 'package:octimemo/notes_overview/notes_overview.dart';
 import 'package:octimemo/service_locator/service_locator.dart';
 
