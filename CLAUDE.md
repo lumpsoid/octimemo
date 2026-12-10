@@ -118,8 +118,10 @@ The look depends on SVG filters that VectorDrawable can't express, so the
 layers ship as webp: edit an SVG, then run
 `android/app/render_launcher_icons.sh` (needs chromium and ImageMagick) to
 regenerate every source set's `mipmap-*` bitmaps and
-`ic_launcher-playstore.png`. The foreground doubles as the themed-icon
-`monochrome` layer. Keep the drawing inside the 66dp safe zone.
+`ic_launcher-playstore.png`. The themed-icon layer is its own
+`monochrome.svg`: the foreground with the seal's glyph cut out, because
+Android reads only its alpha and a painted glyph would fill in. Keep it in
+step with `foreground.svg`. Keep the drawing inside the 66dp safe zone.
 
 ## Releasing
 

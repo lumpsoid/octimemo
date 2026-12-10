@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
 # Renders the launcher icon of every source set that has a launcher_icon/
-# folder (main = production, development, staging). Each holds the two
+# folder (main = production, development, staging). Each holds the
 # adaptive-icon layers on the 108x108dp canvas: foreground.svg (ink and seal,
-# transparent) and background.svg (paper). They become the source set's
+# transparent), background.svg (paper) and monochrome.svg (the foreground
+# with the seal's glyph cut out, since a themed icon reads only alpha: a
+# painted glyph would vanish into a solid square). They become the source set's
 # res/mipmap-*/ bitmaps and its ic_launcher-playstore.png. The adaptive-icon
 # XML lives only in main and names the same mipmaps, so a flavour overrides
 # the icon by shipping just these bitmaps.
@@ -18,7 +20,7 @@ big=1296 # 108dp at 12px/dp, downscaled from here to every density
 
 render() { # <source set dir>
   local set=$1 src=$1/launcher_icon layer density name scale dir size legacy
-  for layer in foreground background; do
+  for layer in foreground background monochrome; do
     printf '<html><body style="margin:0"><img src="file://%s/%s.svg" style="display:block;width:100vw;height:100vh"></body></html>' \
       "$src" "$layer" >"$tmp/$layer.html"
     chromium --headless --disable-gpu --no-sandbox --hide-scrollbars \
@@ -41,6 +43,7 @@ render() { # <source set dir>
     mkdir -p "$dir"
     magick "$tmp/foreground.png" -resize "${size}x$size" -define webp:lossless=true "$dir/ic_launcher_foreground.webp"
     magick "$tmp/background.png" -resize "${size}x$size" -quality 90 "$dir/ic_launcher_background.webp"
+    magick "$tmp/monochrome.png" -resize "${size}x$size" -define webp:lossless=true "$dir/ic_launcher_monochrome.webp"
     # Pre-Oreo launchers take the bitmap as is: a rounded square and a circle.
     legacy_icon "$legacy" "roundrectangle 0,0 $((legacy - 1)),$((legacy - 1)) $((legacy * 18 / 100)),$((legacy * 18 / 100))" "$dir/ic_launcher.webp"
     legacy_icon "$legacy" "circle $((legacy / 2)),$((legacy / 2)) $((legacy / 2)),0" "$dir/ic_launcher_round.webp"
