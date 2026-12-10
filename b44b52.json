@@ -1,0 +1,31 @@
+{
+  "_meta": {
+    "deleted": null,
+    "fields": {
+      "body": "2026-12-10T15:26:37.296982+00:00",
+      "status": "2026-12-10T15:26:37.296982+00:00",
+      "title": "2026-12-10T15:26:37.296982+00:00"
+    },
+    "tags": {
+      "deferred": [
+        "2026-12-10T15:26:37.296982+00:00",
+        false
+      ],
+      "perf": [
+        "2026-12-10T15:26:37.296982+00:00",
+        false
+      ]
+    },
+    "v": 2
+  },
+  "body": "After the paged load (1bf078, commit 4bdec4a), loading the notes older than the newest 200 blocks the main isolate once, about half a second after start: at 30000 notes on a OnePlus 6 (profile, median), about 23 ms (max 44) decoding the query result off the platform channel and about 34 ms mapping rows to Note (Note.fromDb), plus about 2.4 ms for OverviewState.loadedOlder. That is a couple of dropped frames, once. Options: map rows in slices between frames, or load the older notes in id-range chunks. Deferred 2026-12-10: do it only if the stutter is noticed. Measure with integration_test/notes_perf_test.dart (store.loadOlderThan query longest stall / mapping).",
+  "created": "2026-12-10T15:26:37.296982+00:00",
+  "id": "b44b52",
+  "status": "open",
+  "tags": [
+    "deferred",
+    "perf"
+  ],
+  "title": "perf: split the main-isolate block when older notes arrive",
+  "updated": "2026-12-10T15:26:37.296982+00:00"
+}
