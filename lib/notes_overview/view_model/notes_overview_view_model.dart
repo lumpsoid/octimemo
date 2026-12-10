@@ -4,11 +4,12 @@ import 'dart:async';
 
 import 'package:equatable/equatable.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
-import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/services.dart';
-import 'package:octimemo/data/models/note.dart';
-import 'package:octimemo/data/note_sqflite_api.dart';
+import 'package:octimemo/io/clipboard_io.dart';
+import 'package:octimemo/io/files_io.dart';
+import 'package:octimemo/io/notes_store.dart';
+import 'package:octimemo/models/note.dart';
+import 'package:octimemo/notes_overview/core/notes_codec.dart';
 import 'package:octimemo/notes_overview/notes_overview.dart';
 import 'package:octimemo/service_locator/service_locator.dart';
 
@@ -110,15 +111,20 @@ enum NotesOverviewStatus { loading, loaded, error }
 
 class NotesOverviewViewModel {
   NotesOverviewViewModel({
-    NoteSqfliteApi? notesApi,
-  })  : _notesApi = notesApi ?? getIt<NoteSqfliteApi>(),
+    NotesStore? store,
+    CopyText copyText = copyToSystemClipboard,
+    FilesIo files = const PickerFiles(),
+  })  : _store = store ?? getIt<NotesStore>(),
+        _copyText = copyText,
+        _files = files,
         _effect = StreamController<NotesOverviewEffect?>.broadcast();
 
-  final NoteSqfliteApi _notesApi;
+  final NotesStore _store;
+  final CopyText _copyText;
+  final FilesIo _files;
 
   // State ValueNotifiers
   Note? _lastDeletedNote; // Not a ValueNotifier, just internal state
-  late StreamSubscription<IList<Note>> _notesSubscription;
 
   // Core states
   final canPop = ValueNotifier<bool>(true);
@@ -141,25 +147,21 @@ class NotesOverviewViewModel {
     await _loadNotes();
   }
 
-  // Subscription
   Future<void> _loadNotes() async {
     status.value = NotesOverviewStatus.loading;
     try {
-      _notesSubscription = _notesApi.getNotesStream().listen(
-        (notesList) {
-          notes.value = notesList;
-          status.value = NotesOverviewStatus.loaded;
-        },
-        // ignore: inference_failure_on_untyped_parameter
-        onError: (error) {
-          status.value = NotesOverviewStatus.error;
-          _effect.add(ErrorEvent(error.toString()));
-        },
-      );
+      await _reloadNotes();
+      status.value = NotesOverviewStatus.loaded;
     } catch (e) {
       status.value = NotesOverviewStatus.error;
       _effect.add(ErrorEvent(e.toString()));
     }
+  }
+
+  // Interim until fcis-06: re-read the store after each write instead of
+  // patching state, since the store no longer pushes changes.
+  Future<void> _reloadNotes() async {
+    notes.value = (await _store.loadAll()).lock;
   }
 
   Future<void> addEffect(NotesOverviewEffect e) async {
@@ -182,7 +184,7 @@ class NotesOverviewViewModel {
 
   // UI Actions
   Future<void> copyToClipboard(String text) async {
-    await Clipboard.setData(ClipboardData(text: text));
+    await _copyText(text);
     _effect.add(const CopiedToClipboardEvent('Copied to clipboard'));
   }
 
@@ -197,7 +199,8 @@ class NotesOverviewViewModel {
 
   Future<void> addNote() async {
     final note = Note.fromBody(editingState.value.text);
-    await _notesApi.insertNote(note).run();
+    await _store.save(note);
+    await _reloadNotes();
     await clearInput();
   }
 
@@ -215,16 +218,14 @@ class NotesOverviewViewModel {
     _lastDeletedNote = noteToDelete;
     unawaited(addEffect(const NoteDeletedEffect()));
 
-    await _notesApi.deleteNote(id).run();
+    await _store.delete(id);
+    await _reloadNotes();
   }
 
   Future<void> restoreNote() async {
     if (_lastDeletedNote != null) {
-      await _notesApi
-          .insertNote(
-            _lastDeletedNote!.rotateId(),
-          )
-          .run();
+      await _store.save(_lastDeletedNote!.rotateId());
+      await _reloadNotes();
     }
   }
 
@@ -235,11 +236,8 @@ class NotesOverviewViewModel {
     );
 
     if (note.body != bodyNew) {
-      await _notesApi
-          .updateNote(
-            note.copyWith(body: bodyNew),
-          )
-          .run();
+      await _store.save(note.copyWith(body: bodyNew));
+      await _reloadNotes();
     }
 
     await clearInput();
@@ -296,38 +294,29 @@ class NotesOverviewViewModel {
   }
 
   Future<void> exportNotes() async {
-    final notesData = _notesApi.getNotesAsString().run();
-
     final now = DateTime.now();
     final timeStamp = '${now.year}-${now.month}-${now.day}';
     final fileName = 'notes_export_$timeStamp.json';
 
-    await FilePicker.saveFile(
+    await _files.saveBytes(
       dialogTitle: 'Select a folder to export csv with notes',
       fileName: fileName,
-      initialDirectory: 'Download',
-      bytes: await notesData,
+      bytes: encodeNotesExport(notes.value),
     );
     _effect.add(const ShowMessageEvent('Notes were exported'));
   }
 
   Future<void> importNotes() async {
-    final file = await FilePicker.pickFile(
-      dialogTitle: 'Select the notes backup to import',
-      type: FileType.custom,
-      allowedExtensions: ['json'],
-    );
-
-    if (file == null) return;
-
-    final filePath = file.path;
-    if (filePath == null) {
-      _effect.add(const ShowMessageEvent('File path is empty'));
-      return;
-    }
-
     try {
-      await _notesApi.importNotes(filePath).run();
+      final content = await _files.pickText(
+        dialogTitle: 'Select the notes backup to import',
+        extensions: ['json'],
+      );
+      if (content == null) return;
+
+      final incoming = decodeNotesExport(content);
+      await _store.insertAll(notesNotIn(incoming, notes.value));
+      await _reloadNotes();
       _effect.add(const ShowMessageEvent('Notes were imported'));
     } catch (e) {
       _effect.add(ErrorEvent(e.toString()));
@@ -374,7 +363,6 @@ class NotesOverviewViewModel {
     searchQuery.dispose();
     selectedDate.dispose();
     isActiveSearch.dispose();
-    _notesSubscription.cancel();
     _effect.close();
   }
 }

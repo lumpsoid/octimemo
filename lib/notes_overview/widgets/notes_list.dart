@@ -1,8 +1,8 @@
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter/material.dart';
-import 'package:octimemo/data/models/note.dart';
 import 'package:octimemo/common/composed_builder.dart';
 import 'package:octimemo/l10n/l10n.dart';
+import 'package:octimemo/models/note.dart';
 import 'package:octimemo/notes_overview/notes_overview.dart';
 import 'package:octimemo/service_locator/service_locator.dart';
 

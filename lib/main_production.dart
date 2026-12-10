@@ -2,12 +2,12 @@ import 'dart:developer';
 
 import 'package:flutter/widgets.dart';
 import 'package:logging/logging.dart';
-import 'package:octimemo/data/note_sqflite_api.dart';
 import 'package:octimemo/app/app.dart';
 import 'package:octimemo/bootstrap.dart';
+import 'package:octimemo/io/sqflite_notes_store.dart';
 import 'package:octimemo/service_locator/service_locator.dart';
 
-void main() {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   Logger.root.level = Level.WARNING;
@@ -18,10 +18,10 @@ void main() {
   final logger = Logger('Octimemo');
 
   setupGetIt(
-    notesService: NoteSqfliteApi()..initializeDb(),
+    notesStore: await SqfliteNotesStore.open(),
   );
 
-  bootstrap(
+  await bootstrap(
     () => const App(),
     logger,
   );
