@@ -24,14 +24,14 @@ final class NoteFilters extends Equatable {
 
   NoteFilters withoutDate() => NoteFilters(query: query);
 
+  /// Whether [note] matches every active filter.
+  bool matches(Note note) =>
+      (query?.apply(note) ?? true) && (date?.apply(note) ?? true);
+
   /// The [notes] that match every active filter, in order.
   IList<Note> apply(IList<Note> notes) {
     if (isEmpty) return notes;
-    return notes
-        .where(
-          (note) => (query?.apply(note) ?? true) && (date?.apply(note) ?? true),
-        )
-        .toIList();
+    return notes.where(matches).toIList();
   }
 
   /// Whether every note these filters match also matches [previous], so
