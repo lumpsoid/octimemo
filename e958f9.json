@@ -3,7 +3,7 @@
     "deleted": null,
     "fields": {
       "body": "2026-12-10T14:51:54.926499+00:00",
-      "status": "2026-12-10T12:52:39.296928+00:00",
+      "status": "2026-12-10T14:51:54.978907+00:00",
       "title": "2026-12-10T12:27:32.658897+00:00"
     },
     "tags": {
@@ -17,10 +17,10 @@
   "body": "Split from 8c59e6. QueryFilter.apply runs note.body.toLowerCase().contains(query) on every note, every search keystroke. Search is the remaining slow path: OnePlus 6, profile, after bc66b9d (median ms, 3650 / 7300 / 30000): filter.query 8.3 / 19.2 / 108; ui.search keystroke total 65 / 83 / 174, of which the frame build is most of it (7 of 15 frames over 16.7 ms).\n\nTried and dropped: caching lowercased bodies in an Expando per note measured no faster, so the cost is the substring scan over the bodies, not only the lowercasing.\n\nNext to try, measuring each on the phone with integration_test/notes_perf_test.dart:\n- a case-insensitive RegExp(RegExp.escape(query), caseSensitive: false).hasMatch(body), no per-note allocation; check it matches toLowerCase semantics for non-ASCII (ru)\n- incremental search: when the new query extends the old one, filter the previous result instead of all notes\n- a lowercased copy of the bodies kept alongside the notes in state (built on load/save), if the scan itself turns out cheap\n\nLog:\n- 2026-12-10: 7a7d731 perf(overview): narrow a search from the notes already shown; 3d77359 test(perf): type the search several times (42 search keystrokes per size). OnePlus 6, profile, alternating A/B runs against bc66b9d, ui.search keystroke median ms (3650 / 7300 / 30000): 69-72 / 85 / 157-169 -> 62-64 / 63-66 / 90-101. Per typed length at 30000 (i/in/inv/invo/...): base 114/128/162/156/161/158/159, narrowing 126/146/177/75/80/98/89. Narrowing helps only once the prefix stops matching nearly every note: the generated bodies contain 'meeting', so 'i' and 'in' match almost all and 'inv' is still a full scan.\n- 2026-12-10: 4a6711d RegExp(caseSensitive: false) instead of lowercasing each body: full pass at 30000 89-99 -> 48-50 ms; same matches on en/ru (incl. \u0451/\u0401).\n- 2026-12-10: a3ba541, eb3415c benchmark: time each keystroke until settled, waited for with the engine driving frames (pumping made sliced work look ~60% slower).\n- 2026-12-10: 89ec296 filter in slices between frames (FilterPass, scheduler tasks). 30000 notes: search keystroke 51-56 ms median, p90 66-68 (was 77-87 / 124-126), same as typing with no filter; complete results 66-73 ms, p90 128-129 (was 77-87 / 134-141). A slice-per-frame variant was rejected: each slice cost a whole frame, p90 375-403 ms to complete.\n- 2026-12-10: 187c1b5 4 ms slices: frames over 16.7 ms while searching at 30000 37-39% -> 24-25%, the same share as at 3650 (the rest is redrawing the changed list, not filtering); complete results p90 110-114 ms.\n\nDone 2026-12-10, merged to master. Result at 30000 notes (all-at-once -> now): search keystroke 77-87 ms median, p90 124-126 -> ~48, p90 57-62 (same as typing with no filter); complete results p90 134-141 -> 110-114 ms.",
   "created": "2026-12-10T12:27:32.658897+00:00",
   "id": "e958f9",
-  "status": "doing",
+  "status": "done",
   "tags": [
     "perf"
   ],
   "title": "perf: make the query filter cheap per note",
-  "updated": "2026-12-10T14:51:54.926499+00:00"
+  "updated": "2026-12-10T14:51:54.978907+00:00"
 }
