@@ -22,7 +22,7 @@ jobs:
       version: ${{ steps.version.outputs.version }}
       build-number: ${{ steps.version.outputs.build-number }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
@@ -55,7 +55,7 @@ jobs:
 
   gate:
     needs: verify
-    uses: VeryGoodOpenSource/very_good_workflows/.github/workflows/flutter_package.yml@v1
+    uses: VeryGoodOpenSource/very_good_workflows/.github/workflows/flutter_package.yml@v2
     with:
       flutter_channel: stable
       # Keep in step with main.yaml.
@@ -81,9 +81,9 @@ jobs:
       VERSION: ${{ needs.verify.outputs.version }}
       APK: octimemo-${{ needs.verify.outputs.version }}-${{ matrix.abi }}.apk
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: "17"
@@ -121,7 +121,7 @@ jobs:
             --build-number "$BUILD_NUMBER"
           mv build/app/outputs/flutter-apk/app-production-release.apk "$APK"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.abi }}
           path: ${{ env.APK }}
@@ -133,11 +133,11 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           path: dist
           merge-multiple: true
