@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:logging/logging.dart';
-import 'package:note_sqflite_api/note_sqflite_api.dart';
+import 'package:octimemo/data/note_sqflite_api.dart';
 import 'package:octimemo/app/app.dart';
 import 'package:octimemo/bootstrap.dart';
 import 'package:octimemo/service_locator/service_locator.dart';

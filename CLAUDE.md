@@ -16,7 +16,6 @@ flutter pub get                                   # also regenerates lib/l10n (g
 flutter analyze                                   # very_good_analysis 6.0.0 rules
 flutter test                                      # app tests
 flutter test test/path/to/file_test.dart --plain-name '<test name>'   # single test
-(cd packages/notes_repository && flutter test)    # package tests run per package
 flutter run --flavor development -t lib/main_development.dart
 flutter build apk --release --flavor production -t lib/main_production.dart
 ```
@@ -27,17 +26,16 @@ must match.
 
 ## Architecture
 
-Three layers, wired with `get_it` in `lib/service_locator/service_locator.dart`
-(called from each `main_*.dart` before `bootstrap`):
+One app package, no local packages. Two layers, wired with `get_it` in
+`lib/service_locator/service_locator.dart` (called from each `main_*.dart`
+before `bootstrap`):
 
-- `packages/note_sqflite_api` — owns the sqflite `notes` table and the `Note`
-  model. It keeps an in-memory `BehaviorSubject<IList<Note>>` mirror: writes
-  update the DB *and* patch the subject directly; the DB is only re-read at
-  startup (`initializeDb` → `fetchNotes`). A write path that skips the subject
-  will not reach the UI. Operations return fpdart `Task`s, so callers must
-  `.run()` them.
-- `packages/notes_repository` — thin pass-through over the API; re-exports
-  `Note`.
+- `lib/data/` — `NoteSqfliteApi` owns the sqflite `notes` table;
+  `lib/data/models/note.dart` is the `Note` model. The API keeps an in-memory
+  `BehaviorSubject<IList<Note>>` mirror: writes update the DB *and* patch the
+  subject directly; the DB is only re-read at startup (`initializeDb` →
+  `fetchNotes`). A write path that skips the subject will not reach the UI.
+  Operations return fpdart `Task`s, so callers must `.run()` them.
 - `lib/notes_overview` — the only feature. `NotesOverviewViewModel` (a lazy
   singleton, not bloc despite `bloc_test` in dev deps) exposes state as
   `ValueNotifier`s and one-shot UI side effects as a broadcast
