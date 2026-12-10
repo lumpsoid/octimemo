@@ -13,10 +13,15 @@ class NotesList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SelectedBuilder<OverviewState, IList<Note>>(
+    // Select the inputs of the filtering, not its result: input keystrokes
+    // change the state but neither of these, so they cost no filter pass
+    // and no deep list comparison.
+    return SelectedBuilder<OverviewState, (IList<Note>, NoteFilters)>(
       valueListenable: controller.state,
-      selector: (state) => state.visibleNotes,
-      builder: (context, notes, _) {
+      selector: (state) => (state.notes, state.filters),
+      builder: (context, selected, _) {
+        final (all, filters) = selected;
+        final notes = filters.apply(all);
         if (notes.isEmpty) {
           return Center(child: Text(context.l10n.overviewNoNotesText));
         }

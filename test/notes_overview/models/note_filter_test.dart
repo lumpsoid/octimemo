@@ -18,13 +18,13 @@ void main() {
 
   group('QueryFilter', () {
     test('matches body case-insensitively', () {
-      const filter = QueryFilter('MiLk');
+      final filter = QueryFilter('MiLk');
       expect(filter.apply(_note(1, 'buy milk', morning)), isTrue);
       expect(filter.apply(_note(2, 'buy bread', morning)), isFalse);
     });
 
     test('empty query matches everything', () {
-      expect(const QueryFilter('').apply(_note(1, 'x', morning)), isTrue);
+      expect(QueryFilter('').apply(_note(1, 'x', morning)), isTrue);
     });
   });
 
@@ -33,6 +33,16 @@ void main() {
       final filter = DateFilter(evening);
       expect(filter.apply(_note(1, 'a', morning)), isTrue);
       expect(filter.apply(_note(2, 'b', nextDay)), isFalse);
+    });
+
+    test('includes midnight and excludes the next midnight', () {
+      final filter = DateFilter(evening);
+      expect(filter.apply(_note(1, 'a', DateTime(2026, 3, 14))), isTrue);
+      expect(filter.apply(_note(2, 'b', DateTime(2026, 3, 15))), isFalse);
+      expect(
+        filter.apply(_note(3, 'c', DateTime(2026, 3, 13, 23, 59, 59))),
+        isFalse,
+      );
     });
 
     test('filters on the same day are equal regardless of time', () {
