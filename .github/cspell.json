@@ -16,6 +16,7 @@
   ],
   "useGitignore": true,
   "words": [
+    "armeabi",
     "behaviour",
     "Contador",
     "dedup",
