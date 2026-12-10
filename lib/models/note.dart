@@ -51,8 +51,9 @@ class Note extends Equatable {
   }
 
   String getDateCreatedFormatted() {
-    final noteTimeCreated = DateTime.fromMicrosecondsSinceEpoch(dateCreated);
-    return '${noteTimeCreated.year}-${noteTimeCreated.month}-${noteTimeCreated.day} ${noteTimeCreated.hour}:${noteTimeCreated.minute}';
+    final created = DateTime.fromMicrosecondsSinceEpoch(dateCreated);
+    return '${created.year}-${created.month}-${created.day} '
+        '${created.hour}:${created.minute}';
   }
 
   /// This note under a fresh id taken from [now], dates kept.

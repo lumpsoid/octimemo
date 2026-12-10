@@ -81,8 +81,7 @@ to English for the newer ones.
 
 ## Known state
 
-- `flutter analyze` is not clean: it reports pre-existing infos (long lines,
-  pubspec ordering). Add no new ones; `test/` is clean.
+- `flutter analyze` is clean (no issues); keep it that way.
 - `.github/workflows/main.yaml` triggers on `main`, but the branch is `master`,
   so CI does not run.
 
