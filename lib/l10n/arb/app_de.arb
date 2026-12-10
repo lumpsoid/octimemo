@@ -44,5 +44,7 @@
     "settingsThemeLight": "Hell",
     "settingsThemeDark": "Dunkel",
     "settingsThemeBlack": "Schwarz",
-    "settingsSaveFailedText": "Die Einstellung konnte nicht gespeichert werden"
+    "settingsSaveFailedText": "Die Einstellung konnte nicht gespeichert werden",
+    "settingsLanguageTitle": "Sprache",
+    "settingsLanguageSystem": "Systemsprache"
 }

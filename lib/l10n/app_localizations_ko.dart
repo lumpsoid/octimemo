@@ -143,4 +143,10 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get settingsSaveFailedText => '설정을 저장하지 못했습니다';
+
+  @override
+  String get settingsLanguageTitle => '언어';
+
+  @override
+  String get settingsLanguageSystem => '시스템 언어';
 }

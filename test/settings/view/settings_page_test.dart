@@ -1,3 +1,4 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:octimemo/settings/settings.dart';
 
@@ -43,5 +44,14 @@ void main() {
 
     expect(controller.state.value.theme, ThemeChoice.system);
     expect(find.text("Couldn't save the setting"), findsOneWidget);
+  });
+
+  testWidgets('languages are listed by their own names', (tester) async {
+    await pumpPage(tester);
+
+    await pick(tester, 'Language', 'Deutsch');
+
+    expect(controller.state.value.language, const Locale('de'));
+    expect(store.stored['language'], 'de');
   });
 }

@@ -44,5 +44,7 @@
     "settingsThemeLight": "Светлая",
     "settingsThemeDark": "Тёмная",
     "settingsThemeBlack": "Чёрная",
-    "settingsSaveFailedText": "Не удалось сохранить настройку"
+    "settingsSaveFailedText": "Не удалось сохранить настройку",
+    "settingsLanguageTitle": "Язык",
+    "settingsLanguageSystem": "Язык системы"
 }

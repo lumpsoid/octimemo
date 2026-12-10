@@ -44,5 +44,7 @@
     "settingsThemeLight": "สว่าง",
     "settingsThemeDark": "มืด",
     "settingsThemeBlack": "ดำสนิท",
-    "settingsSaveFailedText": "บันทึกการตั้งค่าไม่สำเร็จ"
+    "settingsSaveFailedText": "บันทึกการตั้งค่าไม่สำเร็จ",
+    "settingsLanguageTitle": "ภาษา",
+    "settingsLanguageSystem": "ภาษาของระบบ"
 }

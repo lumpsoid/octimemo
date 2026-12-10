@@ -8,7 +8,7 @@ void main() {
   });
 
   test('stored values come back as they were', () {
-    const settings = Settings(theme: ThemeChoice.black);
+    const settings = Settings(theme: ThemeChoice.black, language: Locale('de'));
     expect(Settings.fromStored(settings.toStored()), settings);
   });
 
@@ -30,5 +30,20 @@ void main() {
     expect(ThemeChoice.black.mode, ThemeMode.dark);
     expect(ThemeChoice.black.pureBlack, isTrue);
     expect(ThemeChoice.dark.pureBlack, isFalse);
+  });
+
+  test('the system language survives storing', () {
+    const settings = Settings(theme: ThemeChoice.dark);
+    expect(Settings.fromStored(settings.toStored()), settings);
+  });
+
+  test('a language the app is not translated into follows the system', () {
+    expect(Settings.fromStored(const {'language': 'xx'}).language, isNull);
+  });
+
+  test('withLanguage sets and clears the language', () {
+    final german = const Settings().withLanguage(const Locale('de'));
+    expect(german.language, const Locale('de'));
+    expect(german.withLanguage(null).language, isNull);
   });
 }

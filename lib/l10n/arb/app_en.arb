@@ -65,5 +65,7 @@
     "settingsThemeLight": "Light",
     "settingsThemeDark": "Dark",
     "settingsThemeBlack": "Black",
-    "settingsSaveFailedText": "Couldn't save the setting"
+    "settingsSaveFailedText": "Couldn't save the setting",
+    "settingsLanguageTitle": "Language",
+    "settingsLanguageSystem": "System default"
 }

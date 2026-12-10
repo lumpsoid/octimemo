@@ -44,5 +44,7 @@
     "settingsThemeLight": "Світла",
     "settingsThemeDark": "Темна",
     "settingsThemeBlack": "Чорна",
-    "settingsSaveFailedText": "Не вдалося зберегти налаштування"
+    "settingsSaveFailedText": "Не вдалося зберегти налаштування",
+    "settingsLanguageTitle": "Мова",
+    "settingsLanguageSystem": "Мова системи"
 }

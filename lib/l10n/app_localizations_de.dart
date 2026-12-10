@@ -152,4 +152,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get settingsSaveFailedText =>
       'Die Einstellung konnte nicht gespeichert werden';
+
+  @override
+  String get settingsLanguageTitle => 'Sprache';
+
+  @override
+  String get settingsLanguageSystem => 'Systemsprache';
 }

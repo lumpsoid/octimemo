@@ -149,4 +149,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get settingsSaveFailedText => 'تعذّر حفظ الإعداد';
+
+  @override
+  String get settingsLanguageTitle => 'اللغة';
+
+  @override
+  String get settingsLanguageSystem => 'لغة النظام';
 }

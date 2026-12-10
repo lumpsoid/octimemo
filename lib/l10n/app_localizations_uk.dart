@@ -151,4 +151,10 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get settingsSaveFailedText => 'Не вдалося зберегти налаштування';
+
+  @override
+  String get settingsLanguageTitle => 'Мова';
+
+  @override
+  String get settingsLanguageSystem => 'Мова системи';
 }

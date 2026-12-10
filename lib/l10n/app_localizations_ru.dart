@@ -151,4 +151,10 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get settingsSaveFailedText => 'Не удалось сохранить настройку';
+
+  @override
+  String get settingsLanguageTitle => 'Язык';
+
+  @override
+  String get settingsLanguageSystem => 'Язык системы';
 }

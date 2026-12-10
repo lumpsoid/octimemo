@@ -53,12 +53,43 @@ class SettingsPage extends StatelessWidget {
               onChanged: (choice) =>
                   _change(context, (s) => s.withTheme(choice)),
             ),
+            ChoiceTile<Locale?>(
+              icon: Icons.language,
+              title: l10n.settingsLanguageTitle,
+              current: current.language,
+              values: const [null, ...Settings.languages],
+              label: (language) => language == null
+                  ? l10n.settingsLanguageSystem
+                  : _languageNames[language.languageCode]!,
+              onChanged: (language) =>
+                  _change(context, (s) => s.withLanguage(language)),
+            ),
           ],
         ),
       ),
     );
   }
 }
+
+/// Each language by its own name, so whoever reads it can find theirs
+/// whatever the app's language is now.
+const _languageNames = {
+  'ar': 'العربية',
+  'de': 'Deutsch',
+  'en': 'English',
+  'es': 'Español',
+  'fr': 'Français',
+  'it': 'Italiano',
+  'ja': '日本語',
+  'ko': '한국어',
+  'nl': 'Nederlands',
+  'pt': 'Português',
+  'ru': 'Русский',
+  'sr': 'Српски',
+  'th': 'ไทย',
+  'uk': 'Українська',
+  'zh': '中文',
+};
 
 class _SectionHeader extends StatelessWidget {
   const _SectionHeader(this.text);

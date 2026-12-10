@@ -151,4 +151,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingsSaveFailedText => 'Impossible d\'enregistrer le paramètre';
+
+  @override
+  String get settingsLanguageTitle => 'Langue';
+
+  @override
+  String get settingsLanguageSystem => 'Langue du système';
 }

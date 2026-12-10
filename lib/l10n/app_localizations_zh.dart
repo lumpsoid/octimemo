@@ -142,4 +142,10 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get settingsSaveFailedText => '无法保存设置';
+
+  @override
+  String get settingsLanguageTitle => '语言';
+
+  @override
+  String get settingsLanguageSystem => '跟随系统';
 }

@@ -44,5 +44,7 @@
     "settingsThemeLight": "Licht",
     "settingsThemeDark": "Donker",
     "settingsThemeBlack": "Zwart",
-    "settingsSaveFailedText": "Kan de instelling niet opslaan"
+    "settingsSaveFailedText": "Kan de instelling niet opslaan",
+    "settingsLanguageTitle": "Taal",
+    "settingsLanguageSystem": "Systeemtaal"
 }

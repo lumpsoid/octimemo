@@ -44,5 +44,7 @@
     "settingsThemeLight": "ライト",
     "settingsThemeDark": "ダーク",
     "settingsThemeBlack": "ブラック",
-    "settingsSaveFailedText": "設定を保存できませんでした"
+    "settingsSaveFailedText": "設定を保存できませんでした",
+    "settingsLanguageTitle": "言語",
+    "settingsLanguageSystem": "システムの言語"
 }

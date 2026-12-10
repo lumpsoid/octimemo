@@ -44,5 +44,7 @@
     "settingsThemeLight": "Светла",
     "settingsThemeDark": "Тамна",
     "settingsThemeBlack": "Црна",
-    "settingsSaveFailedText": "Подешавање није сачувано"
+    "settingsSaveFailedText": "Подешавање није сачувано",
+    "settingsLanguageTitle": "Језик",
+    "settingsLanguageSystem": "Језик система"
 }

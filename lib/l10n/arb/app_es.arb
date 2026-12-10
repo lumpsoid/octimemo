@@ -44,5 +44,7 @@
     "settingsThemeLight": "Claro",
     "settingsThemeDark": "Oscuro",
     "settingsThemeBlack": "Negro",
-    "settingsSaveFailedText": "No se pudo guardar el ajuste"
+    "settingsSaveFailedText": "No se pudo guardar el ajuste",
+    "settingsLanguageTitle": "Idioma",
+    "settingsLanguageSystem": "Idioma del sistema"
 }

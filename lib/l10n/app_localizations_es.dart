@@ -151,4 +151,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get settingsSaveFailedText => 'No se pudo guardar el ajuste';
+
+  @override
+  String get settingsLanguageTitle => 'Idioma';
+
+  @override
+  String get settingsLanguageSystem => 'Idioma del sistema';
 }

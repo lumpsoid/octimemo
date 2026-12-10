@@ -44,5 +44,7 @@
     "settingsThemeLight": "فاتح",
     "settingsThemeDark": "داكن",
     "settingsThemeBlack": "أسود",
-    "settingsSaveFailedText": "تعذّر حفظ الإعداد"
+    "settingsSaveFailedText": "تعذّر حفظ الإعداد",
+    "settingsLanguageTitle": "اللغة",
+    "settingsLanguageSystem": "لغة النظام"
 }

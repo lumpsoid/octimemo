@@ -151,4 +151,10 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get settingsSaveFailedText => 'Kan de instelling niet opslaan';
+
+  @override
+  String get settingsLanguageTitle => 'Taal';
+
+  @override
+  String get settingsLanguageSystem => 'Systeemtaal';
 }

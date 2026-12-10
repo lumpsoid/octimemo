@@ -44,5 +44,7 @@
     "settingsThemeLight": "밝게",
     "settingsThemeDark": "어둡게",
     "settingsThemeBlack": "검정",
-    "settingsSaveFailedText": "설정을 저장하지 못했습니다"
+    "settingsSaveFailedText": "설정을 저장하지 못했습니다",
+    "settingsLanguageTitle": "언어",
+    "settingsLanguageSystem": "시스템 언어"
 }

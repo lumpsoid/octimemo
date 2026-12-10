@@ -144,4 +144,10 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get settingsSaveFailedText => '設定を保存できませんでした';
+
+  @override
+  String get settingsLanguageTitle => '言語';
+
+  @override
+  String get settingsLanguageSystem => 'システムの言語';
 }

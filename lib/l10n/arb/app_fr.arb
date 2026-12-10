@@ -44,5 +44,7 @@
     "settingsThemeLight": "Clair",
     "settingsThemeDark": "Sombre",
     "settingsThemeBlack": "Noir",
-    "settingsSaveFailedText": "Impossible d'enregistrer le paramètre"
+    "settingsSaveFailedText": "Impossible d'enregistrer le paramètre",
+    "settingsLanguageTitle": "Langue",
+    "settingsLanguageSystem": "Langue du système"
 }

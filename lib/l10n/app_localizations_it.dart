@@ -150,4 +150,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get settingsSaveFailedText => 'Impossibile salvare l\'impostazione';
+
+  @override
+  String get settingsLanguageTitle => 'Lingua';
+
+  @override
+  String get settingsLanguageSystem => 'Lingua di sistema';
 }

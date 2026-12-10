@@ -38,4 +38,14 @@ void main() {
     );
     expect(background(tester), isNot(Colors.black));
   });
+
+  testWidgets('the chosen language wins over the system one', (tester) async {
+    useFakeDeps();
+
+    await tester
+        .pumpWidget(const App(settings: Settings(language: Locale('de'))));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Keine Notizen'), findsOneWidget);
+  });
 }

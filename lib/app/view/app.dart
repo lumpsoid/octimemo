@@ -43,6 +43,7 @@ class _AppState extends State<App> {
         theme: NotesTheme.light,
         darkTheme: current.theme.pureBlack ? NotesTheme.black : NotesTheme.dark,
         themeMode: current.theme.mode,
+        locale: current.language,
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         builder: (context, child) {

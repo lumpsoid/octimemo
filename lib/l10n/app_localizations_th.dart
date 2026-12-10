@@ -148,4 +148,10 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get settingsSaveFailedText => 'บันทึกการตั้งค่าไม่สำเร็จ';
+
+  @override
+  String get settingsLanguageTitle => 'ภาษา';
+
+  @override
+  String get settingsLanguageSystem => 'ภาษาของระบบ';
 }

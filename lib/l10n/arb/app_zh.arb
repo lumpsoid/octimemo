@@ -44,5 +44,7 @@
     "settingsThemeLight": "浅色",
     "settingsThemeDark": "深色",
     "settingsThemeBlack": "纯黑",
-    "settingsSaveFailedText": "无法保存设置"
+    "settingsSaveFailedText": "无法保存设置",
+    "settingsLanguageTitle": "语言",
+    "settingsLanguageSystem": "跟随系统"
 }

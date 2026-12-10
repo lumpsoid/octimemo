@@ -151,4 +151,10 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get settingsSaveFailedText => 'Não foi possível salvar a configuração';
+
+  @override
+  String get settingsLanguageTitle => 'Idioma';
+
+  @override
+  String get settingsLanguageSystem => 'Idioma do sistema';
 }

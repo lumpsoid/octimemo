@@ -151,4 +151,10 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get settingsSaveFailedText => 'Подешавање није сачувано';
+
+  @override
+  String get settingsLanguageTitle => 'Језик';
+
+  @override
+  String get settingsLanguageSystem => 'Језик система';
 }
