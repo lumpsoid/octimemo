@@ -55,9 +55,9 @@ Localization: ARB files in `lib/l10n/arb/` (template `app_en.arb`); generated
 
 ## Known state
 
-- `test/counter/**` and `test/app/view/app_test.dart` still target the removed
-  Very Good CLI counter template and do not compile; `flutter test` at the root
-  fails until they are replaced.
+- `flutter analyze` is not clean: it reports pre-existing issues (including
+  two strict-cast errors in `note_sqflite_api.dart` `importNotes`) in code
+  the ongoing refactor replaces. Add no new ones; `test/` is clean.
 - `.github/workflows/main.yaml` triggers on `main`, but the branch is `master`,
   so CI does not run.
 
