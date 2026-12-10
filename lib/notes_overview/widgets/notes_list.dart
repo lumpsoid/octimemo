@@ -4,15 +4,15 @@ import 'package:octimemo/common/composed_builder.dart';
 import 'package:octimemo/l10n/l10n.dart';
 import 'package:octimemo/models/note.dart';
 import 'package:octimemo/notes_overview/notes_overview.dart';
-import 'package:octimemo/service_locator/service_locator.dart';
 
 class NotesList extends StatelessWidget {
-  const NotesList({super.key});
+  const NotesList({required this.viewModel, super.key});
+
+  final NotesOverviewViewModel viewModel;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final viewModel = getIt<NotesOverviewViewModel>();
 
     return ComposedBuilder2<IList<Note>, IMap<Type, NoteFilter>, IList<Note>>(
       first: viewModel.notes,
@@ -42,6 +42,7 @@ class NotesList extends StatelessWidget {
                 (context, index) {
                   return NoteCard(
                     note: viewModel.getNoteReversed(index),
+                    viewModel: viewModel,
                   );
                 },
                 childCount: composedNotes.length,

@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:octimemo/l10n/l10n.dart';
 import 'package:octimemo/notes_overview/notes_overview.dart';
-import 'package:octimemo/service_locator/service_locator.dart';
 
 class ActionRowOrFilter extends StatefulWidget {
-  const ActionRowOrFilter({super.key});
+  const ActionRowOrFilter({required this.viewModel, super.key});
+
+  final NotesOverviewViewModel viewModel;
 
   @override
   State<ActionRowOrFilter> createState() => _ActionRowOrFilterState();
@@ -20,7 +21,7 @@ class _ActionRowOrFilterState extends State<ActionRowOrFilter>
   final TextEditingController _searchController = TextEditingController();
   final FocusNode _searchFocusNode = FocusNode();
 
-  final viewModel = getIt<NotesOverviewViewModel>();
+  NotesOverviewViewModel get viewModel => widget.viewModel;
 
   @override
   void initState() {
@@ -115,7 +116,7 @@ class _ActionRowOrFilterState extends State<ActionRowOrFilter>
                           _ActionButton(
                             icon: Icons.date_range,
                             label: l10n.overviewDatePickerLabel,
-                            child: const DatePickerButton(),
+                            child: DatePickerButton(viewModel: viewModel),
                           ),
                           const SizedBox(width: 8),
                           _SearchToggleButton(

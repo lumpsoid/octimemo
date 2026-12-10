@@ -4,10 +4,11 @@ import 'package:flutter/material.dart';
 import 'package:octimemo/common/selected_builder.dart';
 import 'package:octimemo/l10n/l10n.dart';
 import 'package:octimemo/notes_overview/notes_overview.dart';
-import 'package:octimemo/service_locator/service_locator.dart';
 
 class GlobalInputField extends StatefulWidget {
-  const GlobalInputField({super.key});
+  const GlobalInputField({required this.viewModel, super.key});
+
+  final NotesOverviewViewModel viewModel;
 
   @override
   State<GlobalInputField> createState() => _GlobalInputFieldState();
@@ -18,7 +19,7 @@ class _GlobalInputFieldState extends State<GlobalInputField> {
   late TextEditingController _controller;
   late StreamSubscription<NotesOverviewEffect?> _effect;
 
-  final viewModel = getIt<NotesOverviewViewModel>();
+  NotesOverviewViewModel get viewModel => widget.viewModel;
 
   @override
   void initState() {

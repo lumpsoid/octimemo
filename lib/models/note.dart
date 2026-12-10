@@ -24,6 +24,7 @@ class Note extends Equatable {
           dateCreated: map['date_created'] as int,
           dateModified: map['date_modified'] as int,
         );
+
   /// The unique identifier of the note, time-based (see [Note.create]).
   final int id;
 

@@ -1,5 +1,6 @@
 import 'dart:typed_data';
 
+import 'package:octimemo/deps.dart';
 import 'package:octimemo/io/clipboard_io.dart';
 import 'package:octimemo/io/files_io.dart';
 import 'package:octimemo/io/notes_store.dart';
@@ -74,4 +75,20 @@ final class FakeFiles implements FilesIo {
     required Uint8List bytes,
   }) async =>
       saved.add((fileName: fileName, bytes: bytes));
+}
+
+/// Sets [Deps.current] to fakes and returns them; pass any to override.
+Deps useFakeDeps({
+  FakeNotesStore? notes,
+  FakeClipboard? clipboard,
+  FakeFiles? files,
+  DateTime? now,
+}) {
+  final clock = now ?? DateTime.utc(2026, 12, 10);
+  return Deps.current = Deps(
+    notes: notes ?? FakeNotesStore(),
+    copyText: (clipboard ?? FakeClipboard()).copy,
+    files: files ?? FakeFiles(),
+    now: () => clock,
+  );
 }

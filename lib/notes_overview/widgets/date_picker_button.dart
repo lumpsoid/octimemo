@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:octimemo/notes_overview/notes_overview.dart';
-import 'package:octimemo/service_locator/service_locator.dart';
 
 class DatePickerButton extends StatelessWidget {
-  const DatePickerButton({super.key});
+  const DatePickerButton({required this.viewModel, super.key});
+
+  final NotesOverviewViewModel viewModel;
 
   @override
   Widget build(BuildContext context) {
-    final viewModel = getIt<NotesOverviewViewModel>();
     return ValueListenableBuilder(
       valueListenable: viewModel.filters,
       builder: (context, filters, _) {

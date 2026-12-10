@@ -11,7 +11,6 @@ import 'package:octimemo/io/notes_store.dart';
 import 'package:octimemo/models/note.dart';
 import 'package:octimemo/notes_overview/core/notes_codec.dart';
 import 'package:octimemo/notes_overview/notes_overview.dart';
-import 'package:octimemo/service_locator/service_locator.dart';
 
 sealed class NotesOverviewEffect extends Equatable {
   const NotesOverviewEffect();
@@ -111,17 +110,20 @@ enum NotesOverviewStatus { loading, loaded, error }
 
 class NotesOverviewViewModel {
   NotesOverviewViewModel({
-    NotesStore? store,
-    CopyText copyText = copyToSystemClipboard,
-    FilesIo files = const PickerFiles(),
-  })  : _store = store ?? getIt<NotesStore>(),
+    required NotesStore store,
+    required CopyText copyText,
+    required FilesIo files,
+    required DateTime Function() now,
+  })  : _store = store,
         _copyText = copyText,
         _files = files,
+        _now = now,
         _effect = StreamController<NotesOverviewEffect?>.broadcast();
 
   final NotesStore _store;
   final CopyText _copyText;
   final FilesIo _files;
+  final DateTime Function() _now;
 
   // State ValueNotifiers
   Note? _lastDeletedNote; // Not a ValueNotifier, just internal state
@@ -200,7 +202,7 @@ class NotesOverviewViewModel {
   Future<void> addNote() async {
     final note = Note.create(
       body: editingState.value.text,
-      now: DateTime.now(),
+      now: _now(),
     );
     await _store.save(note);
     await _reloadNotes();
@@ -227,7 +229,7 @@ class NotesOverviewViewModel {
 
   Future<void> restoreNote() async {
     if (_lastDeletedNote != null) {
-      await _store.save(_lastDeletedNote!.rotateId(DateTime.now()));
+      await _store.save(_lastDeletedNote!.rotateId(_now()));
       await _reloadNotes();
     }
   }
@@ -297,7 +299,7 @@ class NotesOverviewViewModel {
   }
 
   Future<void> exportNotes() async {
-    final now = DateTime.now();
+    final now = _now();
     final timeStamp = '${now.year}-${now.month}-${now.day}';
     final fileName = 'notes_export_$timeStamp.json';
 

@@ -1,10 +1,10 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:octimemo/deps.dart';
 import 'package:octimemo/l10n/l10n.dart';
 import 'package:octimemo/notes_overview/notes_overview.dart';
 import 'package:octimemo/notes_overview/widgets/action_row.dart';
-import 'package:octimemo/service_locator/service_locator.dart';
 
 class NotesOverviewScreen extends StatefulWidget {
   const NotesOverviewScreen({super.key});
@@ -14,12 +14,19 @@ class NotesOverviewScreen extends StatefulWidget {
 }
 
 class _NotesOverviewScreenState extends State<NotesOverviewScreen> {
-  final viewModel = getIt<NotesOverviewViewModel>();
+  late final NotesOverviewViewModel viewModel;
   late StreamSubscription<NotesOverviewEffect?> _effect;
 
   @override
   void initState() {
     super.initState();
+    final deps = Deps.current;
+    viewModel = NotesOverviewViewModel(
+      store: deps.notes,
+      copyText: deps.copyText,
+      files: deps.files,
+      now: deps.now,
+    );
     _effect = viewModel.effect.listen(_processEffect);
     viewModel.init();
   }
@@ -162,10 +169,10 @@ class _NotesOverviewScreenState extends State<NotesOverviewScreen> {
               final width = MediaQuery.sizeOf(context).width * 0.6;
               return Column(
                 children: [
-                  const Expanded(
+                  Expanded(
                     child: Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 6),
-                      child: NotesList(),
+                      padding: const EdgeInsets.symmetric(horizontal: 6),
+                      child: NotesList(viewModel: viewModel),
                     ),
                   ),
                   Container(
@@ -181,16 +188,16 @@ class _NotesOverviewScreenState extends State<NotesOverviewScreen> {
                       ),
                     ),
                   ),
-                  const GlobalInputField(),
+                  GlobalInputField(viewModel: viewModel),
                   DecoratedBox(
                     decoration: BoxDecoration(
                       color: ColorScheme.of(context).surfaceContainerLow,
                     ),
-                    child: const SafeArea(
+                    child: SafeArea(
                       top: false,
                       left: false,
                       right: false,
-                      child: ActionRowOrFilter(),
+                      child: ActionRowOrFilter(viewModel: viewModel),
                     ),
                   ),
                 ],
