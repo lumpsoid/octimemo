@@ -52,6 +52,11 @@ class QueryFilter implements NoteFilter {
   @override
   bool apply(Note note) => note.body.toLowerCase().contains(_lowerQuery);
 
+  /// Whether every note this filter matches also matches [previous]: true
+  /// when this query contains [previous]'s, ignoring case.
+  bool narrows(QueryFilter previous) =>
+      _lowerQuery.contains(previous._lowerQuery);
+
   @override
   String get id => 'query_$query';
 

@@ -34,6 +34,16 @@ final class NoteFilters extends Equatable {
         .toIList();
   }
 
+  /// Whether every note these filters match also matches [previous], so
+  /// they can start from [previous]'s result instead of all notes.
+  bool narrows(NoteFilters previous) {
+    final previousQuery = previous.query;
+    final queryNarrows =
+        previousQuery == null || (query?.narrows(previousQuery) ?? false);
+    final dateNarrows = previous.date == null || previous.date == date;
+    return queryNarrows && dateNarrows;
+  }
+
   @override
   List<Object?> get props => [query, date];
 }
