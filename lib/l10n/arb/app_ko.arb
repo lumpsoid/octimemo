@@ -80,5 +80,6 @@
     "overviewNotificationSavedHidden": "저장됨, 현재 필터로 숨겨짐",
     "overviewNotificationShowButton": "보기",
     "noteActionEdit": "편집",
-    "overviewNotificationEditedText": "메모를 수정했습니다"
+    "overviewNotificationEditedText": "메모를 수정했습니다",
+    "retry": "다시 시도"
 }

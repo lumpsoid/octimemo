@@ -271,4 +271,7 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get overviewNotificationEditedText => 'Белешка је измењена';
+
+  @override
+  String get retry => 'Покушај поново';
 }

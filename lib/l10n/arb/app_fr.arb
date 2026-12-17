@@ -80,5 +80,6 @@
     "overviewNotificationSavedHidden": "Enregistrée, masquée par le filtre actuel",
     "overviewNotificationShowButton": "Afficher",
     "noteActionEdit": "Modifier",
-    "overviewNotificationEditedText": "Note modifiée"
+    "overviewNotificationEditedText": "Note modifiée",
+    "retry": "Réessayer"
 }

@@ -268,4 +268,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get overviewNotificationEditedText => 'تم تحديث الملاحظة';
+
+  @override
+  String get retry => 'إعادة المحاولة';
 }

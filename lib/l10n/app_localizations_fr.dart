@@ -272,4 +272,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get overviewNotificationEditedText => 'Note modifiée';
+
+  @override
+  String get retry => 'Réessayer';
 }

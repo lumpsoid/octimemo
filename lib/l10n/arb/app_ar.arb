@@ -80,5 +80,6 @@
     "overviewNotificationSavedHidden": "تم الحفظ، لكن التصفية الحالية تخفيها",
     "overviewNotificationShowButton": "إظهار",
     "noteActionEdit": "تحرير",
-    "overviewNotificationEditedText": "تم تحديث الملاحظة"
+    "overviewNotificationEditedText": "تم تحديث الملاحظة",
+    "retry": "إعادة المحاولة"
 }

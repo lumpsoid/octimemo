@@ -267,4 +267,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get overviewNotificationEditedText => 'อัปเดตโน้ตแล้ว';
+
+  @override
+  String get retry => 'ลองอีกครั้ง';
 }

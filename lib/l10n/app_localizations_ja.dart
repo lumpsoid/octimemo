@@ -260,4 +260,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get overviewNotificationEditedText => 'メモを更新しました';
+
+  @override
+  String get retry => '再試行';
 }

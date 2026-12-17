@@ -80,5 +80,6 @@
     "overviewNotificationSavedHidden": "Сачувано, скривено тренутним филтером",
     "overviewNotificationShowButton": "Прикажи",
     "noteActionEdit": "Уреди",
-    "overviewNotificationEditedText": "Белешка је измењена"
+    "overviewNotificationEditedText": "Белешка је измењена",
+    "retry": "Покушај поново"
 }

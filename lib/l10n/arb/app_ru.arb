@@ -80,5 +80,6 @@
     "overviewNotificationSavedHidden": "Сохранено, скрыто текущим фильтром",
     "overviewNotificationShowButton": "Показать",
     "noteActionEdit": "Редактировать",
-    "overviewNotificationEditedText": "Заметка изменена"
+    "overviewNotificationEditedText": "Заметка изменена",
+    "retry": "Повторить"
 }

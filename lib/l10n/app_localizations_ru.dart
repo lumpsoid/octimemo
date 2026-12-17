@@ -271,4 +271,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get overviewNotificationEditedText => 'Заметка изменена';
+
+  @override
+  String get retry => 'Повторить';
 }

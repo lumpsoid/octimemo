@@ -205,6 +205,21 @@ void main() {
     });
   });
 
+  test('retryLoad loads again after a failed load, and only then', () async {
+    store.failLoad = true;
+    await controller.load();
+    expect(state().load, const LoadFailed());
+
+    store.failLoad = false;
+    await controller.retryLoad();
+    expect(state().load, const AllLoaded());
+    expect(state().notes, [a, b]);
+
+    store.failLoad = true;
+    await controller.retryLoad();
+    expect(state().load, const AllLoaded());
+  });
+
   test('cancelEdit clears the input', () {
     controller
       ..startEdit(a)

@@ -94,6 +94,12 @@ final class OverviewState extends Equatable {
 
   OverviewState loadFailed() => _copy(load: const LoadFailed());
 
+  /// Loading again after it failed; any other load stays as it is.
+  OverviewState retryingLoad() => switch (load) {
+        LoadFailed() => _copy(load: const LoadingNotes()),
+        _ => this,
+      };
+
   /// The older notes failed to load; the newest stay shown.
   OverviewState olderLoadFailed() => switch (load) {
         LoadingOlder(:final olderThan) => _copy(load: OlderFailed(olderThan)),

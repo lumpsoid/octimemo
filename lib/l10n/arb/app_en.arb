@@ -163,5 +163,9 @@
     "overviewNotificationEditedText": "Note updated",
     "@overviewNotificationEditedText": {
         "description": "Snackbar after an edit is saved; it offers Undo"
+    },
+    "retry": "Retry",
+    "@retry": {
+        "description": "Button that tries a failed action again"
     }
 }
