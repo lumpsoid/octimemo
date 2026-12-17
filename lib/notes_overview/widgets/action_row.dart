@@ -174,6 +174,16 @@ class _ActionRowOrFilterState extends State<ActionRowOrFilter>
                               controller: _searchController,
                               focusNode: _searchFocusNode,
                               onChanged: controller.changeQuery,
+                              // Fills the bar and centres in it, with or
+                              // without the clear button: that button is
+                              // taller than a line, and without this the
+                              // text jumped to the top once it showed,
+                              // away from where the hint sat.
+                              expands: true,
+                              maxLines: null,
+                              keyboardType: TextInputType.text,
+                              textInputAction: TextInputAction.search,
+                              textAlignVertical: TextAlignVertical.center,
                               decoration: InputDecoration(
                                 hintText: l10n.overviewInputSearchHint,
                                 border: InputBorder.none,
