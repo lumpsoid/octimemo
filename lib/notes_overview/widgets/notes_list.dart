@@ -129,11 +129,25 @@ class _NotesListState extends State<NotesList> {
     final olderPending = load is LoadingOlder || load is OlderFailed;
     if (pass.isDone && pass.length == 0 && !olderPending) {
       final l10n = context.l10n;
+      // No notes at all: the empty screen is the introduction. No match
+      // under the filters: say so, and offer the way out.
+      if (pass.filters.isEmpty) {
+        return HowItWorks(
+          settings: settings,
+          heading: l10n.overviewNoNotesText,
+        );
+      }
       return Center(
-        child: Text(
-          pass.filters.isEmpty
-              ? l10n.overviewNoNotesText
-              : l10n.overviewNoMatchesText,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(l10n.overviewNoMatchesText),
+            const SizedBox(height: 8),
+            TextButton(
+              onPressed: widget.controller.clearFilters,
+              child: Text(l10n.overviewClearFiltersButton),
+            ),
+          ],
         ),
       );
     }

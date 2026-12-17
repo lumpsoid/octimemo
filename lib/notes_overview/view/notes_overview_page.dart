@@ -161,6 +161,18 @@ class _NotesOverviewScreenState extends State<NotesOverviewScreen> {
     );
   }
 
+  /// Closes the options sheet and opens the introduction.
+  void _openHowItWorks(BuildContext sheetContext) {
+    Navigator.pop(sheetContext);
+    unawaited(
+      Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (_) => HowItWorksPage(settings: widget.settings.state),
+        ),
+      ),
+    );
+  }
+
   /// Closes the options sheet and shows the app's name, version and
   /// licences.
   void _showAbout(BuildContext sheetContext) {
@@ -202,6 +214,11 @@ class _NotesOverviewScreenState extends State<NotesOverviewScreen> {
                 leading: const Icon(Icons.settings_outlined),
                 title: Text(l10n.overviewSettingsOptionText),
                 onTap: () => _openSettings(sheetContext),
+              ),
+              ListTile(
+                leading: const Icon(Icons.help_outline),
+                title: Text(l10n.howItWorksTitle),
+                onTap: () => _openHowItWorks(sheetContext),
               ),
               ListTile(
                 leading: const Icon(Icons.info_outline),

@@ -88,5 +88,15 @@
     "failedFileWriteText": "Impossibile scrivere il file di backup. Riprova o scegli un'altra posizione.",
     "failedFileReadText": "Impossibile leggere il file. Riprova o scegli un altro file.",
     "failedImportStoreText": "Impossibile salvare le note importate, quindi non è cambiato nulla. Riprova.",
-    "overviewAboutOptionText": "Informazioni"
+    "overviewAboutOptionText": "Informazioni",
+    "howItWorksTitle": "Come funziona",
+    "howItWorksIntro": "Ecco come funziona Octimemo:",
+    "howItWorksWrite": "Scrivi nel campo in basso, poi tocca la freccia per salvare. Invio va a capo.",
+    "howItWorksWriteEnterSends": "Scrivi nel campo in basso, poi premi Invio o tocca la freccia per salvare.",
+    "howItWorksUndo": "Annulla, nel messaggio che segue, ripristina una nota eliminata.",
+    "howItWorksLongPress": "Tieni premuta una nota per modificarla, copiarla o eliminarla.",
+    "howItWorksOptions": "Opzioni nella barra in basso: backup, impostazioni e questa guida.",
+    "howItWorksSearch": "Cerca nelle tue note.",
+    "howItWorksDate": "Mostra solo le note di un giorno.",
+    "overviewClearFiltersButton": "Rimuovi filtri"
 }

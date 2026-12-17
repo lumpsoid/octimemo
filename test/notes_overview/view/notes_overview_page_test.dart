@@ -5,9 +5,11 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:octimemo/app/app.dart';
+import 'package:octimemo/l10n/app_localizations.dart';
 import 'package:octimemo/models/note.dart';
 import 'package:octimemo/notes_overview/notes_overview.dart';
 import 'package:octimemo/settings/settings.dart';
+import 'package:octimemo/theme/theme.dart';
 
 import '../../helpers/fakes.dart';
 import '../../helpers/helpers.dart';
@@ -64,6 +66,139 @@ void main() {
     expect(find.byType(SettingsPage), findsOneWidget);
   });
 
+  group('the introduction', () {
+    testWidgets('an empty list shows the whole flow', (tester) async {
+      useFakeDeps();
+      await tester.pumpApp(overviewScreen());
+      await tester.pumpAndSettle();
+
+      expect(find.text('No notes'), findsOneWidget);
+      expect(find.text("Here's how Octimemo works:"), findsOneWidget);
+      expect(
+        find.text(
+          'Write in the field at the bottom, then tap the arrow to save. '
+          'Enter starts a new line.',
+        ),
+        findsOneWidget,
+      );
+      expect(find.text('Swipe right to edit, left to delete'), findsOneWidget);
+      expect(
+        find.text('Undo in the message that follows brings a deleted note '
+            'back.'),
+        findsOneWidget,
+      );
+      expect(
+        find.text('Long-press a note to edit, copy or delete it.'),
+        findsOneWidget,
+      );
+      expect(
+        find.text('Options in the bar below: backup, settings and this guide.'),
+        findsOneWidget,
+      );
+      expect(find.text('Search your notes.'), findsOneWidget);
+      expect(find.text('Show only the notes of one day.'), findsOneWidget);
+    });
+
+    testWidgets('follows the swipe and Enter settings', (tester) async {
+      useFakeDeps();
+      await tester.pumpApp(
+        overviewScreen(
+          const Settings(swipe: SwipeLayout.editTowardStart, enterSends: true),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('Swipe left to edit, right to delete'), findsOneWidget);
+      expect(find.text('Swipe right to edit, left to delete'), findsNothing);
+      expect(
+        find.text(
+          'Write in the field at the bottom, then press Enter or tap the '
+          'arrow to save.',
+        ),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('fits the largest text size in the black theme',
+        (tester) async {
+      useFakeDeps();
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: NotesTheme.black,
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: MediaQuery(
+            data: const MediaQueryData(textScaler: TextScaler.linear(2)),
+            child: overviewScreen(const Settings(textSize: TextSize.largest)),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(tester.takeException(), isNull);
+      await tester.dragUntilVisible(
+        find.text('Show only the notes of one day.'),
+        find.byType(HowItWorks),
+        const Offset(0, -200),
+      );
+      expect(find.text('Show only the notes of one day.'), findsOneWidget);
+    });
+
+    testWidgets('reads one step at a time, in order', (tester) async {
+      useFakeDeps();
+      final semantics = tester.ensureSemantics();
+      await tester.pumpApp(overviewScreen());
+      await tester.pumpAndSettle();
+
+      expect(
+        find.semantics.byLabel(
+          RegExp('^Swipe right to edit, left to delete\nUndo'),
+        ),
+        findsOne,
+      );
+      final labels = [
+        for (final step in ['Write in', 'Swipe right', 'Long-press', 'Options'])
+          tester.getRect(find.textContaining(step)).top,
+      ];
+      expect(labels, orderedEquals([...labels]..sort()));
+      semantics.dispose();
+    });
+
+    testWidgets('the options sheet opens it when notes exist', (tester) async {
+      useFakeDeps(notes: FakeNotesStore([note]));
+      await tester.pumpApp(overviewScreen());
+      await tester.pumpAndSettle();
+      expect(find.byType(HowItWorks), findsNothing);
+
+      await tester.tap(find.widgetWithIcon(IconButton, Icons.more_vert));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('How it works'));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(HowItWorksPage), findsOneWidget);
+      expect(
+        find.text('Long-press a note to edit, copy or delete it.'),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('no match offers to clear the filters', (tester) async {
+      useFakeDeps(notes: FakeNotesStore([note]));
+      await tester.pumpApp(overviewScreen());
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithIcon(IconButton, Icons.search));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField).last, 'zzz');
+      await tester.pumpAndSettle();
+
+      expect(find.text('No matching notes'), findsOneWidget);
+      expect(find.byType(HowItWorks), findsNothing);
+      await tester.tap(find.text('Clear filters'));
+      await tester.pumpAndSettle();
+      expect(find.text('stored note'), findsOneWidget);
+    });
+  });
+
   testWidgets('works again after the page is unmounted and remounted',
       (tester) async {
     useFakeDeps(notes: FakeNotesStore([note]));
@@ -85,7 +220,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField), 'hello');
     await tester.pump();
-    await tester.tap(find.byIcon(Icons.send));
+    await tester.tap(find.widgetWithIcon(IconButton, Icons.send));
     await tester.pumpAndSettle();
 
     expect(
@@ -197,7 +332,7 @@ void main() {
       expect(find.text('Editing note · 2026-12-01 09:05'), findsOneWidget);
 
       await tester.enterText(find.byType(TextField).first, 'changed');
-      await tester.tap(find.byIcon(Icons.send));
+      await tester.tap(find.widgetWithIcon(IconButton, Icons.send));
       await tester.pumpAndSettle();
       expect(label, findsNothing);
     });
@@ -346,7 +481,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField).first, 'rewritten');
     await tester.pump();
-    await tester.tap(find.byIcon(Icons.send));
+    await tester.tap(find.widgetWithIcon(IconButton, Icons.send));
     await tester.pumpAndSettle();
 
     expect(find.text('Note updated'), findsOneWidget);
@@ -378,7 +513,7 @@ void main() {
       await tester.pumpAndSettle();
       await tester.enterText(find.byType(TextField).first, 'keep me');
       await tester.pump();
-      await tester.tap(find.byIcon(Icons.send));
+      await tester.tap(find.widgetWithIcon(IconButton, Icons.send));
       await tester.pumpAndSettle();
 
       expect(find.textContaining("Couldn't save the note"), findsOneWidget);
@@ -436,7 +571,7 @@ void main() {
     useFakeDeps();
     await tester.pumpApp(overviewScreen());
     await tester.pumpAndSettle();
-    await tester.tap(find.byIcon(Icons.more_vert));
+    await tester.tap(find.widgetWithIcon(IconButton, Icons.more_vert));
     await tester.pumpAndSettle();
     await tester.tap(find.text('About'));
     await tester.pumpAndSettle();
@@ -523,7 +658,7 @@ void main() {
 
     await tester.pumpApp(overviewScreen());
     await tester.pumpAndSettle();
-    await tester.tap(find.byIcon(Icons.search));
+    await tester.tap(find.widgetWithIcon(IconButton, Icons.search));
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField).last, 'apple');
     await tester.pumpAndSettle();
@@ -536,12 +671,7 @@ void main() {
     useFakeDeps();
     bool sendEnabled() =>
         tester
-            .widget<IconButton>(
-              find.ancestor(
-                of: find.byIcon(Icons.send),
-                matching: find.byType(IconButton),
-              ),
-            )
+            .widget<IconButton>(find.widgetWithIcon(IconButton, Icons.send))
             .onPressed !=
         null;
 
@@ -581,7 +711,7 @@ void main() {
       isSemantics(tooltip: 'Cancel editing'),
     );
 
-    await tester.tap(find.byIcon(Icons.search));
+    await tester.tap(find.widgetWithIcon(IconButton, Icons.search));
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField).last, 'stored');
     await tester.pumpAndSettle();
@@ -671,7 +801,7 @@ void main() {
     Future<void> saveNew(WidgetTester tester) async {
       await tester.enterText(find.byType(TextField).first, 'brand new');
       await tester.pump();
-      await tester.tap(find.byIcon(Icons.send));
+      await tester.tap(find.widgetWithIcon(IconButton, Icons.send));
       await tester.pumpAndSettle();
       expect(find.text('Saved, hidden by the current filter'), findsOneWidget);
       expect(find.text('brand new'), findsNothing);
@@ -684,7 +814,7 @@ void main() {
       useFakeDeps(notes: FakeNotesStore([note]));
       await tester.pumpApp(overviewScreen());
       await tester.pumpAndSettle();
-      await tester.tap(find.byIcon(Icons.search));
+      await tester.tap(find.widgetWithIcon(IconButton, Icons.search));
       await tester.pumpAndSettle();
       await tester.enterText(find.byType(TextField).last, 'stored');
       await tester.pumpAndSettle();
@@ -732,7 +862,7 @@ void main() {
     /// notes row, without scrolling past the newest page. Pumps for a
     /// while instead of settling: the row's spinner never settles.
     Future<void> searchForNothing(WidgetTester tester) async {
-      await tester.tap(find.byIcon(Icons.search));
+      await tester.tap(find.widgetWithIcon(IconButton, Icons.search));
       await tester.pump();
       await tester.pump(const Duration(seconds: 1));
       await tester.enterText(find.byType(TextField).last, 'nothing matches');
@@ -785,7 +915,7 @@ void main() {
 
     await tester.pumpApp(overviewScreen());
     await tester.pumpAndSettle();
-    await tester.tap(find.byIcon(Icons.more_vert));
+    await tester.tap(find.widgetWithIcon(IconButton, Icons.more_vert));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Settings'));
     await tester.pumpAndSettle();

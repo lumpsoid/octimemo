@@ -286,4 +286,34 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get overviewAboutOptionText => '정보';
+
+  @override
+  String get howItWorksTitle => '사용 방법';
+
+  @override
+  String get howItWorksIntro => 'Octimemo 사용 방법:';
+
+  @override
+  String get howItWorksWrite => '아래 입력란에 쓰고 화살표를 눌러 저장하세요. Enter 키는 줄을 바꿉니다.';
+
+  @override
+  String get howItWorksWriteEnterSends => '아래 입력란에 쓰고 Enter 키나 화살표를 눌러 저장하세요.';
+
+  @override
+  String get howItWorksUndo => '이어서 나오는 메시지의 실행 취소로 삭제한 메모를 되돌릴 수 있습니다.';
+
+  @override
+  String get howItWorksLongPress => '메모를 길게 누르면 편집, 복사, 삭제할 수 있습니다.';
+
+  @override
+  String get howItWorksOptions => '아래 막대의 옵션: 백업, 설정, 이 안내.';
+
+  @override
+  String get howItWorksSearch => '메모를 검색합니다.';
+
+  @override
+  String get howItWorksDate => '하루치 메모만 표시합니다.';
+
+  @override
+  String get overviewClearFiltersButton => '필터 해제';
 }

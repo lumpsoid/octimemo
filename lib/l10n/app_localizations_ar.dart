@@ -297,4 +297,39 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get overviewAboutOptionText => 'حول التطبيق';
+
+  @override
+  String get howItWorksTitle => 'طريقة الاستخدام';
+
+  @override
+  String get howItWorksIntro => 'إليك طريقة عمل Octimemo:';
+
+  @override
+  String get howItWorksWrite =>
+      'اكتب في الحقل بالأسفل، ثم اضغط على السهم للحفظ. مفتاح الإدخال يبدأ سطرًا جديدًا.';
+
+  @override
+  String get howItWorksWriteEnterSends =>
+      'اكتب في الحقل بالأسفل، ثم اضغط مفتاح الإدخال أو السهم للحفظ.';
+
+  @override
+  String get howItWorksUndo =>
+      'زر التراجع في الرسالة التالية يعيد الملاحظة المحذوفة.';
+
+  @override
+  String get howItWorksLongPress =>
+      'اضغط مطولًا على ملاحظة لتحريرها أو نسخها أو حذفها.';
+
+  @override
+  String get howItWorksOptions =>
+      'الخيارات في الشريط بالأسفل: النسخ الاحتياطي والإعدادات وهذا الدليل.';
+
+  @override
+  String get howItWorksSearch => 'ابحث في ملاحظاتك.';
+
+  @override
+  String get howItWorksDate => 'اعرض ملاحظات يوم واحد فقط.';
+
+  @override
+  String get overviewClearFiltersButton => 'مسح عوامل التصفية';
 }

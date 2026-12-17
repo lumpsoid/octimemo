@@ -295,4 +295,37 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get overviewAboutOptionText => 'เกี่ยวกับ';
+
+  @override
+  String get howItWorksTitle => 'วิธีใช้งาน';
+
+  @override
+  String get howItWorksIntro => 'วิธีใช้ Octimemo:';
+
+  @override
+  String get howItWorksWrite =>
+      'พิมพ์ในช่องด้านล่าง แล้วแตะลูกศรเพื่อบันทึก ปุ่ม Enter ขึ้นบรรทัดใหม่';
+
+  @override
+  String get howItWorksWriteEnterSends =>
+      'พิมพ์ในช่องด้านล่าง แล้วกด Enter หรือแตะลูกศรเพื่อบันทึก';
+
+  @override
+  String get howItWorksUndo => 'เลิกทำในข้อความที่ตามมาจะนำโน้ตที่ลบกลับมา';
+
+  @override
+  String get howItWorksLongPress => 'แตะโน้ตค้างไว้เพื่อแก้ไข คัดลอก หรือลบ';
+
+  @override
+  String get howItWorksOptions =>
+      'ตัวเลือกในแถบด้านล่าง: สำรองข้อมูล การตั้งค่า และคู่มือนี้';
+
+  @override
+  String get howItWorksSearch => 'ค้นหาโน้ตของคุณ';
+
+  @override
+  String get howItWorksDate => 'แสดงเฉพาะโน้ตของวันเดียว';
+
+  @override
+  String get overviewClearFiltersButton => 'ล้างตัวกรอง';
 }

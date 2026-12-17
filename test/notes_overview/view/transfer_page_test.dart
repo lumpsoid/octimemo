@@ -18,7 +18,7 @@ void main() {
   final other = _note(2, 'imported note');
 
   Future<void> openFromMenu(WidgetTester tester, String option) async {
-    await tester.tap(find.byIcon(Icons.more_vert));
+    await tester.tap(find.widgetWithIcon(IconButton, Icons.more_vert));
     await tester.pumpAndSettle();
     await tester.tap(find.text(option));
     await tester.pumpAndSettle();
@@ -129,7 +129,7 @@ void main() {
       await tester.pump(const Duration(seconds: 1));
     }
 
-    await tester.tap(find.byIcon(Icons.more_vert));
+    await tester.tap(find.widgetWithIcon(IconButton, Icons.more_vert));
     await pumpTransition();
     await tester.tap(find.text('Export'));
     await pumpTransition();

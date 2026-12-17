@@ -301,4 +301,39 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get overviewAboutOptionText => 'Про застосунок';
+
+  @override
+  String get howItWorksTitle => 'Як це працює';
+
+  @override
+  String get howItWorksIntro => 'Ось як працює Octimemo:';
+
+  @override
+  String get howItWorksWrite =>
+      'Напишіть текст у полі внизу й натисніть стрілку, щоб зберегти. Enter починає новий рядок.';
+
+  @override
+  String get howItWorksWriteEnterSends =>
+      'Напишіть текст у полі внизу й натисніть Enter або стрілку, щоб зберегти.';
+
+  @override
+  String get howItWorksUndo =>
+      'Кнопка «Скасувати» в повідомленні, що з\'явиться, поверне видалену нотатку.';
+
+  @override
+  String get howItWorksLongPress =>
+      'Натисніть і утримуйте нотатку, щоб змінити, скопіювати чи видалити її.';
+
+  @override
+  String get howItWorksOptions =>
+      'Меню на панелі внизу: резервна копія, налаштування й ця довідка.';
+
+  @override
+  String get howItWorksSearch => 'Пошук у нотатках.';
+
+  @override
+  String get howItWorksDate => 'Показати нотатки лише за один день.';
+
+  @override
+  String get overviewClearFiltersButton => 'Скинути фільтри';
 }

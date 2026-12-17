@@ -198,5 +198,45 @@
     "overviewAboutOptionText": "About",
     "@overviewAboutOptionText": {
         "description": "Options sheet entry that shows the app's name, version and licences"
+    },
+    "howItWorksTitle": "How it works",
+    "@howItWorksTitle": {
+        "description": "Title of the app introduction, and its entry in the options sheet"
+    },
+    "howItWorksIntro": "Here's how Octimemo works:",
+    "@howItWorksIntro": {
+        "description": "Line under 'No notes' that introduces the steps of the app introduction"
+    },
+    "howItWorksWrite": "Write in the field at the bottom, then tap the arrow to save. Enter starts a new line.",
+    "@howItWorksWrite": {
+        "description": "Introduction step when Enter starts a new line: how to write and save a note; 'the arrow' is the send button"
+    },
+    "howItWorksWriteEnterSends": "Write in the field at the bottom, then press Enter or tap the arrow to save.",
+    "@howItWorksWriteEnterSends": {
+        "description": "Introduction step when Enter saves the note; 'the arrow' is the send button"
+    },
+    "howItWorksUndo": "Undo in the message that follows brings a deleted note back.",
+    "@howItWorksUndo": {
+        "description": "Introduction: follows the swipe directions; the message after a delete offers Undo"
+    },
+    "howItWorksLongPress": "Long-press a note to edit, copy or delete it.",
+    "@howItWorksLongPress": {
+        "description": "Introduction step: long-pressing a note opens its actions"
+    },
+    "howItWorksOptions": "Options in the bar below: backup, settings and this guide.",
+    "@howItWorksOptions": {
+        "description": "Introduction step: the options button in the bottom bar"
+    },
+    "howItWorksSearch": "Search your notes.",
+    "@howItWorksSearch": {
+        "description": "Introduction step: the search button in the bottom bar"
+    },
+    "howItWorksDate": "Show only the notes of one day.",
+    "@howItWorksDate": {
+        "description": "Introduction step: the date filter button in the bottom bar"
+    },
+    "overviewClearFiltersButton": "Clear filters",
+    "@overviewClearFiltersButton": {
+        "description": "Button under 'No matching notes' that closes search and clears the date filter"
     }
 }

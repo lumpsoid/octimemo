@@ -88,5 +88,15 @@
     "failedFileWriteText": "Het back-upbestand kon niet worden geschreven. Probeer het opnieuw of kies een andere plek.",
     "failedFileReadText": "Dat bestand kon niet worden gelezen. Probeer het opnieuw of kies een ander bestand.",
     "failedImportStoreText": "De geïmporteerde notities konden niet worden opgeslagen; er is niets veranderd. Probeer het opnieuw.",
-    "overviewAboutOptionText": "Over"
+    "overviewAboutOptionText": "Over",
+    "howItWorksTitle": "Zo werkt het",
+    "howItWorksIntro": "Zo werkt Octimemo:",
+    "howItWorksWrite": "Schrijf in het veld onderaan en tik op de pijl om op te slaan. Enter begint een nieuwe regel.",
+    "howItWorksWriteEnterSends": "Schrijf in het veld onderaan en druk op Enter of tik op de pijl om op te slaan.",
+    "howItWorksUndo": "Ongedaan maken in het bericht dat volgt haalt een verwijderde notitie terug.",
+    "howItWorksLongPress": "Houd een notitie ingedrukt om haar te bewerken, kopiëren of verwijderen.",
+    "howItWorksOptions": "Opties in de balk onderaan: back-up, instellingen en deze uitleg.",
+    "howItWorksSearch": "Doorzoek je notities.",
+    "howItWorksDate": "Toon alleen de notities van één dag.",
+    "overviewClearFiltersButton": "Filters wissen"
 }

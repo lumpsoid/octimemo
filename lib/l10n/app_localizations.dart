@@ -657,6 +657,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'About'**
   String get overviewAboutOptionText;
+
+  /// Title of the app introduction, and its entry in the options sheet
+  ///
+  /// In en, this message translates to:
+  /// **'How it works'**
+  String get howItWorksTitle;
+
+  /// Line under 'No notes' that introduces the steps of the app introduction
+  ///
+  /// In en, this message translates to:
+  /// **'Here\'s how Octimemo works:'**
+  String get howItWorksIntro;
+
+  /// Introduction step when Enter starts a new line: how to write and save a note; 'the arrow' is the send button
+  ///
+  /// In en, this message translates to:
+  /// **'Write in the field at the bottom, then tap the arrow to save. Enter starts a new line.'**
+  String get howItWorksWrite;
+
+  /// Introduction step when Enter saves the note; 'the arrow' is the send button
+  ///
+  /// In en, this message translates to:
+  /// **'Write in the field at the bottom, then press Enter or tap the arrow to save.'**
+  String get howItWorksWriteEnterSends;
+
+  /// Introduction: follows the swipe directions; the message after a delete offers Undo
+  ///
+  /// In en, this message translates to:
+  /// **'Undo in the message that follows brings a deleted note back.'**
+  String get howItWorksUndo;
+
+  /// Introduction step: long-pressing a note opens its actions
+  ///
+  /// In en, this message translates to:
+  /// **'Long-press a note to edit, copy or delete it.'**
+  String get howItWorksLongPress;
+
+  /// Introduction step: the options button in the bottom bar
+  ///
+  /// In en, this message translates to:
+  /// **'Options in the bar below: backup, settings and this guide.'**
+  String get howItWorksOptions;
+
+  /// Introduction step: the search button in the bottom bar
+  ///
+  /// In en, this message translates to:
+  /// **'Search your notes.'**
+  String get howItWorksSearch;
+
+  /// Introduction step: the date filter button in the bottom bar
+  ///
+  /// In en, this message translates to:
+  /// **'Show only the notes of one day.'**
+  String get howItWorksDate;
+
+  /// Button under 'No matching notes' that closes search and clears the date filter
+  ///
+  /// In en, this message translates to:
+  /// **'Clear filters'**
+  String get overviewClearFiltersButton;
 }
 
 class _AppLocalizationsDelegate

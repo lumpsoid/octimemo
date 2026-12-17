@@ -88,5 +88,15 @@
     "failedFileWriteText": "No se pudo escribir el archivo de copia de seguridad. Inténtalo de nuevo o elige otro lugar para guardarlo.",
     "failedFileReadText": "No se pudo leer ese archivo. Inténtalo de nuevo o elige otro archivo.",
     "failedImportStoreText": "No se pudieron guardar las notas importadas, así que no cambió nada. Inténtalo de nuevo.",
-    "overviewAboutOptionText": "Acerca de"
+    "overviewAboutOptionText": "Acerca de",
+    "howItWorksTitle": "Cómo funciona",
+    "howItWorksIntro": "Así funciona Octimemo:",
+    "howItWorksWrite": "Escribe en el campo de abajo y toca la flecha para guardar. Intro empieza una línea nueva.",
+    "howItWorksWriteEnterSends": "Escribe en el campo de abajo y pulsa Intro o toca la flecha para guardar.",
+    "howItWorksUndo": "Deshacer, en el mensaje que aparece, recupera una nota eliminada.",
+    "howItWorksLongPress": "Mantén pulsada una nota para editarla, copiarla o eliminarla.",
+    "howItWorksOptions": "Opciones en la barra de abajo: copia de seguridad, ajustes y esta guía.",
+    "howItWorksSearch": "Busca en tus notas.",
+    "howItWorksDate": "Muestra solo las notas de un día.",
+    "overviewClearFiltersButton": "Quitar filtros"
 }
