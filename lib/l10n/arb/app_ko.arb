@@ -47,7 +47,7 @@
     "settingsLanguageSystem": "시스템 언어",
     "settingsNotesSection": "메모",
     "settingsDateTitle": "날짜 형식",
-    "settingsDateIso": "ISO",
+    "settingsDateIso": "연-월-일",
     "settingsDateRegional": "지역 형식",
     "settingsDateRelative": "상대 시간",
     "dateJustNow": "방금",

@@ -68,7 +68,7 @@
     "settingsLanguageSystem": "System default",
     "settingsNotesSection": "Notes",
     "settingsDateTitle": "Date format",
-    "settingsDateIso": "ISO",
+    "settingsDateIso": "Year-month-day",
     "settingsDateRegional": "Regional",
     "settingsDateRelative": "Relative",
     "dateJustNow": "just now",

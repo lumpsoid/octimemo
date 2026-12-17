@@ -155,7 +155,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsDateTitle => 'Date format';
 
   @override
-  String get settingsDateIso => 'ISO';
+  String get settingsDateIso => 'Year-month-day';
 
   @override
   String get settingsDateRegional => 'Regional';

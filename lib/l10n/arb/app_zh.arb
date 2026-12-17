@@ -47,7 +47,7 @@
     "settingsLanguageSystem": "跟随系统",
     "settingsNotesSection": "笔记",
     "settingsDateTitle": "日期格式",
-    "settingsDateIso": "ISO",
+    "settingsDateIso": "年-月-日",
     "settingsDateRegional": "地区格式",
     "settingsDateRelative": "相对时间",
     "dateJustNow": "刚刚",

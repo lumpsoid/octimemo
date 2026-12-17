@@ -47,7 +47,7 @@
     "settingsLanguageSystem": "システムの言語",
     "settingsNotesSection": "メモ",
     "settingsDateTitle": "日付の形式",
-    "settingsDateIso": "ISO",
+    "settingsDateIso": "年-月-日",
     "settingsDateRegional": "地域の形式",
     "settingsDateRelative": "相対",
     "dateJustNow": "たった今",

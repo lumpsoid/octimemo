@@ -158,7 +158,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get settingsDateTitle => 'Datumnotatie';
 
   @override
-  String get settingsDateIso => 'ISO';
+  String get settingsDateIso => 'Jaar-maand-dag';
 
   @override
   String get settingsDateRegional => 'Regionaal';

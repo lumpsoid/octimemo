@@ -150,7 +150,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsDateTitle => '日期格式';
 
   @override
-  String get settingsDateIso => 'ISO';
+  String get settingsDateIso => '年-月-日';
 
   @override
   String get settingsDateRegional => '地区格式';

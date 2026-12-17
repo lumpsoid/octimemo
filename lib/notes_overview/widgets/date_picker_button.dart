@@ -53,10 +53,13 @@ class DatePickerButton extends StatelessWidget {
           tooltip: dateSelected
               ? context.l10n.overviewDateFilterClear
               : context.l10n.overviewDatePickerLabel,
-          color: ColorScheme.of(context).onSurfaceVariant,
           icon: Icon(buttonIcon),
-          padding: const EdgeInsets.fromLTRB(8, 0, 20, 0),
           onPressed: onTap,
+          // Styled as its siblings in the action row.
+          style: IconButton.styleFrom(
+            backgroundColor: ColorScheme.of(context).surfaceContainerLow,
+            foregroundColor: ColorScheme.of(context).onSurface,
+          ),
         );
       },
     );

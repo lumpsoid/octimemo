@@ -155,7 +155,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String get settingsDateTitle => 'รูปแบบวันที่';
 
   @override
-  String get settingsDateIso => 'ISO';
+  String get settingsDateIso => 'ปี-เดือน-วัน';
 
   @override
   String get settingsDateRegional => 'ตามภูมิภาค';
