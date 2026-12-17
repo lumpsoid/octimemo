@@ -35,6 +35,12 @@ class _NoteCardState extends State<NoteCard> {
   bool _pastThreshold = false;
   bool _releasedPastThreshold = false;
 
+  /// Counts dismisses, for the Dismissible's key. A failed delete puts the
+  /// note back, possibly before the list has rebuilt without it; this
+  /// card's element is then reused, and the old, dismissed Dismissible
+  /// would stay in the tree, which asserts. A new key gives a fresh one.
+  int _dismissals = 0;
+
   // Dismissible acts on a fast flick however short the drag, and a vertical
   // scroll that curves sideways is such a flick. So a swipe acts only if the
   // finger lifted with the card dragged past the threshold. onUpdate keeps
@@ -178,7 +184,7 @@ class _NoteCardState extends State<NoteCard> {
         onPointerUp: _onPointerEnd,
         onPointerCancel: _onPointerEnd,
         child: Dismissible(
-          key: Key(note.id.toString()),
+          key: ValueKey((note.id, _dismissals)),
           resizeDuration: const Duration(milliseconds: 200),
           background: _swipeBackground(DismissDirection.startToEnd),
           secondaryBackground: _swipeBackground(DismissDirection.endToStart),
@@ -196,8 +202,10 @@ class _NoteCardState extends State<NoteCard> {
           },
           // The controller removes the note from state synchronously, before
           // the store call, so the dismissed card leaves the list at once.
-          onDismissed: (_) async =>
-              widget.report(await widget.controller.delete(note.id)),
+          onDismissed: (_) async {
+            setState(() => _dismissals++);
+            widget.report(await widget.controller.delete(note.id));
+          },
           child: InkWell(
             borderRadius: BorderRadius.circular(3),
             overlayColor: WidgetStateProperty.all(

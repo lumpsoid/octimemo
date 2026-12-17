@@ -358,6 +358,17 @@ void main() {
     expect(store.stored, [note]);
   });
 
+  testWidgets('a swipe delete that fails puts the card back', (tester) async {
+    useFakeDeps(notes: FakeNotesStore([note])..failWrites = true);
+    await tester.pumpApp(overviewScreen());
+    await tester.pumpAndSettle();
+    await tester.drag(find.text('stored note'), const Offset(-500, 0));
+    await tester.pumpAndSettle();
+
+    expect(tester.takeException(), isNull);
+    expect(find.text('stored note'), findsOneWidget);
+  });
+
   testWidgets('a short fast flick left does not delete', (tester) async {
     final store = FakeNotesStore([note]);
     useFakeDeps(notes: store);
