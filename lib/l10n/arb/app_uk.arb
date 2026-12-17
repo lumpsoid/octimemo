@@ -78,5 +78,6 @@
     "overviewCancelEditTooltip": "Скасувати редагування",
     "overviewDateFilterClear": "Скинути фільтр за датою",
     "overviewNotificationSavedHidden": "Збережено, приховано поточним фільтром",
-    "overviewNotificationShowButton": "Показати"
+    "overviewNotificationShowButton": "Показати",
+    "noteActionEdit": "Редагувати"
 }

@@ -78,5 +78,6 @@
     "overviewCancelEditTooltip": "Откажи уређивање",
     "overviewDateFilterClear": "Уклони филтер по датуму",
     "overviewNotificationSavedHidden": "Сачувано, скривено тренутним филтером",
-    "overviewNotificationShowButton": "Прикажи"
+    "overviewNotificationShowButton": "Прикажи",
+    "noteActionEdit": "Уреди"
 }

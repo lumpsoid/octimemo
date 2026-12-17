@@ -78,5 +78,6 @@
     "overviewCancelEditTooltip": "Bewerken annuleren",
     "overviewDateFilterClear": "Datumfilter wissen",
     "overviewNotificationSavedHidden": "Opgeslagen, verborgen door het huidige filter",
-    "overviewNotificationShowButton": "Tonen"
+    "overviewNotificationShowButton": "Tonen",
+    "noteActionEdit": "Bewerken"
 }

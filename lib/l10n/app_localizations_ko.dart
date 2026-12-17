@@ -253,4 +253,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get overviewNotificationShowButton => '보기';
+
+  @override
+  String get noteActionEdit => '편집';
 }

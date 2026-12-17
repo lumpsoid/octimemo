@@ -191,6 +191,74 @@ void main() {
     });
   });
 
+  group('the long-press action sheet', () {
+    final card = find.descendant(
+      of: find.byType(NoteCard),
+      matching: find.text('stored note'),
+    );
+
+    Future<void> choose(WidgetTester tester, String action) async {
+      await tester.longPress(card);
+      await tester.pumpAndSettle();
+      expect(find.text('Edit'), findsOneWidget);
+      expect(find.text('Copy'), findsOneWidget);
+      expect(find.text('Delete'), findsOneWidget);
+      await tester.tap(find.text(action));
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('Edit puts the note in the input', (tester) async {
+      useFakeDeps(notes: FakeNotesStore([note]));
+      await tester.pumpApp(overviewScreen());
+      await tester.pumpAndSettle();
+
+      await choose(tester, 'Edit');
+      expect(find.textContaining('Editing note'), findsOneWidget);
+    });
+
+    testWidgets('Copy copies the body', (tester) async {
+      final clipboard = FakeClipboard();
+      useFakeDeps(notes: FakeNotesStore([note]), clipboard: clipboard);
+      await tester.pumpApp(overviewScreen());
+      await tester.pumpAndSettle();
+
+      await choose(tester, 'Copy');
+      expect(clipboard.copied, ['stored note']);
+    });
+
+    testWidgets('Delete deletes with undo', (tester) async {
+      final store = FakeNotesStore([note]);
+      useFakeDeps(notes: store);
+      await tester.pumpApp(overviewScreen());
+      await tester.pumpAndSettle();
+
+      await choose(tester, 'Delete');
+      expect(store.stored, isEmpty);
+      expect(card, findsNothing);
+      await tester.tap(find.text('Undo'));
+      await tester.pumpAndSettle();
+      expect(card, findsOneWidget);
+    });
+
+    testWidgets('Delete asks first when the setting says so', (tester) async {
+      final store = FakeNotesStore([note]);
+      useFakeDeps(notes: store);
+      await tester.pumpApp(overviewScreen(const Settings(confirmDelete: true)));
+      await tester.pumpAndSettle();
+
+      await choose(tester, 'Delete');
+      expect(find.text('Delete this note?'), findsOneWidget);
+      await tester.tap(find.text('Cancel'));
+      await tester.pumpAndSettle();
+      expect(store.stored, [note]);
+
+      await choose(tester, 'Delete');
+      await tester.tap(find.text('Delete').last);
+      await tester.pumpAndSettle();
+      expect(store.stored, isEmpty);
+    });
+  });
+
   testWidgets('a short fast flick left does not delete', (tester) async {
     final store = FakeNotesStore([note]);
     useFakeDeps(notes: store);

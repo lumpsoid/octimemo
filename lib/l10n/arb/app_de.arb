@@ -78,5 +78,6 @@
     "overviewCancelEditTooltip": "Bearbeitung abbrechen",
     "overviewDateFilterClear": "Datumsfilter entfernen",
     "overviewNotificationSavedHidden": "Gespeichert, vom aktuellen Filter ausgeblendet",
-    "overviewNotificationShowButton": "Anzeigen"
+    "overviewNotificationShowButton": "Anzeigen",
+    "noteActionEdit": "Bearbeiten"
 }

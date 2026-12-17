@@ -95,6 +95,60 @@ class _NoteCardState extends State<NoteCard> {
     );
   }
 
+  /// Offers the note's actions in a sheet: the visible path to what the
+  /// swipes do, plus copy.
+  Future<void> _showActions() async {
+    final l10n = context.l10n;
+    final action = await showModalBottomSheet<_NoteAction>(
+      context: context,
+      showDragHandle: true,
+      builder: (sheetContext) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ListTile(
+              leading: const Icon(Icons.edit_outlined),
+              title: Text(l10n.noteActionEdit),
+              onTap: () => Navigator.pop(sheetContext, _NoteAction.edit),
+            ),
+            ListTile(
+              leading: const Icon(Icons.copy_outlined),
+              title: Text(
+                MaterialLocalizations.of(sheetContext).copyButtonLabel,
+              ),
+              onTap: () => Navigator.pop(sheetContext, _NoteAction.copy),
+            ),
+            ListTile(
+              leading: const Icon(Icons.delete_outline),
+              title: Text(l10n.deleteNoteButton),
+              onTap: () => Navigator.pop(sheetContext, _NoteAction.delete),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (action == null || !mounted) return;
+    await _run(action);
+  }
+
+  /// Runs [action] as its swipe or sheet entry would.
+  Future<void> _run(_NoteAction action) async {
+    final note = widget.note;
+    final controller = widget.controller;
+    switch (action) {
+      case _NoteAction.edit:
+        widget.report(controller.startEdit(note));
+      case _NoteAction.copy:
+        widget.report(await controller.copy(note));
+      case _NoteAction.delete:
+        if (widget.settings.confirmDelete) {
+          final confirmed = await _askDelete(context) ?? false;
+          if (!confirmed) return;
+        }
+        widget.report(await controller.delete(note.id));
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final note = widget.note;
@@ -133,8 +187,7 @@ class _NoteCardState extends State<NoteCard> {
                   .surfaceContainerHighest
                   .withAlpha(40),
             ),
-            onLongPress: () async =>
-                widget.report(await widget.controller.copy(note)),
+            onLongPress: _showActions,
             child: SizedBox(
               width: double.infinity,
               child: Column(
@@ -165,3 +218,6 @@ class _NoteCardState extends State<NoteCard> {
     );
   }
 }
+
+/// What a note's action sheet offers.
+enum _NoteAction { edit, copy, delete }

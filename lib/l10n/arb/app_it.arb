@@ -78,5 +78,6 @@
     "overviewCancelEditTooltip": "Annulla modifica",
     "overviewDateFilterClear": "Rimuovi filtro data",
     "overviewNotificationSavedHidden": "Salvata, nascosta dal filtro attuale",
-    "overviewNotificationShowButton": "Mostra"
+    "overviewNotificationShowButton": "Mostra",
+    "noteActionEdit": "Modifica"
 }

@@ -597,6 +597,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Show'**
   String get overviewNotificationShowButton;
+
+  /// Entry in a note's action sheet (opened by long-pressing the note) that puts the note in the input for editing
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get noteActionEdit;
 }
 
 class _AppLocalizationsDelegate

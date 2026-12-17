@@ -78,5 +78,6 @@
     "overviewCancelEditTooltip": "ยกเลิกการแก้ไข",
     "overviewDateFilterClear": "ล้างตัวกรองวันที่",
     "overviewNotificationSavedHidden": "บันทึกแล้ว แต่ถูกซ่อนโดยตัวกรองปัจจุบัน",
-    "overviewNotificationShowButton": "แสดง"
+    "overviewNotificationShowButton": "แสดง",
+    "noteActionEdit": "แก้ไข"
 }

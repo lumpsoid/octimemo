@@ -78,5 +78,6 @@
     "overviewCancelEditTooltip": "Отменить редактирование",
     "overviewDateFilterClear": "Сбросить фильтр по дате",
     "overviewNotificationSavedHidden": "Сохранено, скрыто текущим фильтром",
-    "overviewNotificationShowButton": "Показать"
+    "overviewNotificationShowButton": "Показать",
+    "noteActionEdit": "Редактировать"
 }

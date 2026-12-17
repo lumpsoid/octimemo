@@ -262,4 +262,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get overviewNotificationShowButton => 'إظهار';
+
+  @override
+  String get noteActionEdit => 'تحرير';
 }

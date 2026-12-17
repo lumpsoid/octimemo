@@ -265,4 +265,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get overviewNotificationShowButton => 'Tonen';
+
+  @override
+  String get noteActionEdit => 'Bewerken';
 }
