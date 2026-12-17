@@ -76,5 +76,7 @@
     "overviewEditingLabel": "Notiz bearbeiten · {date}",
     "overviewSendTooltip": "Notiz speichern",
     "overviewCancelEditTooltip": "Bearbeitung abbrechen",
-    "overviewDateFilterClear": "Datumsfilter entfernen"
+    "overviewDateFilterClear": "Datumsfilter entfernen",
+    "overviewNotificationSavedHidden": "Gespeichert, vom aktuellen Filter ausgeblendet",
+    "overviewNotificationShowButton": "Anzeigen"
 }

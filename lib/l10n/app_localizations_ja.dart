@@ -248,4 +248,10 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get overviewDateFilterClear => '日付フィルタを解除';
+
+  @override
+  String get overviewNotificationSavedHidden => '保存しました（現在のフィルタで非表示）';
+
+  @override
+  String get overviewNotificationShowButton => '表示';
 }

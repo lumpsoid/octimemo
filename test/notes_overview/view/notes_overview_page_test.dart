@@ -372,6 +372,47 @@ void main() {
     expect(find.byTooltip('Filter by date'), findsOneWidget);
   });
 
+  group('a note saved under a filter that hides it', () {
+    Future<void> saveNew(WidgetTester tester) async {
+      await tester.enterText(find.byType(TextField).first, 'brand new');
+      await tester.pump();
+      await tester.tap(find.byIcon(Icons.send));
+      await tester.pumpAndSettle();
+      expect(find.text('Saved, hidden by the current filter'), findsOneWidget);
+      expect(find.text('brand new'), findsNothing);
+      await tester.tap(find.text('Show'));
+      await tester.pumpAndSettle();
+      expect(find.text('brand new'), findsOneWidget);
+    }
+
+    testWidgets('by search: Show closes the search', (tester) async {
+      useFakeDeps(notes: FakeNotesStore([note]));
+      await tester.pumpApp(overviewScreen());
+      await tester.pumpAndSettle();
+      await tester.tap(find.byIcon(Icons.search));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField).last, 'stored');
+      await tester.pumpAndSettle();
+
+      await saveNew(tester);
+      expect(find.text('stored note'), findsOneWidget);
+    });
+
+    testWidgets('by date: Show clears the date filter', (tester) async {
+      // Deps.now (the new note's date) is not today, the picker's default.
+      useFakeDeps(notes: FakeNotesStore([note]));
+      await tester.pumpApp(overviewScreen());
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('Filter by date'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('OK'));
+      await tester.pumpAndSettle();
+
+      await saveNew(tester);
+      expect(find.byType(InputChip), findsNothing);
+    });
+  });
+
   testWidgets('Enter on an empty input does nothing', (tester) async {
     final store = FakeNotesStore();
     useFakeDeps(notes: store);

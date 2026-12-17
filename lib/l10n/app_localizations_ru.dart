@@ -258,4 +258,11 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get overviewDateFilterClear => 'Сбросить фильтр по дате';
+
+  @override
+  String get overviewNotificationSavedHidden =>
+      'Сохранено, скрыто текущим фильтром';
+
+  @override
+  String get overviewNotificationShowButton => 'Показать';
 }

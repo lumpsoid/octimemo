@@ -255,4 +255,11 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get overviewDateFilterClear => 'إزالة تصفية التاريخ';
+
+  @override
+  String get overviewNotificationSavedHidden =>
+      'تم الحفظ، لكن التصفية الحالية تخفيها';
+
+  @override
+  String get overviewNotificationShowButton => 'إظهار';
 }

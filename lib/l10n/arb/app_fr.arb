@@ -76,5 +76,7 @@
     "overviewEditingLabel": "Modification de la note · {date}",
     "overviewSendTooltip": "Enregistrer la note",
     "overviewCancelEditTooltip": "Annuler la modification",
-    "overviewDateFilterClear": "Retirer le filtre de date"
+    "overviewDateFilterClear": "Retirer le filtre de date",
+    "overviewNotificationSavedHidden": "Enregistrée, masquée par le filtre actuel",
+    "overviewNotificationShowButton": "Afficher"
 }

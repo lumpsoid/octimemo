@@ -246,4 +246,10 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get overviewDateFilterClear => '清除日期筛选';
+
+  @override
+  String get overviewNotificationSavedHidden => '已保存，但被当前筛选隐藏';
+
+  @override
+  String get overviewNotificationShowButton => '显示';
 }

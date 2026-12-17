@@ -76,5 +76,7 @@
     "overviewEditingLabel": "Уређивање белешке · {date}",
     "overviewSendTooltip": "Сачувај белешку",
     "overviewCancelEditTooltip": "Откажи уређивање",
-    "overviewDateFilterClear": "Уклони филтер по датуму"
+    "overviewDateFilterClear": "Уклони филтер по датуму",
+    "overviewNotificationSavedHidden": "Сачувано, скривено тренутним филтером",
+    "overviewNotificationShowButton": "Прикажи"
 }

@@ -260,4 +260,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get overviewDateFilterClear => 'Datumsfilter entfernen';
+
+  @override
+  String get overviewNotificationSavedHidden =>
+      'Gespeichert, vom aktuellen Filter ausgeblendet';
+
+  @override
+  String get overviewNotificationShowButton => 'Anzeigen';
 }
