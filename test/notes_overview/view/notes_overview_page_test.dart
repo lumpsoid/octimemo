@@ -312,15 +312,18 @@ void main() {
     // Send keeps its label while disabled.
     expect(
       tester.getSemantics(find.byTooltip('Save note')),
-      containsSemantics(
-          tooltip: 'Save note', hasEnabledState: true, isEnabled: false),
+      isSemantics(
+        tooltip: 'Save note',
+        hasEnabledState: true,
+        isEnabled: false,
+      ),
     );
 
     await tester.drag(find.text('stored note'), const Offset(500, 0));
     await tester.pumpAndSettle();
     expect(
       tester.getSemantics(find.byTooltip('Cancel editing')),
-      containsSemantics(tooltip: 'Cancel editing'),
+      isSemantics(tooltip: 'Cancel editing'),
     );
 
     await tester.tap(find.byIcon(Icons.search));
@@ -329,7 +332,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(
       tester.getSemantics(find.byTooltip('Clear text')),
-      containsSemantics(tooltip: 'Clear text'),
+      isSemantics(tooltip: 'Clear text'),
     );
     semantics.dispose();
   });
