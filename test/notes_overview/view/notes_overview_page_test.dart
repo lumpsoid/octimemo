@@ -337,39 +337,79 @@ void main() {
     semantics.dispose();
   });
 
-  testWidgets('an active date filter shows as a chip that clears it',
-      (tester) async {
-    useFakeDeps(notes: FakeNotesStore([note]));
-    final today = DateTime.now();
-    final day = '${today.year}-${today.month.toString().padLeft(2, '0')}'
-        '-${today.day.toString().padLeft(2, '0')}';
+  group('the date filter', () {
+    // A note from before the old fixed 2024 start of the picker.
+    final created = DateTime(2020, 3, 4, 15, 30).microsecondsSinceEpoch;
+    final old = note.copyWith(dateCreated: created);
+    const other =
+        Note(id: 2, body: 'other note', dateCreated: 2, dateModified: 2);
 
-    await tester.pumpApp(overviewScreen());
-    await tester.pumpAndSettle();
-    expect(find.byType(InputChip), findsNothing);
-    expect(find.byTooltip('Filter by date'), findsOneWidget);
+    Future<void> pickOpeningDay(WidgetTester tester) async {
+      await tester.tap(find.byTooltip('Filter by date'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('OK'));
+      await tester.pumpAndSettle();
+    }
 
-    await tester.tap(find.byTooltip('Filter by date'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('OK'));
-    await tester.pumpAndSettle();
+    testWidgets("picks the newest note's day, even before 2024",
+        (tester) async {
+      useFakeDeps(notes: FakeNotesStore([old]));
+      await tester.pumpApp(overviewScreen());
+      await tester.pumpAndSettle();
+      expect(find.byType(InputChip), findsNothing);
 
-    expect(find.widgetWithText(InputChip, day), findsOneWidget);
-    // The date button now clears, and says so.
-    expect(find.byTooltip('Filter by date'), findsNothing);
-    expect(find.byIcon(Icons.event_busy), findsOneWidget);
-    expect(
-      find.ancestor(
+      await pickOpeningDay(tester);
+      expect(find.widgetWithText(InputChip, '2020-03-04'), findsOneWidget);
+      expect(find.text('stored note'), findsOneWidget);
+    });
+
+    testWidgets('shows as a chip; the date button then clears it',
+        (tester) async {
+      useFakeDeps(notes: FakeNotesStore([old, other]));
+      await tester.pumpApp(overviewScreen());
+      await tester.pumpAndSettle();
+      expect(find.byTooltip('Filter by date'), findsOneWidget);
+
+      await pickOpeningDay(tester);
+      // The picker opened on the newest note's day: 2020, not 1970.
+      expect(find.widgetWithText(InputChip, '2020-03-04'), findsOneWidget);
+      expect(find.text('other note'), findsNothing);
+      expect(find.byTooltip('Filter by date'), findsNothing);
+      final dateButton = find.ancestor(
         of: find.byIcon(Icons.event_busy),
         matching: find.byTooltip('Clear date filter'),
-      ),
-      findsOneWidget,
-    );
+      );
+      expect(dateButton, findsOneWidget);
 
-    await tester.tap(find.text(day));
-    await tester.pumpAndSettle();
-    expect(find.byType(InputChip), findsNothing);
-    expect(find.byTooltip('Filter by date'), findsOneWidget);
+      await tester.tap(dateButton);
+      await tester.pumpAndSettle();
+      expect(find.byType(InputChip), findsNothing);
+      expect(find.text('other note'), findsOneWidget);
+    });
+
+    testWidgets('the chip reopens the picker on its day; its x clears it',
+        (tester) async {
+      useFakeDeps(notes: FakeNotesStore([old]));
+      await tester.pumpApp(overviewScreen());
+      await tester.pumpAndSettle();
+      await pickOpeningDay(tester);
+
+      await tester.tap(find.text('2020-03-04'));
+      await tester.pumpAndSettle();
+      expect(find.byType(DatePickerDialog), findsOneWidget);
+      expect(find.text('March 2020'), findsOneWidget);
+      await tester.tap(find.text('Cancel'));
+      await tester.pumpAndSettle();
+
+      await tester.tap(
+        find.descendant(
+          of: find.byType(InputChip),
+          matching: find.byTooltip('Clear date filter'),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.byType(InputChip), findsNothing);
+    });
   });
 
   group('a note saved under a filter that hides it', () {

@@ -231,6 +231,7 @@ class _NotesOverviewScreenState extends State<NotesOverviewScreen> {
         DateFilterChip(
           controller: controller,
           settings: widget.settings.state,
+          now: _now,
         ),
         Container(
           height: 1,
@@ -263,6 +264,7 @@ class _NotesOverviewScreenState extends State<NotesOverviewScreen> {
             child: ActionRowOrFilter(
               controller: controller,
               onOpenMenu: _showOptionsBottomSheet,
+              now: _now,
             ),
           ),
         ),

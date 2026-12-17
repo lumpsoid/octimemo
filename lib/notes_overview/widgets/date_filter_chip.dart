@@ -5,12 +5,13 @@ import 'package:octimemo/l10n/l10n.dart';
 import 'package:octimemo/notes_overview/notes_overview.dart';
 import 'package:octimemo/settings/models/models.dart';
 
-/// While a date filter is active, names its day; tapping it clears the
-/// filter. Shows nothing otherwise.
+/// While a date filter is active, names its day: tapping it picks another
+/// day, its delete icon clears the filter. Shows nothing otherwise.
 class DateFilterChip extends StatelessWidget {
   const DateFilterChip({
     required this.controller,
     required this.settings,
+    required this.now,
     super.key,
   });
 
@@ -18,6 +19,9 @@ class DateFilterChip extends StatelessWidget {
 
   /// How the day reads.
   final ValueListenable<Settings> settings;
+
+  /// The clock, for the date picker.
+  final DateTime Function() now;
 
   @override
   Widget build(BuildContext context) {
@@ -42,8 +46,7 @@ class DateFilterChip extends StatelessWidget {
                     locale: Localizations.localeOf(context).toString(),
                   ),
                 ),
-                tooltip: l10n.overviewDateFilterClear,
-                onPressed: controller.clearDate,
+                onPressed: () => pickFilterDate(context, controller, now()),
                 onDeleted: controller.clearDate,
                 deleteButtonTooltipMessage: l10n.overviewDateFilterClear,
               ),
