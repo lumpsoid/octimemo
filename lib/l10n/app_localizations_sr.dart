@@ -265,4 +265,7 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get overviewNotificationShowButton => 'Прикажи';
+
+  @override
+  String get noteActionEdit => 'Уреди';
 }

@@ -254,4 +254,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get overviewNotificationShowButton => '表示';
+
+  @override
+  String get noteActionEdit => '編集';
 }

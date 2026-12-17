@@ -252,4 +252,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get overviewNotificationShowButton => '显示';
+
+  @override
+  String get noteActionEdit => '编辑';
 }

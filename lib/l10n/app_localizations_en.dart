@@ -262,4 +262,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get overviewNotificationShowButton => 'Show';
+
+  @override
+  String get noteActionEdit => 'Edit';
 }

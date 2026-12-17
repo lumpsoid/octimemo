@@ -155,5 +155,9 @@
     "overviewNotificationShowButton": "Show",
     "@overviewNotificationShowButton": {
         "description": "Snackbar action that clears search and the date filter so the saved note shows"
+    },
+    "noteActionEdit": "Edit",
+    "@noteActionEdit": {
+        "description": "Entry in a note's action sheet (opened by long-pressing the note) that puts the note in the input for editing"
     }
 }
