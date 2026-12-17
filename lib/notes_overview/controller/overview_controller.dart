@@ -97,22 +97,37 @@ final class OverviewController {
 
   void changeInput(String text) => _current = _current.withInputText(text);
 
-  void startEdit(Note note) => _current = _current.editing(note);
+  /// Puts [note] in the input for editing, unless that would drop unsaved
+  /// changes to another note: then nothing changes and the outcome asks
+  /// the user (see [switchEdit]).
+  OverviewOutcome startEdit(Note note) {
+    switch (_current.editRequest(note)) {
+      case EditDiscardsChanges():
+        return UnsavedEdit(note);
+      case StartEdit():
+        _current = _current.editing(note);
+        return const Done();
+    }
+  }
 
-  void cancelEdit() => _current = _current.withInputCleared();
+  /// Puts [note] in the input for editing, dropping the open edit's
+  /// changes: the user agreed to it after [UnsavedEdit].
+  void switchEdit(Note note) => _current = _current.editing(note);
+
+  void cancelEdit() => _current = _current.withInputFinished();
 
   Future<OverviewOutcome> submit() async {
     switch (_current.submission(_now())) {
       case NothingToSubmit():
         return const InputEmpty();
       case UnchangedNote():
-        _current = _current.withInputCleared();
+        _current = _current.withInputFinished();
         return const Done();
       case SaveNote(:final note):
         if (!await _attempt('Saving a note', () => _notes.save(note))) {
           return const ActionFailed();
         }
-        _current = _current.withSaved(note).withInputCleared();
+        _current = _current.withSaved(note).withInputFinished();
         return const Done();
     }
   }

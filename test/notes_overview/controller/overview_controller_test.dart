@@ -177,6 +177,30 @@ void main() {
     expect(state().input, const Composing());
   });
 
+  test('cancelEdit gives back the draft written before the edit', () {
+    controller
+      ..changeInput('draft')
+      ..startEdit(a)
+      ..cancelEdit();
+    expect(state().input, const Composing('draft'));
+  });
+
+  test('startEdit over a changed edit asks; switchEdit drops it', () {
+    controller
+      ..startEdit(a)
+      ..changeInput('changed');
+    final before = state();
+
+    expect(
+      controller.startEdit(b),
+      isA<UnsavedEdit>().having((o) => o.note, 'note', b),
+    );
+    expect(state(), before);
+
+    controller.switchEdit(b);
+    expect(state().input, const Editing(noteId: 2, text: 'beta'));
+  });
+
   group('delete and undo', () {
     test('removes the note from state at once, then from the store', () async {
       final pending = controller.delete(1);

@@ -98,6 +98,52 @@ void main() {
     expect(find.byIcon(Icons.cancel_outlined), findsOneWidget);
   });
 
+  testWidgets('a draft survives editing a note and cancelling', (tester) async {
+    useFakeDeps(notes: FakeNotesStore([note]));
+
+    await tester.pumpApp(overviewScreen());
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField).first, 'my draft');
+    await tester.drag(find.text('stored note'), const Offset(500, 0));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byIcon(Icons.cancel_outlined));
+    await tester.pumpAndSettle();
+
+    final field = tester.widget<TextField>(find.byType(TextField).first);
+    expect(field.controller!.text, 'my draft');
+  });
+
+  testWidgets('editing another note over a changed edit asks first',
+      (tester) async {
+    const other =
+        Note(id: 2, body: 'other note', dateCreated: 2, dateModified: 2);
+    useFakeDeps(notes: FakeNotesStore([note, other]));
+    String inputText() =>
+        tester.widget<TextField>(find.byType(TextField).first).controller!.text;
+
+    await tester.pumpApp(overviewScreen());
+    await tester.pumpAndSettle();
+    await tester.drag(find.text('stored note'), const Offset(500, 0));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField).first, 'half done');
+    await tester.drag(find.text('other note'), const Offset(500, 0));
+    await tester.pumpAndSettle();
+
+    expect(
+      find.text('Discard your changes to the note being edited?'),
+      findsOneWidget,
+    );
+    await tester.tap(find.text('Keep editing'));
+    await tester.pumpAndSettle();
+    expect(inputText(), 'half done');
+
+    await tester.drag(find.text('other note'), const Offset(500, 0));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Discard'));
+    await tester.pumpAndSettle();
+    expect(inputText(), 'other note');
+  });
+
   testWidgets('a short fast flick left does not delete', (tester) async {
     final store = FakeNotesStore([note]);
     useFakeDeps(notes: store);

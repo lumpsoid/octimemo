@@ -226,4 +226,13 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get settingsCompactListSubtitle => '减小笔记间距';
+
+  @override
+  String get discardEditQuestion => '放弃对正在编辑的笔记所做的更改？';
+
+  @override
+  String get discardEditButton => '放弃';
+
+  @override
+  String get keepEditingButton => '继续编辑';
 }

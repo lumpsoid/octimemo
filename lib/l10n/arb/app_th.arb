@@ -70,5 +70,8 @@
     "settingsTextSizeLarge": "ใหญ่",
     "settingsTextSizeLargest": "ใหญ่ที่สุด",
     "settingsCompactListTitle": "รายการแบบกะทัดรัด",
-    "settingsCompactListSubtitle": "ลดระยะห่างระหว่างบันทึก"
+    "settingsCompactListSubtitle": "ลดระยะห่างระหว่างบันทึก",
+    "discardEditQuestion": "ทิ้งการเปลี่ยนแปลงของโน้ตที่กำลังแก้ไขหรือไม่",
+    "discardEditButton": "ทิ้ง",
+    "keepEditingButton": "แก้ไขต่อ"
 }

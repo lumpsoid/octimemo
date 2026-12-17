@@ -228,4 +228,13 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get settingsCompactListSubtitle => 'メモの間隔を狭くします';
+
+  @override
+  String get discardEditQuestion => '編集中のメモの変更を破棄しますか？';
+
+  @override
+  String get discardEditButton => '破棄';
+
+  @override
+  String get keepEditingButton => '編集を続ける';
 }

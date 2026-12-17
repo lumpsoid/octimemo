@@ -70,5 +70,8 @@
     "settingsTextSizeLarge": "Grande",
     "settingsTextSizeLargest": "Très grande",
     "settingsCompactListTitle": "Liste compacte",
-    "settingsCompactListSubtitle": "Moins d'espace entre les notes"
+    "settingsCompactListSubtitle": "Moins d'espace entre les notes",
+    "discardEditQuestion": "Abandonner vos modifications de la note en cours ?",
+    "discardEditButton": "Abandonner",
+    "keepEditingButton": "Continuer"
 }

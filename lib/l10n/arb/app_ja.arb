@@ -70,5 +70,8 @@
     "settingsTextSizeLarge": "大",
     "settingsTextSizeLargest": "特大",
     "settingsCompactListTitle": "コンパクト表示",
-    "settingsCompactListSubtitle": "メモの間隔を狭くします"
+    "settingsCompactListSubtitle": "メモの間隔を狭くします",
+    "discardEditQuestion": "編集中のメモの変更を破棄しますか？",
+    "discardEditButton": "破棄",
+    "keepEditingButton": "編集を続ける"
 }

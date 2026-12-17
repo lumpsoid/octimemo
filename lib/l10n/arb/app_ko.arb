@@ -70,5 +70,8 @@
     "settingsTextSizeLarge": "크게",
     "settingsTextSizeLargest": "아주 크게",
     "settingsCompactListTitle": "좁게 보기",
-    "settingsCompactListSubtitle": "메모 사이 간격을 줄입니다"
+    "settingsCompactListSubtitle": "메모 사이 간격을 줄입니다",
+    "discardEditQuestion": "편집 중인 메모의 변경 사항을 삭제할까요?",
+    "discardEditButton": "버리기",
+    "keepEditingButton": "계속 편집"
 }

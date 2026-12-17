@@ -237,4 +237,14 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get settingsCompactListSubtitle => 'Меньше места между заметками';
+
+  @override
+  String get discardEditQuestion =>
+      'Не сохранять изменения в редактируемой заметке?';
+
+  @override
+  String get discardEditButton => 'Не сохранять';
+
+  @override
+  String get keepEditingButton => 'Продолжить';
 }

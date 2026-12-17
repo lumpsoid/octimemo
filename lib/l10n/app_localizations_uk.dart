@@ -238,4 +238,14 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get settingsCompactListSubtitle => 'Менше місця між нотатками';
+
+  @override
+  String get discardEditQuestion =>
+      'Не зберігати зміни в нотатці, що редагується?';
+
+  @override
+  String get discardEditButton => 'Не зберігати';
+
+  @override
+  String get keepEditingButton => 'Продовжити';
 }

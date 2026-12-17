@@ -70,5 +70,8 @@
     "settingsTextSizeLarge": "Велика",
     "settingsTextSizeLargest": "Највећа",
     "settingsCompactListTitle": "Збијена листа",
-    "settingsCompactListSubtitle": "Мање простора између белешки"
+    "settingsCompactListSubtitle": "Мање простора између белешки",
+    "discardEditQuestion": "Одбацити измене белешке која се уређује?",
+    "discardEditButton": "Одбаци",
+    "keepEditingButton": "Настави уређивање"
 }

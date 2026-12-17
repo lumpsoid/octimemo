@@ -70,5 +70,8 @@
     "settingsTextSizeLarge": "Groß",
     "settingsTextSizeLargest": "Sehr groß",
     "settingsCompactListTitle": "Kompakte Liste",
-    "settingsCompactListSubtitle": "Weniger Abstand zwischen Notizen"
+    "settingsCompactListSubtitle": "Weniger Abstand zwischen Notizen",
+    "discardEditQuestion": "Änderungen an der bearbeiteten Notiz verwerfen?",
+    "discardEditButton": "Verwerfen",
+    "keepEditingButton": "Weiter bearbeiten"
 }

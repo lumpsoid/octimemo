@@ -233,4 +233,14 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get settingsCompactListSubtitle => 'ลดระยะห่างระหว่างบันทึก';
+
+  @override
+  String get discardEditQuestion =>
+      'ทิ้งการเปลี่ยนแปลงของโน้ตที่กำลังแก้ไขหรือไม่';
+
+  @override
+  String get discardEditButton => 'ทิ้ง';
+
+  @override
+  String get keepEditingButton => 'แก้ไขต่อ';
 }

@@ -235,4 +235,13 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get settingsCompactListSubtitle => 'مسافة أقل بين الملاحظات';
+
+  @override
+  String get discardEditQuestion => 'تجاهل تغييراتك على الملاحظة قيد التحرير؟';
+
+  @override
+  String get discardEditButton => 'تجاهل';
+
+  @override
+  String get keepEditingButton => 'متابعة التحرير';
 }

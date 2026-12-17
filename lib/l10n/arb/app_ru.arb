@@ -70,5 +70,8 @@
     "settingsTextSizeLarge": "Крупный",
     "settingsTextSizeLargest": "Самый крупный",
     "settingsCompactListTitle": "Компактный список",
-    "settingsCompactListSubtitle": "Меньше места между заметками"
+    "settingsCompactListSubtitle": "Меньше места между заметками",
+    "discardEditQuestion": "Не сохранять изменения в редактируемой заметке?",
+    "discardEditButton": "Не сохранять",
+    "keepEditingButton": "Продолжить"
 }

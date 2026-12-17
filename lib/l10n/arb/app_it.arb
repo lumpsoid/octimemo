@@ -70,5 +70,8 @@
     "settingsTextSizeLarge": "Grande",
     "settingsTextSizeLargest": "Molto grande",
     "settingsCompactListTitle": "Elenco compatto",
-    "settingsCompactListSubtitle": "Meno spazio tra le note"
+    "settingsCompactListSubtitle": "Meno spazio tra le note",
+    "discardEditQuestion": "Scartare le modifiche alla nota in modifica?",
+    "discardEditButton": "Scarta",
+    "keepEditingButton": "Continua a modificare"
 }
