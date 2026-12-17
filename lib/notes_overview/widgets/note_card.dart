@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 import 'package:octimemo/l10n/l10n.dart';
 import 'package:octimemo/models/note.dart';
@@ -152,6 +153,24 @@ class _NoteCardState extends State<NoteCard> {
   @override
   Widget build(BuildContext context) {
     final note = widget.note;
+    final l10n = context.l10n;
+    // Screen readers and switch access cannot swipe reliably: they get the
+    // same actions as the sheet in their actions menu.
+    return Semantics(
+      customSemanticsActions: {
+        CustomSemanticsAction(label: l10n.noteActionEdit): () =>
+            _run(_NoteAction.edit),
+        CustomSemanticsAction(
+          label: MaterialLocalizations.of(context).copyButtonLabel,
+        ): () => _run(_NoteAction.copy),
+        CustomSemanticsAction(label: l10n.deleteNoteButton): () =>
+            _run(_NoteAction.delete),
+      },
+      child: _card(context, note),
+    );
+  }
+
+  Widget _card(BuildContext context, Note note) {
     return Padding(
       padding: EdgeInsets.symmetric(vertical: widget.settings.noteSpacing),
       child: Listener(
