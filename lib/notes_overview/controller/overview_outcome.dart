@@ -19,11 +19,6 @@ final class UnsavedEdit extends OverviewOutcome {
   final Note note;
 }
 
-/// Send was pressed on an empty input field.
-final class InputEmpty extends OverviewOutcome {
-  const InputEmpty();
-}
-
 /// A note was deleted; undo is available.
 final class NoteDeleted extends OverviewOutcome {
   const NoteDeleted();

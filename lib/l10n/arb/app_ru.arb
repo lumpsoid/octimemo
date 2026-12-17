@@ -4,7 +4,6 @@
     "overviewNotificationDeleteUndoButton": "Отменить",
     "overviewInputSearchHint": "Поиск заметок…",
     "overviewGlobalInputHint": "Введите заметку…",
-    "overviewNotificationEmptyText": "Сначала введите текст",
     "overviewNoNotesText": "Нет заметок",
     "overviewImportOptionText": "Импорт",
     "overviewExportOptionText": "Экспорт",

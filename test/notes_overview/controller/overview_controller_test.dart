@@ -143,7 +143,7 @@ void main() {
     });
 
     test('empty input saves nothing', () async {
-      expect(await controller.submit(), isA<InputEmpty>());
+      expect(await controller.submit(), isA<Done>());
       expect(store.stored, [a, b]);
     });
 

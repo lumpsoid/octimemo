@@ -64,9 +64,6 @@ class _NotesOverviewScreenState extends State<NotesOverviewScreen> {
           label: l10n.overviewNotificationDeleteUndoButton,
           onPressed: () async => _report(await controller.undoDelete()),
         );
-      case InputEmpty():
-        message = l10n.overviewNotificationEmptyText;
-        action = null;
       case NoteCopied():
         message = l10n.overviewNotificationNoteCopied;
         action = null;

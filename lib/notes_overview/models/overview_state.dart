@@ -132,7 +132,7 @@ final class OverviewState extends Equatable {
 
   /// What sending the input field's text should do at [now].
   Submission submission(DateTime now) {
-    if (input.text.isEmpty) return const NothingToSubmit();
+    if (!input.canSubmit) return const NothingToSubmit();
     return switch (input) {
       Composing(:final text) => SaveNote(Note.create(body: text, now: now)),
       Editing(:final noteId, :final text) => switch (noteById(noteId)) {

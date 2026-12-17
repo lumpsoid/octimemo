@@ -36,9 +36,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get overviewGlobalInputHint => '输入笔记…';
 
   @override
-  String get overviewNotificationEmptyText => '请先输入内容';
-
-  @override
   String get overviewNoNotesText => '没有笔记';
 
   @override

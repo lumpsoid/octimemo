@@ -36,9 +36,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get overviewGlobalInputHint => 'اكتب ملاحظة…';
 
   @override
-  String get overviewNotificationEmptyText => 'اكتب شيئًا أولاً';
-
-  @override
   String get overviewNoNotesText => 'لا توجد ملاحظات';
 
   @override

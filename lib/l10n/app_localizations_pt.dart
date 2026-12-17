@@ -37,9 +37,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get overviewGlobalInputHint => 'Digite uma nota…';
 
   @override
-  String get overviewNotificationEmptyText => 'Digite algo primeiro';
-
-  @override
   String get overviewNoNotesText => 'Nenhuma nota';
 
   @override

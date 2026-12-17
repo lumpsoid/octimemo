@@ -36,9 +36,6 @@ class AppLocalizationsSr extends AppLocalizations {
   String get overviewGlobalInputHint => 'Унесите белешку…';
 
   @override
-  String get overviewNotificationEmptyText => 'Прво унесите текст';
-
-  @override
   String get overviewNoNotesText => 'Нема белешки';
 
   @override

@@ -118,8 +118,9 @@ final class OverviewController {
 
   Future<OverviewOutcome> submit() async {
     switch (_current.submission(_now())) {
+      // Send is disabled on an empty field; Enter can still get here.
       case NothingToSubmit():
-        return const InputEmpty();
+        return const Done();
       case UnchangedNote():
         _current = _current.withInputFinished();
         return const Done();

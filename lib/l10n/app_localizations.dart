@@ -178,12 +178,6 @@ abstract class AppLocalizations {
   /// **'Write a note…'**
   String get overviewGlobalInputHint;
 
-  /// No description provided for @overviewNotificationEmptyText.
-  ///
-  /// In en, this message translates to:
-  /// **'Write something first'**
-  String get overviewNotificationEmptyText;
-
   /// Shown in place of the list when there are no notes at all
   ///
   /// In en, this message translates to:
