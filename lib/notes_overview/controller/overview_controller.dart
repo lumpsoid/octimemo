@@ -150,7 +150,7 @@ final class OverviewController {
   }
 
   Future<OverviewOutcome> undoDelete() async {
-    final note = _current.restoration(_now());
+    final note = _current.restoration();
     if (note == null) return const Done();
     if (!await _attempt('Restoring a note', () => _notes.save(note))) {
       return const ActionFailed();

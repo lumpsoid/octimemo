@@ -252,19 +252,15 @@ void main() {
       );
     });
 
-    test('restoration: the deleted note under an id from now', () {
-      expect(ready.restoration(now), isNull);
-      expect(
-        ready.withRemoved(a).restoration(now),
-        Note(id: micros, body: 'alpha', dateCreated: 1, dateModified: 1),
-      );
+    test('restoration: the deleted note as it was', () {
+      expect(ready.restoration(), isNull);
+      expect(ready.withRemoved(a).restoration(), a);
     });
 
-    test('withRestored saves it and leaves nothing to undo', () {
+    test('withRestored puts it back in its place; nothing left to undo', () {
       final removed = ready.withRemoved(a);
-      final restored = removed.restoration(now)!;
-      final state = removed.withRestored(restored);
-      expect(state.notes, [b, restored]);
+      final state = removed.withRestored(removed.restoration()!);
+      expect(state.notes, [a, b]);
       expect(state.lastDeleted, isNull);
     });
 

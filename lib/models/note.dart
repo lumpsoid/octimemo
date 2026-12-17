@@ -50,16 +50,6 @@ class Note extends Equatable {
     return DateTime.fromMicrosecondsSinceEpoch(dateCreated);
   }
 
-  /// This note under a fresh id taken from [now], dates kept.
-  Note rotateId(DateTime now) {
-    return Note(
-      id: now.microsecondsSinceEpoch,
-      body: body,
-      dateCreated: dateCreated,
-      dateModified: dateModified,
-    );
-  }
-
   /// This note with [body], marked modified at [now].
   Note edited(String body, DateTime now) => copyWith(
         body: body,
