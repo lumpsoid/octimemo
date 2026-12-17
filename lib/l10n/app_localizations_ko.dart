@@ -238,4 +238,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String overviewEditingLabel(String date) {
     return '메모 편집 중 · $date';
   }
+
+  @override
+  String get overviewSendTooltip => '메모 저장';
+
+  @override
+  String get overviewCancelEditTooltip => '편집 취소';
 }

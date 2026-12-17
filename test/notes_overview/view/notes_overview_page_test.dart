@@ -303,6 +303,37 @@ void main() {
     expect(sendEnabled(), isFalse);
   });
 
+  testWidgets('send, cancel-edit and clear-search have labels', (tester) async {
+    useFakeDeps(notes: FakeNotesStore([note]));
+    final semantics = tester.ensureSemantics();
+
+    await tester.pumpApp(overviewScreen());
+    await tester.pumpAndSettle();
+    // Send keeps its label while disabled.
+    expect(
+      tester.getSemantics(find.byTooltip('Save note')),
+      containsSemantics(
+          tooltip: 'Save note', hasEnabledState: true, isEnabled: false),
+    );
+
+    await tester.drag(find.text('stored note'), const Offset(500, 0));
+    await tester.pumpAndSettle();
+    expect(
+      tester.getSemantics(find.byTooltip('Cancel editing')),
+      containsSemantics(tooltip: 'Cancel editing'),
+    );
+
+    await tester.tap(find.byIcon(Icons.search));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField).last, 'stored');
+    await tester.pumpAndSettle();
+    expect(
+      tester.getSemantics(find.byTooltip('Clear text')),
+      containsSemantics(tooltip: 'Clear text'),
+    );
+    semantics.dispose();
+  });
+
   testWidgets('Enter on an empty input does nothing', (tester) async {
     final store = FakeNotesStore();
     useFakeDeps(notes: store);

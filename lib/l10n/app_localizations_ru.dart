@@ -249,4 +249,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String overviewEditingLabel(String date) {
     return 'Редактирование заметки · $date';
   }
+
+  @override
+  String get overviewSendTooltip => 'Сохранить заметку';
+
+  @override
+  String get overviewCancelEditTooltip => 'Отменить редактирование';
 }

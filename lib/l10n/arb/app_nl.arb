@@ -73,5 +73,7 @@
     "discardEditQuestion": "Wijzigingen aan de notitie die je bewerkt negeren?",
     "discardEditButton": "Negeren",
     "keepEditingButton": "Verder bewerken",
-    "overviewEditingLabel": "Notitie bewerken · {date}"
+    "overviewEditingLabel": "Notitie bewerken · {date}",
+    "overviewSendTooltip": "Notitie opslaan",
+    "overviewCancelEditTooltip": "Bewerken annuleren"
 }

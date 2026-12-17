@@ -73,5 +73,7 @@
     "discardEditQuestion": "편집 중인 메모의 변경 사항을 삭제할까요?",
     "discardEditButton": "버리기",
     "keepEditingButton": "계속 편집",
-    "overviewEditingLabel": "메모 편집 중 · {date}"
+    "overviewEditingLabel": "메모 편집 중 · {date}",
+    "overviewSendTooltip": "메모 저장",
+    "overviewCancelEditTooltip": "편집 취소"
 }

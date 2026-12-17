@@ -245,4 +245,10 @@ class AppLocalizationsTh extends AppLocalizations {
   String overviewEditingLabel(String date) {
     return 'กำลังแก้ไขโน้ต · $date';
   }
+
+  @override
+  String get overviewSendTooltip => 'บันทึกโน้ต';
+
+  @override
+  String get overviewCancelEditTooltip => 'ยกเลิกการแก้ไข';
 }

@@ -73,5 +73,7 @@
     "discardEditQuestion": "تجاهل تغييراتك على الملاحظة قيد التحرير؟",
     "discardEditButton": "تجاهل",
     "keepEditingButton": "متابعة التحرير",
-    "overviewEditingLabel": "تحرير ملاحظة · {date}"
+    "overviewEditingLabel": "تحرير ملاحظة · {date}",
+    "overviewSendTooltip": "حفظ الملاحظة",
+    "overviewCancelEditTooltip": "إلغاء التحرير"
 }

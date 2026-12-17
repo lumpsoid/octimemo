@@ -73,5 +73,7 @@
     "discardEditQuestion": "Descartar as alterações na nota em edição?",
     "discardEditButton": "Descartar",
     "keepEditingButton": "Continuar editando",
-    "overviewEditingLabel": "Editando nota · {date}"
+    "overviewEditingLabel": "Editando nota · {date}",
+    "overviewSendTooltip": "Salvar nota",
+    "overviewCancelEditTooltip": "Cancelar edição"
 }

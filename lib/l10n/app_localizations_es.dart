@@ -250,4 +250,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String overviewEditingLabel(String date) {
     return 'Editando nota · $date';
   }
+
+  @override
+  String get overviewSendTooltip => 'Guardar nota';
+
+  @override
+  String get overviewCancelEditTooltip => 'Cancelar edición';
 }

@@ -160,24 +160,33 @@ class _ActionRowOrFilterState extends State<ActionRowOrFilter>
                       Expanded(
                         child: Opacity(
                           opacity: _searchOpacityAnimation.value,
-                          child: TextField(
-                            controller: _searchController,
-                            focusNode: _searchFocusNode,
-                            onChanged: controller.changeQuery,
-                            decoration: InputDecoration(
-                              hintText: l10n.overviewInputSearchHint,
-                              border: InputBorder.none,
-                              contentPadding:
-                                  const EdgeInsets.symmetric(horizontal: 16),
-                              suffixIcon: _searchController.text.isNotEmpty
-                                  ? IconButton(
-                                      icon: const Icon(Icons.clear),
-                                      onPressed: () {
-                                        _searchController.clear();
-                                        controller.changeQuery('');
-                                      },
-                                    )
-                                  : null,
+                          // Rebuilds as the query is typed, so the clear
+                          // button shows once there is something to clear.
+                          child: SelectedBuilder<TextEditingValue, bool>(
+                            valueListenable: _searchController,
+                            selector: (value) => value.text.isNotEmpty,
+                            builder: (context, hasQuery, _) => TextField(
+                              controller: _searchController,
+                              focusNode: _searchFocusNode,
+                              onChanged: controller.changeQuery,
+                              decoration: InputDecoration(
+                                hintText: l10n.overviewInputSearchHint,
+                                border: InputBorder.none,
+                                contentPadding:
+                                    const EdgeInsets.symmetric(horizontal: 16),
+                                suffixIcon: hasQuery
+                                    ? IconButton(
+                                        icon: const Icon(Icons.clear),
+                                        tooltip:
+                                            MaterialLocalizations.of(context)
+                                                .clearButtonTooltip,
+                                        onPressed: () {
+                                          _searchController.clear();
+                                          controller.changeQuery('');
+                                        },
+                                      )
+                                    : null,
+                              ),
                             ),
                           ),
                         ),

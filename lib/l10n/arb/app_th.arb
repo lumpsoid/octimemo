@@ -73,5 +73,7 @@
     "discardEditQuestion": "ทิ้งการเปลี่ยนแปลงของโน้ตที่กำลังแก้ไขหรือไม่",
     "discardEditButton": "ทิ้ง",
     "keepEditingButton": "แก้ไขต่อ",
-    "overviewEditingLabel": "กำลังแก้ไขโน้ต · {date}"
+    "overviewEditingLabel": "กำลังแก้ไขโน้ต · {date}",
+    "overviewSendTooltip": "บันทึกโน้ต",
+    "overviewCancelEditTooltip": "ยกเลิกการแก้ไข"
 }

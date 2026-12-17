@@ -147,6 +147,7 @@ class _GlobalInputFieldState extends State<GlobalInputField> {
         prefixIcon: isEditing
             ? IconButton(
                 onPressed: controller.cancelEdit,
+                tooltip: l10n.overviewCancelEditTooltip,
                 icon: const Icon(Icons.cancel_outlined),
               )
             : null,
@@ -155,6 +156,7 @@ class _GlobalInputFieldState extends State<GlobalInputField> {
           selector: (state) => state.input.canSubmit,
           builder: (context, canSubmit, _) => IconButton(
             onPressed: canSubmit ? _submit : null,
+            tooltip: l10n.overviewSendTooltip,
             icon: const Icon(Icons.send),
           ),
         ),

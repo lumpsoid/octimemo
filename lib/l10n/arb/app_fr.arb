@@ -73,5 +73,7 @@
     "discardEditQuestion": "Abandonner vos modifications de la note en cours ?",
     "discardEditButton": "Abandonner",
     "keepEditingButton": "Continuer",
-    "overviewEditingLabel": "Modification de la note · {date}"
+    "overviewEditingLabel": "Modification de la note · {date}",
+    "overviewSendTooltip": "Enregistrer la note",
+    "overviewCancelEditTooltip": "Annuler la modification"
 }
