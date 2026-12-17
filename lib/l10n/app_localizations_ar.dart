@@ -156,7 +156,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingsDateTitle => 'تنسيق التاريخ';
 
   @override
-  String get settingsDateIso => 'ISO';
+  String get settingsDateIso => 'سنة-شهر-يوم';
 
   @override
   String get settingsDateRegional => 'إقليمي';

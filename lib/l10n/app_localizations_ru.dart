@@ -158,7 +158,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get settingsDateTitle => 'Формат даты';
 
   @override
-  String get settingsDateIso => 'ISO';
+  String get settingsDateIso => 'Год-месяц-день';
 
   @override
   String get settingsDateRegional => 'Региональный';

@@ -152,7 +152,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingsDateTitle => '日付の形式';
 
   @override
-  String get settingsDateIso => 'ISO';
+  String get settingsDateIso => '年-月-日';
 
   @override
   String get settingsDateRegional => '地域の形式';

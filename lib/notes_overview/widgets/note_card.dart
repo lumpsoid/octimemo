@@ -74,8 +74,8 @@ class _NoteCardState extends State<NoteCard> {
           : AlignmentDirectional.centerEnd,
       padding: const EdgeInsets.symmetric(horizontal: 15),
       child: edits
-          ? const Icon(Icons.edit_outlined, color: Colors.green)
-          : const Icon(Icons.delete_outline, color: Colors.red),
+          ? Icon(Icons.edit_outlined, color: ColorScheme.of(context).primary)
+          : Icon(Icons.delete_outline, color: ColorScheme.of(context).error),
     );
   }
 

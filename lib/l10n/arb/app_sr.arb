@@ -47,7 +47,7 @@
     "settingsLanguageSystem": "Језик система",
     "settingsNotesSection": "Белешке",
     "settingsDateTitle": "Формат датума",
-    "settingsDateIso": "ISO",
+    "settingsDateIso": "Година-месец-дан",
     "settingsDateRegional": "Регионални",
     "settingsDateRelative": "Релативни",
     "dateJustNow": "управо",

@@ -174,12 +174,12 @@ class _NotesOverviewScreenState extends State<NotesOverviewScreen> {
             mainAxisSize: MainAxisSize.min,
             children: [
               ListTile(
-                leading: const Icon(Icons.download),
+                leading: const Icon(Icons.settings_backup_restore),
                 title: Text(l10n.overviewImportOptionText),
                 onTap: () => _openTransfer(sheetContext, TransferKind.import),
               ),
               ListTile(
-                leading: const Icon(Icons.upload),
+                leading: const Icon(Icons.save_alt),
                 title: Text(l10n.overviewExportOptionText),
                 onTap: () => _openTransfer(sheetContext, TransferKind.export),
               ),

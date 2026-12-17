@@ -47,7 +47,7 @@
     "settingsLanguageSystem": "لغة النظام",
     "settingsNotesSection": "الملاحظات",
     "settingsDateTitle": "تنسيق التاريخ",
-    "settingsDateIso": "ISO",
+    "settingsDateIso": "سنة-شهر-يوم",
     "settingsDateRegional": "إقليمي",
     "settingsDateRelative": "نسبي",
     "dateJustNow": "الآن",

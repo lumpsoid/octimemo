@@ -152,7 +152,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get settingsDateTitle => '날짜 형식';
 
   @override
-  String get settingsDateIso => 'ISO';
+  String get settingsDateIso => '연-월-일';
 
   @override
   String get settingsDateRegional => '지역 형식';

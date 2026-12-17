@@ -47,7 +47,7 @@
     "settingsLanguageSystem": "Idioma do sistema",
     "settingsNotesSection": "Notas",
     "settingsDateTitle": "Formato de data",
-    "settingsDateIso": "ISO",
+    "settingsDateIso": "Ano-mês-dia",
     "settingsDateRegional": "Regional",
     "settingsDateRelative": "Relativo",
     "dateJustNow": "agora mesmo",

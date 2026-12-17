@@ -409,7 +409,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsDateIso.
   ///
   /// In en, this message translates to:
-  /// **'ISO'**
+  /// **'Year-month-day'**
   String get settingsDateIso;
 
   /// No description provided for @settingsDateRegional.

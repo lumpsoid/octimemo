@@ -47,7 +47,7 @@
     "settingsLanguageSystem": "Язык системы",
     "settingsNotesSection": "Заметки",
     "settingsDateTitle": "Формат даты",
-    "settingsDateIso": "ISO",
+    "settingsDateIso": "Год-месяц-день",
     "settingsDateRegional": "Региональный",
     "settingsDateRelative": "Относительный",
     "dateJustNow": "только что",

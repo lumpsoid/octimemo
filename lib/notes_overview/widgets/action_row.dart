@@ -121,7 +121,9 @@ class _ActionRowOrFilterState extends State<ActionRowOrFilter>
                     children: [
                       // Left side: Options menu with material icon
                       _ActionButton(
-                        icon: Icons.menu,
+                        // more_vert, not menu: Android keeps ☰ for a
+                        // navigation drawer; this opens options.
+                        icon: Icons.more_vert,
                         label: l10n.overviewOptionsMenuLabel,
                         onTap: widget.onOpenMenu,
                       ),
