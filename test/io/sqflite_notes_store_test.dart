@@ -39,6 +39,13 @@ void main() {
     expect(await store.loadOlderThan(1), isEmpty);
   });
 
+  test('a deleted note saved again comes back under its id', () async {
+    await store.insertAll([_note(1, 'a'), _note(2, 'b')]);
+    await store.delete(1);
+    await store.save(_note(1, 'a'));
+    expect(await all(), [_note(1, 'a'), _note(2, 'b')]);
+  });
+
   test('save inserts, and replaces a note with the same id', () async {
     await store.save(_note(2, 'b'));
     await store.save(_note(1, 'a'));

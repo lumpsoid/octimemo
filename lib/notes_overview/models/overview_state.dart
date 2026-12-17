@@ -190,9 +190,10 @@ final class OverviewState extends Equatable {
         lastDeleted: () => note,
       );
 
-  /// The note undo would store at [now], or `null` when there is nothing to
-  /// undo. It gets a fresh id, so it comes back as the newest note.
-  Note? restoration(DateTime now) => lastDeleted?.rotateId(now);
+  /// The note undo would store, or `null` when there is nothing to undo.
+  /// It keeps its id, so it comes back where it was: its row is gone, so
+  /// the id is free.
+  Note? restoration() => lastDeleted;
 
   /// [note] (from [restoration]) stored again; nothing left to undo.
   OverviewState withRestored(Note note) =>

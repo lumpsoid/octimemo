@@ -230,14 +230,12 @@ void main() {
       expect(state().lastDeleted, isNull);
     });
 
-    test('undo restores the note under a fresh id', () async {
+    test('undo restores the note in its place', () async {
       await controller.delete(1);
       expect(await controller.undoDelete(), isA<Done>());
 
-      final restored =
-          Note(id: micros, body: 'alpha', dateCreated: 1, dateModified: 1);
-      expect(store.stored, [b, restored]);
-      expect(state().notes, [b, restored]);
+      expect(store.stored, [a, b]);
+      expect(state().notes, [a, b]);
       expect(state().lastDeleted, isNull);
     });
 
