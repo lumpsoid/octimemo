@@ -13,8 +13,7 @@
     "close": "Sluiten",
     "overviewNotificationNoteCopied": "Gekopieerd naar klembord",
     "transferFailedBackupMalformed": "Dit bestand is geen notitieback-up",
-    "transferFailedBackupUnsupported": "Deze back-up is gemaakt met een nieuwere versie van de app",
-    "overviewNotificationActionFailed": "Er is iets misgegaan. Probeer het opnieuw.",
+    "transferFailedBackupUnsupported": "Deze back-up is gemaakt met een nieuwere versie van de app. Werk de app bij om hem te importeren.",
     "overviewLoadFailedText": "Kan notities niet laden",
     "overviewExportDialogTitle": "Kies waar de back-up moet worden opgeslagen",
     "overviewImportDialogTitle": "Kies een notitieback-up om te importeren",
@@ -81,5 +80,12 @@
     "overviewNotificationShowButton": "Tonen",
     "noteActionEdit": "Bewerken",
     "overviewNotificationEditedText": "Notitie bijgewerkt",
-    "retry": "Opnieuw proberen"
+    "retry": "Opnieuw proberen",
+    "failedSaveText": "De notitie kon niet worden opgeslagen. Je tekst staat nog in het veld; probeer het opnieuw.",
+    "failedDeleteText": "De notitie kon niet worden verwijderd. Ze staat weer in de lijst; probeer het opnieuw.",
+    "failedUndoText": "Ongedaan maken mislukt. Tik op Opnieuw proberen.",
+    "failedCopyText": "De notitie kon niet naar het klembord worden gekopieerd. Probeer het opnieuw.",
+    "failedFileWriteText": "Het back-upbestand kon niet worden geschreven. Probeer het opnieuw of kies een andere plek.",
+    "failedFileReadText": "Dat bestand kon niet worden gelezen. Probeer het opnieuw of kies een ander bestand.",
+    "failedImportStoreText": "De geïmporteerde notities konden niet worden opgeslagen; er is niets veranderd. Probeer het opnieuw."
 }

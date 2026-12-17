@@ -178,7 +178,11 @@ void main() {
         ..changeInput('changed');
       store.failWrites = true;
 
-      expect(await controller.submit(), isA<ActionFailed>());
+      expect(
+        await controller.submit(),
+        isA<ActionFailed>()
+            .having((o) => o.action, 'action', FailedAction.save),
+      );
       expect(state().input, const Editing(noteId: 1, text: 'changed'));
       expect(state().lastChange, const NothingToUndo());
     });
@@ -200,7 +204,11 @@ void main() {
       store.failWrites = true;
       final before = state();
 
-      expect(await controller.submit(), isA<ActionFailed>());
+      expect(
+        await controller.submit(),
+        isA<ActionFailed>()
+            .having((o) => o.action, 'action', FailedAction.save),
+      );
       expect(state(), before);
     });
   });
@@ -262,7 +270,11 @@ void main() {
 
     test('a failed delete puts the note back; nothing to undo', () async {
       store.failWrites = true;
-      expect(await controller.delete(1), isA<ActionFailed>());
+      expect(
+        await controller.delete(1),
+        isA<ActionFailed>()
+            .having((o) => o.action, 'action', FailedAction.delete),
+      );
       expect(state().notes, [a, b]);
       expect(state().lastChange, const NothingToUndo());
     });
@@ -284,7 +296,11 @@ void main() {
     test('a failed undo keeps it undoable', () async {
       await controller.delete(1);
       store.failWrites = true;
-      expect(await controller.undo(), isA<ActionFailed>());
+      expect(
+        await controller.undo(),
+        isA<ActionFailed>()
+            .having((o) => o.action, 'action', FailedAction.undo),
+      );
       expect(state().notes, [b]);
       expect(state().lastChange, DeletedNote(a));
     });
@@ -298,7 +314,11 @@ void main() {
 
     test('failure', () async {
       clipboard.fail = true;
-      expect(await controller.copy(a), isA<ActionFailed>());
+      expect(
+        await controller.copy(a),
+        isA<ActionFailed>()
+            .having((o) => o.action, 'action', FailedAction.copy),
+      );
     });
   });
 

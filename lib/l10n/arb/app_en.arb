@@ -28,8 +28,7 @@
     "overviewImportOptionText": "Import",
     "overviewExportOptionText": "Export",
     "transferFailedBackupMalformed": "This file is not a notes backup",
-    "transferFailedBackupUnsupported": "This backup was made by a newer version of the app",
-    "overviewNotificationActionFailed": "Something went wrong. Please try again.",
+    "transferFailedBackupUnsupported": "This backup was made by a newer version of the app. Update the app to import it.",
     "overviewLoadFailedText": "Couldn't load notes",
     "overviewExportDialogTitle": "Choose where to save the backup",
     "overviewImportDialogTitle": "Choose a notes backup to import",
@@ -167,5 +166,33 @@
     "retry": "Retry",
     "@retry": {
         "description": "Button that tries a failed action again"
+    },
+    "failedSaveText": "Couldn't save the note. Your text is still in the field; try again.",
+    "@failedSaveText": {
+        "description": "Snackbar: storing a new note or an edit failed; the text is still in the input"
+    },
+    "failedDeleteText": "Couldn't delete the note. It's back in the list; try again.",
+    "@failedDeleteText": {
+        "description": "Snackbar: deleting a note failed; the note is back in the list"
+    },
+    "failedUndoText": "Couldn't undo. Tap Retry to try again.",
+    "@failedUndoText": {
+        "description": "Snackbar: undoing a delete or edit failed; it offers Retry"
+    },
+    "failedCopyText": "Couldn't copy the note to the clipboard. Try again.",
+    "@failedCopyText": {
+        "description": "Snackbar: copying a note to the clipboard failed"
+    },
+    "failedFileWriteText": "Couldn't write the backup file. Try again, or choose another place to save it.",
+    "@failedFileWriteText": {
+        "description": "Transfer page: writing the export file failed"
+    },
+    "failedFileReadText": "Couldn't read that file. Try again, or choose another file.",
+    "@failedFileReadText": {
+        "description": "Transfer page: reading the picked backup file failed"
+    },
+    "failedImportStoreText": "Couldn't store the imported notes, so nothing changed. Try again.",
+    "@failedImportStoreText": {
+        "description": "Transfer page: storing the imported notes failed; none were stored"
     }
 }

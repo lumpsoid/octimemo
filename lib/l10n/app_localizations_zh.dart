@@ -48,10 +48,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get transferFailedBackupMalformed => '此文件不是笔记备份';
 
   @override
-  String get transferFailedBackupUnsupported => '此备份由更新版本的应用创建';
-
-  @override
-  String get overviewNotificationActionFailed => '出了点问题，请重试。';
+  String get transferFailedBackupUnsupported => '此备份由更新版本的应用创建。请更新应用后再导入。';
 
   @override
   String get overviewLoadFailedText => '无法加载笔记';
@@ -261,4 +258,25 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get retry => '重试';
+
+  @override
+  String get failedSaveText => '无法保存笔记。文字仍在输入框中，请重试。';
+
+  @override
+  String get failedDeleteText => '无法删除笔记。笔记已回到列表中，请重试。';
+
+  @override
+  String get failedUndoText => '无法撤销。点按“重试”再试一次。';
+
+  @override
+  String get failedCopyText => '无法将笔记复制到剪贴板，请重试。';
+
+  @override
+  String get failedFileWriteText => '无法写入备份文件。请重试，或选择其他保存位置。';
+
+  @override
+  String get failedFileReadText => '无法读取该文件。请重试，或选择其他文件。';
+
+  @override
+  String get failedImportStoreText => '无法存储导入的笔记，因此没有任何更改。请重试。';
 }

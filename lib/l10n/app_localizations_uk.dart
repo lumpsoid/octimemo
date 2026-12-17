@@ -50,11 +50,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get transferFailedBackupUnsupported =>
-      'Цю резервну копію створено новішою версією застосунку';
-
-  @override
-  String get overviewNotificationActionFailed =>
-      'Щось пішло не так. Спробуйте ще раз.';
+      'Цю резервну копію створено новішою версією застосунку. Оновіть застосунок, щоб імпортувати її.';
 
   @override
   String get overviewLoadFailedText => 'Не вдалося завантажити нотатки';
@@ -275,4 +271,31 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get retry => 'Повторити';
+
+  @override
+  String get failedSaveText =>
+      'Не вдалося зберегти нотатку. Текст залишився в полі; спробуйте ще раз.';
+
+  @override
+  String get failedDeleteText =>
+      'Не вдалося видалити нотатку. Вона повернулася до списку; спробуйте ще раз.';
+
+  @override
+  String get failedUndoText => 'Не вдалося скасувати. Натисніть «Повторити».';
+
+  @override
+  String get failedCopyText =>
+      'Не вдалося скопіювати нотатку в буфер обміну. Спробуйте ще раз.';
+
+  @override
+  String get failedFileWriteText =>
+      'Не вдалося записати файл резервної копії. Спробуйте ще раз або виберіть інше місце.';
+
+  @override
+  String get failedFileReadText =>
+      'Не вдалося прочитати файл. Спробуйте ще раз або виберіть інший файл.';
+
+  @override
+  String get failedImportStoreText =>
+      'Не вдалося зберегти імпортовані нотатки, тож нічого не змінилося. Спробуйте ще раз.';
 }

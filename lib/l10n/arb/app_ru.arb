@@ -8,8 +8,7 @@
     "overviewImportOptionText": "Импорт",
     "overviewExportOptionText": "Экспорт",
     "transferFailedBackupMalformed": "Этот файл не является резервной копией заметок",
-    "transferFailedBackupUnsupported": "Эта резервная копия создана более новой версией приложения",
-    "overviewNotificationActionFailed": "Что-то пошло не так. Попробуйте ещё раз.",
+    "transferFailedBackupUnsupported": "Эта резервная копия создана более новой версией приложения. Обновите приложение, чтобы импортировать её.",
     "overviewLoadFailedText": "Не удалось загрузить заметки",
     "overviewExportDialogTitle": "Выберите, куда сохранить резервную копию",
     "overviewImportDialogTitle": "Выберите резервную копию заметок для импорта",
@@ -81,5 +80,12 @@
     "overviewNotificationShowButton": "Показать",
     "noteActionEdit": "Редактировать",
     "overviewNotificationEditedText": "Заметка изменена",
-    "retry": "Повторить"
+    "retry": "Повторить",
+    "failedSaveText": "Не удалось сохранить заметку. Текст остался в поле; попробуйте ещё раз.",
+    "failedDeleteText": "Не удалось удалить заметку. Она вернулась в список; попробуйте ещё раз.",
+    "failedUndoText": "Не удалось отменить. Нажмите «Повторить».",
+    "failedCopyText": "Не удалось скопировать заметку в буфер обмена. Попробуйте ещё раз.",
+    "failedFileWriteText": "Не удалось записать файл резервной копии. Попробуйте ещё раз или выберите другое место.",
+    "failedFileReadText": "Не удалось прочитать файл. Попробуйте ещё раз или выберите другой файл.",
+    "failedImportStoreText": "Не удалось сохранить импортированные заметки, ничего не изменилось. Попробуйте ещё раз."
 }

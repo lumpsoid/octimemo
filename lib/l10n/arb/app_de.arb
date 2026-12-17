@@ -13,8 +13,7 @@
     "close": "Schließen",
     "overviewNotificationNoteCopied": "In die Zwischenablage kopiert",
     "transferFailedBackupMalformed": "Diese Datei ist keine Notizen-Sicherung",
-    "transferFailedBackupUnsupported": "Diese Sicherung wurde mit einer neueren Version der App erstellt",
-    "overviewNotificationActionFailed": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.",
+    "transferFailedBackupUnsupported": "Diese Sicherung wurde mit einer neueren Version der App erstellt. Aktualisieren Sie die App, um sie zu importieren.",
     "overviewLoadFailedText": "Notizen konnten nicht geladen werden",
     "overviewExportDialogTitle": "Wählen Sie, wo die Sicherung gespeichert werden soll",
     "overviewImportDialogTitle": "Wählen Sie eine Notizen-Sicherung zum Importieren",
@@ -81,5 +80,12 @@
     "overviewNotificationShowButton": "Anzeigen",
     "noteActionEdit": "Bearbeiten",
     "overviewNotificationEditedText": "Notiz aktualisiert",
-    "retry": "Erneut versuchen"
+    "retry": "Erneut versuchen",
+    "failedSaveText": "Die Notiz konnte nicht gespeichert werden. Ihr Text steht noch im Feld; versuchen Sie es erneut.",
+    "failedDeleteText": "Die Notiz konnte nicht gelöscht werden. Sie ist wieder in der Liste; versuchen Sie es erneut.",
+    "failedUndoText": "Rückgängig machen fehlgeschlagen. Tippen Sie auf „Erneut versuchen“.",
+    "failedCopyText": "Die Notiz konnte nicht in die Zwischenablage kopiert werden. Versuchen Sie es erneut.",
+    "failedFileWriteText": "Die Sicherungsdatei konnte nicht geschrieben werden. Versuchen Sie es erneut oder wählen Sie einen anderen Speicherort.",
+    "failedFileReadText": "Die Datei konnte nicht gelesen werden. Versuchen Sie es erneut oder wählen Sie eine andere Datei.",
+    "failedImportStoreText": "Die importierten Notizen konnten nicht gespeichert werden; nichts wurde geändert. Versuchen Sie es erneut."
 }

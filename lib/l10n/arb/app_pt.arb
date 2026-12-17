@@ -13,8 +13,7 @@
     "close": "Fechar",
     "overviewNotificationNoteCopied": "Copiado para a área de transferência",
     "transferFailedBackupMalformed": "Este arquivo não é um backup de notas",
-    "transferFailedBackupUnsupported": "Este backup foi criado por uma versão mais recente do app",
-    "overviewNotificationActionFailed": "Algo deu errado. Tente novamente.",
+    "transferFailedBackupUnsupported": "Este backup foi criado por uma versão mais recente do app. Atualize o app para importá-lo.",
     "overviewLoadFailedText": "Não foi possível carregar as notas",
     "overviewExportDialogTitle": "Escolha onde salvar o backup",
     "overviewImportDialogTitle": "Escolha um backup de notas para importar",
@@ -81,5 +80,12 @@
     "overviewNotificationShowButton": "Mostrar",
     "noteActionEdit": "Editar",
     "overviewNotificationEditedText": "Nota atualizada",
-    "retry": "Tentar novamente"
+    "retry": "Tentar novamente",
+    "failedSaveText": "Não foi possível salvar a nota. Seu texto continua no campo; tente novamente.",
+    "failedDeleteText": "Não foi possível excluir a nota. Ela voltou para a lista; tente novamente.",
+    "failedUndoText": "Não foi possível desfazer. Toque em Tentar novamente.",
+    "failedCopyText": "Não foi possível copiar a nota para a área de transferência. Tente novamente.",
+    "failedFileWriteText": "Não foi possível gravar o arquivo de backup. Tente novamente ou escolha outro local.",
+    "failedFileReadText": "Não foi possível ler esse arquivo. Tente novamente ou escolha outro arquivo.",
+    "failedImportStoreText": "Não foi possível salvar as notas importadas, então nada mudou. Tente novamente."
 }

@@ -50,11 +50,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get transferFailedBackupUnsupported =>
-      'Questo backup è stato creato con una versione più recente dell\'app';
-
-  @override
-  String get overviewNotificationActionFailed =>
-      'Qualcosa è andato storto. Riprova.';
+      'Questo backup è stato creato con una versione più recente dell\'app. Aggiorna l\'app per importarlo.';
 
   @override
   String get overviewLoadFailedText => 'Impossibile caricare le note';
@@ -273,4 +269,32 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get retry => 'Riprova';
+
+  @override
+  String get failedSaveText =>
+      'Impossibile salvare la nota. Il testo è ancora nel campo; riprova.';
+
+  @override
+  String get failedDeleteText =>
+      'Impossibile eliminare la nota. È tornata nell\'elenco; riprova.';
+
+  @override
+  String get failedUndoText =>
+      'Impossibile annullare. Tocca Riprova per tentare di nuovo.';
+
+  @override
+  String get failedCopyText =>
+      'Impossibile copiare la nota negli appunti. Riprova.';
+
+  @override
+  String get failedFileWriteText =>
+      'Impossibile scrivere il file di backup. Riprova o scegli un\'altra posizione.';
+
+  @override
+  String get failedFileReadText =>
+      'Impossibile leggere il file. Riprova o scegli un altro file.';
+
+  @override
+  String get failedImportStoreText =>
+      'Impossibile salvare le note importate, quindi non è cambiato nulla. Riprova.';
 }

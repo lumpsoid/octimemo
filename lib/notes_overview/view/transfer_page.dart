@@ -120,9 +120,12 @@ class _TransferPageState extends State<TransferPage> {
                       l10n.transferFailedBackupMalformed,
                     TransferFailure.backupUnsupported =>
                       l10n.transferFailedBackupUnsupported,
-                    TransferFailure.ioFailed =>
-                      l10n.overviewNotificationActionFailed,
+                    TransferFailure.fileNotWritten => l10n.failedFileWriteText,
+                    TransferFailure.fileNotRead => l10n.failedFileReadText,
+                    TransferFailure.notesNotStored =>
+                      l10n.failedImportStoreText,
                   },
+                  failed: true,
                   stats: const [],
                 ),
             },
@@ -168,9 +171,17 @@ class _Working extends StatelessWidget {
 /// How the transfer ended, with its [stats] as label and value rows, and a
 /// button back to the notes.
 class _Result extends StatelessWidget {
-  const _Result({required this.icon, required this.title, required this.stats});
+  const _Result({
+    required this.icon,
+    required this.title,
+    required this.stats,
+    this.failed = false,
+  });
 
   final IconData icon;
+
+  /// Whether the transfer failed: the icon takes the error colour.
+  final bool failed;
   final String title;
   final List<(String, String)> stats;
 
@@ -181,7 +192,13 @@ class _Result extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         const Spacer(),
-        Icon(icon, size: 48, color: ColorScheme.of(context).primary),
+        Icon(
+          icon,
+          size: 48,
+          color: failed
+              ? ColorScheme.of(context).error
+              : ColorScheme.of(context).primary,
+        ),
         const SizedBox(height: 16),
         Text(title, style: textTheme.titleLarge, textAlign: TextAlign.center),
         const SizedBox(height: 24),

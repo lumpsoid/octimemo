@@ -38,7 +38,25 @@ final class NoteCopied extends OverviewOutcome {
   const NoteCopied();
 }
 
-/// An IO call failed; state is as it was before the action.
+/// The IO call of [action] failed; state is as it was before the action.
 final class ActionFailed extends OverviewOutcome {
-  const ActionFailed();
+  const ActionFailed(this.action);
+
+  final FailedAction action;
+}
+
+/// Which action an [ActionFailed] is about, so the message can say what
+/// failed and what to do next.
+enum FailedAction {
+  /// Saving a new note or an edit: the text stays in the field.
+  save,
+
+  /// Deleting: the note is back in the list.
+  delete,
+
+  /// Undoing a delete or an edit: it can still be undone.
+  undo,
+
+  /// Copying to the clipboard.
+  copy,
 }

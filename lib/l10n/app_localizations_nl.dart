@@ -50,11 +50,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get transferFailedBackupUnsupported =>
-      'Deze back-up is gemaakt met een nieuwere versie van de app';
-
-  @override
-  String get overviewNotificationActionFailed =>
-      'Er is iets misgegaan. Probeer het opnieuw.';
+      'Deze back-up is gemaakt met een nieuwere versie van de app. Werk de app bij om hem te importeren.';
 
   @override
   String get overviewLoadFailedText => 'Kan notities niet laden';
@@ -274,4 +270,32 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get retry => 'Opnieuw proberen';
+
+  @override
+  String get failedSaveText =>
+      'De notitie kon niet worden opgeslagen. Je tekst staat nog in het veld; probeer het opnieuw.';
+
+  @override
+  String get failedDeleteText =>
+      'De notitie kon niet worden verwijderd. Ze staat weer in de lijst; probeer het opnieuw.';
+
+  @override
+  String get failedUndoText =>
+      'Ongedaan maken mislukt. Tik op Opnieuw proberen.';
+
+  @override
+  String get failedCopyText =>
+      'De notitie kon niet naar het klembord worden gekopieerd. Probeer het opnieuw.';
+
+  @override
+  String get failedFileWriteText =>
+      'Het back-upbestand kon niet worden geschreven. Probeer het opnieuw of kies een andere plek.';
+
+  @override
+  String get failedFileReadText =>
+      'Dat bestand kon niet worden gelezen. Probeer het opnieuw of kies een ander bestand.';
+
+  @override
+  String get failedImportStoreText =>
+      'De geïmporteerde notities konden niet worden opgeslagen; er is niets veranderd. Probeer het opnieuw.';
 }

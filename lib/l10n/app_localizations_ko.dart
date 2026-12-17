@@ -48,10 +48,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get transferFailedBackupMalformed => '이 파일은 메모 백업이 아닙니다';
 
   @override
-  String get transferFailedBackupUnsupported => '이 백업은 최신 버전의 앱에서 만들어졌습니다';
-
-  @override
-  String get overviewNotificationActionFailed => '문제가 발생했습니다. 다시 시도해 주세요.';
+  String get transferFailedBackupUnsupported =>
+      '이 백업은 최신 버전의 앱에서 만들어졌습니다. 가져오려면 앱을 업데이트하세요.';
 
   @override
   String get overviewLoadFailedText => '메모를 불러올 수 없습니다';
@@ -262,4 +260,27 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get retry => '다시 시도';
+
+  @override
+  String get failedSaveText => '메모를 저장하지 못했습니다. 입력한 내용은 그대로 있습니다. 다시 시도하세요.';
+
+  @override
+  String get failedDeleteText => '메모를 삭제하지 못했습니다. 목록에 다시 표시됩니다. 다시 시도하세요.';
+
+  @override
+  String get failedUndoText => '실행 취소하지 못했습니다. 다시 시도를 누르세요.';
+
+  @override
+  String get failedCopyText => '메모를 클립보드에 복사하지 못했습니다. 다시 시도하세요.';
+
+  @override
+  String get failedFileWriteText =>
+      '백업 파일을 쓰지 못했습니다. 다시 시도하거나 다른 저장 위치를 선택하세요.';
+
+  @override
+  String get failedFileReadText => '파일을 읽지 못했습니다. 다시 시도하거나 다른 파일을 선택하세요.';
+
+  @override
+  String get failedImportStoreText =>
+      '가져온 메모를 저장하지 못해 아무것도 바뀌지 않았습니다. 다시 시도하세요.';
 }

@@ -50,11 +50,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get transferFailedBackupUnsupported =>
-      'تم إنشاء هذه النسخة الاحتياطية بإصدار أحدث من التطبيق';
-
-  @override
-  String get overviewNotificationActionFailed =>
-      'حدث خطأ ما. يرجى المحاولة مرة أخرى.';
+      'تم إنشاء هذه النسخة الاحتياطية بإصدار أحدث من التطبيق. حدّث التطبيق لاستيرادها.';
 
   @override
   String get overviewLoadFailedText => 'تعذر تحميل الملاحظات';
@@ -271,4 +267,31 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get retry => 'إعادة المحاولة';
+
+  @override
+  String get failedSaveText =>
+      'تعذّر حفظ الملاحظة. لا يزال نصك في الحقل؛ حاول مرة أخرى.';
+
+  @override
+  String get failedDeleteText =>
+      'تعذّر حذف الملاحظة. عادت إلى القائمة؛ حاول مرة أخرى.';
+
+  @override
+  String get failedUndoText =>
+      'تعذّر التراجع. اضغط إعادة المحاولة للمحاولة مرة أخرى.';
+
+  @override
+  String get failedCopyText => 'تعذّر نسخ الملاحظة إلى الحافظة. حاول مرة أخرى.';
+
+  @override
+  String get failedFileWriteText =>
+      'تعذّرت كتابة ملف النسخة الاحتياطية. حاول مرة أخرى أو اختر مكانًا آخر لحفظه.';
+
+  @override
+  String get failedFileReadText =>
+      'تعذّرت قراءة هذا الملف. حاول مرة أخرى أو اختر ملفًا آخر.';
+
+  @override
+  String get failedImportStoreText =>
+      'تعذّر تخزين الملاحظات المستوردة، لذلك لم يتغير شيء. حاول مرة أخرى.';
 }

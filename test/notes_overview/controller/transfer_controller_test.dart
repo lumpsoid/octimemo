@@ -69,7 +69,7 @@ void main() {
       test('failure', () async {
         files.fail = true;
         await transfer.export(dialogTitle: 't');
-        expect(step(), const TransferFailed(TransferFailure.ioFailed));
+        expect(step(), const TransferFailed(TransferFailure.fileNotWritten));
       });
     });
 
@@ -113,14 +113,14 @@ void main() {
       test('unreadable file', () async {
         files.fail = true;
         await transfer.import(dialogTitle: 't');
-        expect(step(), const TransferFailed(TransferFailure.ioFailed));
+        expect(step(), const TransferFailed(TransferFailure.fileNotRead));
       });
 
       test('failed write keeps the notes as they were', () async {
         files.pickedText = utf8.decode(encodeNotesExport([c]));
         store.failWrites = true;
         await transfer.import(dialogTitle: 't');
-        expect(step(), const TransferFailed(TransferFailure.ioFailed));
+        expect(step(), const TransferFailed(TransferFailure.notesNotStored));
         expect(overview.state.value.notes, [a, b]);
       });
     });

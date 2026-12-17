@@ -50,11 +50,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get transferFailedBackupUnsupported =>
-      'Cette sauvegarde a été créée par une version plus récente de l\'application';
-
-  @override
-  String get overviewNotificationActionFailed =>
-      'Une erreur s\'est produite. Veuillez réessayer.';
+      'Cette sauvegarde a été créée par une version plus récente de l\'application. Mettez l\'application à jour pour l\'importer.';
 
   @override
   String get overviewLoadFailedText => 'Impossible de charger les notes';
@@ -275,4 +271,32 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get retry => 'Réessayer';
+
+  @override
+  String get failedSaveText =>
+      'Impossible d\'enregistrer la note. Votre texte est toujours dans le champ ; réessayez.';
+
+  @override
+  String get failedDeleteText =>
+      'Impossible de supprimer la note. Elle est de retour dans la liste ; réessayez.';
+
+  @override
+  String get failedUndoText =>
+      'Impossible d\'annuler. Touchez Réessayer pour recommencer.';
+
+  @override
+  String get failedCopyText =>
+      'Impossible de copier la note dans le presse-papiers. Réessayez.';
+
+  @override
+  String get failedFileWriteText =>
+      'Impossible d\'écrire le fichier de sauvegarde. Réessayez ou choisissez un autre emplacement.';
+
+  @override
+  String get failedFileReadText =>
+      'Impossible de lire ce fichier. Réessayez ou choisissez un autre fichier.';
+
+  @override
+  String get failedImportStoreText =>
+      'Impossible d\'enregistrer les notes importées ; rien n\'a changé. Réessayez.';
 }

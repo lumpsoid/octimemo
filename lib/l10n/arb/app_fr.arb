@@ -13,8 +13,7 @@
     "close": "Fermer",
     "overviewNotificationNoteCopied": "Copié dans le presse-papiers",
     "transferFailedBackupMalformed": "Ce fichier n'est pas une sauvegarde de notes",
-    "transferFailedBackupUnsupported": "Cette sauvegarde a été créée par une version plus récente de l'application",
-    "overviewNotificationActionFailed": "Une erreur s'est produite. Veuillez réessayer.",
+    "transferFailedBackupUnsupported": "Cette sauvegarde a été créée par une version plus récente de l'application. Mettez l'application à jour pour l'importer.",
     "overviewLoadFailedText": "Impossible de charger les notes",
     "overviewExportDialogTitle": "Choisissez où enregistrer la sauvegarde",
     "overviewImportDialogTitle": "Choisissez une sauvegarde de notes à importer",
@@ -81,5 +80,12 @@
     "overviewNotificationShowButton": "Afficher",
     "noteActionEdit": "Modifier",
     "overviewNotificationEditedText": "Note modifiée",
-    "retry": "Réessayer"
+    "retry": "Réessayer",
+    "failedSaveText": "Impossible d'enregistrer la note. Votre texte est toujours dans le champ ; réessayez.",
+    "failedDeleteText": "Impossible de supprimer la note. Elle est de retour dans la liste ; réessayez.",
+    "failedUndoText": "Impossible d'annuler. Touchez Réessayer pour recommencer.",
+    "failedCopyText": "Impossible de copier la note dans le presse-papiers. Réessayez.",
+    "failedFileWriteText": "Impossible d'écrire le fichier de sauvegarde. Réessayez ou choisissez un autre emplacement.",
+    "failedFileReadText": "Impossible de lire ce fichier. Réessayez ou choisissez un autre fichier.",
+    "failedImportStoreText": "Impossible d'enregistrer les notes importées ; rien n'a changé. Réessayez."
 }

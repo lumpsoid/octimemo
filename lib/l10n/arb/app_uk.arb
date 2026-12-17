@@ -13,8 +13,7 @@
     "close": "Закрити",
     "overviewNotificationNoteCopied": "Скопійовано в буфер обміну",
     "transferFailedBackupMalformed": "Цей файл не є резервною копією нотаток",
-    "transferFailedBackupUnsupported": "Цю резервну копію створено новішою версією застосунку",
-    "overviewNotificationActionFailed": "Щось пішло не так. Спробуйте ще раз.",
+    "transferFailedBackupUnsupported": "Цю резервну копію створено новішою версією застосунку. Оновіть застосунок, щоб імпортувати її.",
     "overviewLoadFailedText": "Не вдалося завантажити нотатки",
     "overviewExportDialogTitle": "Виберіть, куди зберегти резервну копію",
     "overviewImportDialogTitle": "Виберіть резервну копію нотаток для імпорту",
@@ -81,5 +80,12 @@
     "overviewNotificationShowButton": "Показати",
     "noteActionEdit": "Редагувати",
     "overviewNotificationEditedText": "Нотатку змінено",
-    "retry": "Повторити"
+    "retry": "Повторити",
+    "failedSaveText": "Не вдалося зберегти нотатку. Текст залишився в полі; спробуйте ще раз.",
+    "failedDeleteText": "Не вдалося видалити нотатку. Вона повернулася до списку; спробуйте ще раз.",
+    "failedUndoText": "Не вдалося скасувати. Натисніть «Повторити».",
+    "failedCopyText": "Не вдалося скопіювати нотатку в буфер обміну. Спробуйте ще раз.",
+    "failedFileWriteText": "Не вдалося записати файл резервної копії. Спробуйте ще раз або виберіть інше місце.",
+    "failedFileReadText": "Не вдалося прочитати файл. Спробуйте ще раз або виберіть інший файл.",
+    "failedImportStoreText": "Не вдалося зберегти імпортовані нотатки, тож нічого не змінилося. Спробуйте ще раз."
 }
