@@ -264,4 +264,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get noteActionEdit => 'แก้ไข';
+
+  @override
+  String get overviewNotificationEditedText => 'อัปเดตโน้ตแล้ว';
 }

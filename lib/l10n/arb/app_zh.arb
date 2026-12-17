@@ -79,5 +79,6 @@
     "overviewDateFilterClear": "清除日期筛选",
     "overviewNotificationSavedHidden": "已保存，但被当前筛选隐藏",
     "overviewNotificationShowButton": "显示",
-    "noteActionEdit": "编辑"
+    "noteActionEdit": "编辑",
+    "overviewNotificationEditedText": "笔记已更新"
 }

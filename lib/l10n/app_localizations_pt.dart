@@ -269,4 +269,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get noteActionEdit => 'Editar';
+
+  @override
+  String get overviewNotificationEditedText => 'Nota atualizada';
 }

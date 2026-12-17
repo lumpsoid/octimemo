@@ -10,3 +10,4 @@ export 'save_visibility.dart';
 export 'submission.dart';
 export 'transfer_kind.dart';
 export 'transfer_step.dart';
+export 'undoable_change.dart';

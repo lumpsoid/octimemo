@@ -268,4 +268,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get noteActionEdit => 'Редактировать';
+
+  @override
+  String get overviewNotificationEditedText => 'Заметка изменена';
 }

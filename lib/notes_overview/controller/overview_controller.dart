@@ -129,12 +129,23 @@ final class OverviewController {
           return const ActionFailed();
         }
         _current = _current.withSaved(note).withInputFinished();
-        return switch (_current.visibilityOf(note)) {
-          SavedShown() => const Done(),
-          SavedHidden() => const SavedButHidden(),
-        };
+        return _savedOutcome(note, shown: const Done());
+      case SaveEdit(:final note, :final before):
+        if (!await _attempt('Saving an edit', () => _notes.save(note))) {
+          return const ActionFailed();
+        }
+        _current =
+            _current.withEdited(note, before: before).withInputFinished();
+        return _savedOutcome(note, shown: const NoteEdited());
     }
   }
+
+  /// [shown] when the filters show [note], else that they hide it.
+  OverviewOutcome _savedOutcome(Note note, {required OverviewOutcome shown}) =>
+      switch (_current.visibilityOf(note)) {
+        SavedShown() => shown,
+        SavedHidden() => const SavedButHidden(),
+      };
 
   // Notes
 
@@ -149,7 +160,8 @@ final class OverviewController {
     return const NoteDeleted();
   }
 
-  Future<OverviewOutcome> undoDelete() async {
+  /// Takes back the last delete or edit (see [OverviewState.lastChange]).
+  Future<OverviewOutcome> undo() async {
     final note = _current.restoration();
     if (note == null) return const Done();
     if (!await _attempt('Restoring a note', () => _notes.save(note))) {

@@ -269,4 +269,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get noteActionEdit => 'Modifier';
+
+  @override
+  String get overviewNotificationEditedText => 'Note modifiée';
 }

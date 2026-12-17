@@ -79,5 +79,6 @@
     "overviewDateFilterClear": "Datumfilter wissen",
     "overviewNotificationSavedHidden": "Opgeslagen, verborgen door het huidige filter",
     "overviewNotificationShowButton": "Tonen",
-    "noteActionEdit": "Bewerken"
+    "noteActionEdit": "Bewerken",
+    "overviewNotificationEditedText": "Notitie bijgewerkt"
 }

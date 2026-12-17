@@ -79,5 +79,6 @@
     "overviewDateFilterClear": "Datumsfilter entfernen",
     "overviewNotificationSavedHidden": "Gespeichert, vom aktuellen Filter ausgeblendet",
     "overviewNotificationShowButton": "Anzeigen",
-    "noteActionEdit": "Bearbeiten"
+    "noteActionEdit": "Bearbeiten",
+    "overviewNotificationEditedText": "Notiz aktualisiert"
 }

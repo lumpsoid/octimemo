@@ -79,5 +79,6 @@
     "overviewDateFilterClear": "Уклони филтер по датуму",
     "overviewNotificationSavedHidden": "Сачувано, скривено тренутним филтером",
     "overviewNotificationShowButton": "Прикажи",
-    "noteActionEdit": "Уреди"
+    "noteActionEdit": "Уреди",
+    "overviewNotificationEditedText": "Белешка је измењена"
 }

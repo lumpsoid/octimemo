@@ -86,8 +86,9 @@ its widgets by constructor; widgets never touch `Deps`. Tests call
     listen to `controller.state`; rebuilds use `SelectedBuilder`
     (`lib/common/`) to select only what they show.
 - Note ids are generated client-side from a `now` passed in
-  (`Note.create(body:, now:)`, microseconds); undo re-inserts the deleted
-  note under its own id, so it returns to its place. Export format and import dedup are pure, in
+  (`Note.create(body:, now:)`, microseconds); undo takes back the last
+  delete or edit (`OverviewState.lastChange`); a deleted note comes back
+  under its own id, so it returns to its place. Export format and import dedup are pure, in
   `lib/notes_overview/core/notes_codec.dart` (versioned; legacy files
   without `version` still import).
 - `lib/settings` — the settings, the same split. `Settings` (pure, one

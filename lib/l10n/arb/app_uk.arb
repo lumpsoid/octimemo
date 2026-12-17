@@ -79,5 +79,6 @@
     "overviewDateFilterClear": "Скинути фільтр за датою",
     "overviewNotificationSavedHidden": "Збережено, приховано поточним фільтром",
     "overviewNotificationShowButton": "Показати",
-    "noteActionEdit": "Редагувати"
+    "noteActionEdit": "Редагувати",
+    "overviewNotificationEditedText": "Нотатку змінено"
 }

@@ -120,7 +120,7 @@ void main() {
 
     test('compose, edit, save: the draft comes back', () {
       final state = ready.withInputText('draft').editing(a).withInputText('x');
-      final saved = (state.submission(now) as SaveNote).note;
+      final saved = (state.submission(now) as SaveEdit).note;
       expect(
         state.withSaved(saved).withInputFinished().input,
         const Composing('draft'),
@@ -190,11 +190,18 @@ void main() {
     test('editing with new text: same id, modified at now', () {
       expect(
         ready.editing(a).withInputText('changed').submission(now),
-        isA<SaveNote>().having(
-          (s) => s.note,
-          'note',
-          Note(id: 1, body: 'changed', dateCreated: 1, dateModified: micros),
-        ),
+        isA<SaveEdit>()
+            .having(
+              (s) => s.note,
+              'note',
+              Note(
+                id: 1,
+                body: 'changed',
+                dateCreated: 1,
+                dateModified: micros,
+              ),
+            )
+            .having((s) => s.before, 'before', a),
       );
     });
 
@@ -241,7 +248,7 @@ void main() {
     test('withRemoved drops the note and keeps it for undo', () {
       final state = ready.withRemoved(a);
       expect(state.notes, [b]);
-      expect(state.lastDeleted, a);
+      expect(state.lastChange, DeletedNote(a));
     });
 
     test('withRemoved ends editing of that note only', () {
@@ -261,7 +268,23 @@ void main() {
       final removed = ready.withRemoved(a);
       final state = removed.withRestored(removed.restoration()!);
       expect(state.notes, [a, b]);
-      expect(state.lastDeleted, isNull);
+      expect(state.lastChange, const NothingToUndo());
+    });
+
+    test('withEdited keeps the old note for undo; undo puts it back', () {
+      final edited = a.copyWith(body: 'edited');
+      final state = ready.withEdited(edited, before: a);
+      expect(state.notes, [edited, b]);
+      expect(state.lastChange, EditedNote(a));
+      expect(state.restoration(), a);
+      expect(state.withRestored(a).notes, [a, b]);
+      expect(state.withRestored(a).lastChange, const NothingToUndo());
+    });
+
+    test('a delete after an edit is what undo takes back', () {
+      final edited = a.copyWith(body: 'edited');
+      final state = ready.withEdited(edited, before: a).withRemoved(b);
+      expect(state.restoration(), b);
     });
 
     test('noteById', () {

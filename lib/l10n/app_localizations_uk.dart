@@ -269,4 +269,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get noteActionEdit => 'Редагувати';
+
+  @override
+  String get overviewNotificationEditedText => 'Нотатку змінено';
 }

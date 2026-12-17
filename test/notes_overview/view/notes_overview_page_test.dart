@@ -307,6 +307,29 @@ void main() {
     });
   });
 
+  testWidgets('an edit can be undone from its snackbar', (tester) async {
+    final store = FakeNotesStore([note]);
+    useFakeDeps(notes: store);
+
+    await tester.pumpApp(overviewScreen());
+    await tester.pumpAndSettle();
+    await tester.drag(find.text('stored note'), const Offset(500, 0));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField).first, 'rewritten');
+    await tester.pump();
+    await tester.tap(find.byIcon(Icons.send));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Note updated'), findsOneWidget);
+    expect(find.text('rewritten'), findsOneWidget);
+    await tester.tap(find.text('Undo'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('stored note'), findsOneWidget);
+    expect(find.text('rewritten'), findsNothing);
+    expect(store.stored, [note]);
+  });
+
   testWidgets('a short fast flick left does not delete', (tester) async {
     final store = FakeNotesStore([note]);
     useFakeDeps(notes: store);

@@ -159,5 +159,9 @@
     "noteActionEdit": "Edit",
     "@noteActionEdit": {
         "description": "Entry in a note's action sheet (opened by long-pressing the note) that puts the note in the input for editing"
+    },
+    "overviewNotificationEditedText": "Note updated",
+    "@overviewNotificationEditedText": {
+        "description": "Snackbar after an edit is saved; it offers Undo"
     }
 }
