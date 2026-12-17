@@ -8,6 +8,7 @@ import 'package:octimemo/app/app.dart';
 import 'package:octimemo/l10n/app_localizations.dart';
 import 'package:octimemo/models/note.dart';
 import 'package:octimemo/notes_overview/notes_overview.dart';
+import 'package:octimemo/notes_overview/widgets/action_row.dart';
 import 'package:octimemo/settings/settings.dart';
 import 'package:octimemo/theme/theme.dart';
 
@@ -579,6 +580,26 @@ void main() {
     expect(find.byType(AboutDialog), findsOneWidget);
     expect(find.text('Octimemo'), findsOneWidget);
     expect(find.text(appVersion()), findsOneWidget);
+  });
+
+  testWidgets('search text sits where its hint did, centred in the bar',
+      (tester) async {
+    useFakeDeps(notes: FakeNotesStore([note]));
+    await tester.pumpApp(overviewScreen());
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithIcon(IconButton, Icons.search));
+    await tester.pumpAndSettle();
+    final search = find.byType(TextField).last;
+    final bar = tester.getRect(find.byType(ActionRowOrFilter));
+    final hint = tester.getRect(find.text('Search notes…'));
+    expect(hint.center.dy, moreOrLessEquals(bar.center.dy, epsilon: 1));
+
+    await tester.enterText(search, 'stored');
+    await tester.pumpAndSettle();
+    final text = tester.getRect(
+      find.descendant(of: search, matching: find.byType(EditableText)),
+    );
+    expect(text.center.dy, moreOrLessEquals(bar.center.dy, epsilon: 1));
   });
 
   testWidgets('a short fast flick left does not delete', (tester) async {
