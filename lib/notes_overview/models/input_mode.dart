@@ -7,6 +7,9 @@ sealed class InputMode extends Equatable {
 
   String get text;
 
+  /// Whether Send has anything to save.
+  bool get canSubmit => text.isNotEmpty;
+
   /// The same mode with the field's text replaced by [text].
   InputMode withText(String text);
 

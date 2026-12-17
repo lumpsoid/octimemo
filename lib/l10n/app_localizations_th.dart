@@ -36,9 +36,6 @@ class AppLocalizationsTh extends AppLocalizations {
   String get overviewGlobalInputHint => 'พิมพ์บันทึก…';
 
   @override
-  String get overviewNotificationEmptyText => 'พิมพ์ข้อความก่อน';
-
-  @override
   String get overviewNoNotesText => 'ไม่มีบันทึก';
 
   @override

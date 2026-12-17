@@ -54,6 +54,7 @@ void main() {
     await tester.pumpApp(overviewScreen());
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField), 'hello');
+    await tester.pump();
     await tester.tap(find.byIcon(Icons.send));
     await tester.pumpAndSettle();
 
@@ -276,15 +277,44 @@ void main() {
     expect(find.text('apple'), findsWidgets);
   });
 
-  testWidgets('sending an empty input says so', (tester) async {
+  testWidgets('send is enabled only while the input has text', (tester) async {
     useFakeDeps();
+    bool sendEnabled() =>
+        tester
+            .widget<IconButton>(
+              find.ancestor(
+                of: find.byIcon(Icons.send),
+                matching: find.byType(IconButton),
+              ),
+            )
+            .onPressed !=
+        null;
 
     await tester.pumpApp(overviewScreen());
     await tester.pumpAndSettle();
-    await tester.tap(find.byIcon(Icons.send));
-    await tester.pump();
+    expect(sendEnabled(), isFalse);
 
-    expect(find.text('Write something first'), findsOneWidget);
+    await tester.enterText(find.byType(TextField).first, 'x');
+    await tester.pump();
+    expect(sendEnabled(), isTrue);
+
+    await tester.enterText(find.byType(TextField).first, '');
+    await tester.pump();
+    expect(sendEnabled(), isFalse);
+  });
+
+  testWidgets('Enter on an empty input does nothing', (tester) async {
+    final store = FakeNotesStore();
+    useFakeDeps(notes: store);
+
+    await tester.pumpApp(overviewScreen());
+    await tester.pumpAndSettle();
+    await tester.showKeyboard(find.byType(TextField).first);
+    await tester.testTextInput.receiveAction(TextInputAction.send);
+    await tester.pumpAndSettle();
+
+    expect(store.stored, isEmpty);
+    expect(find.byType(SnackBar), findsNothing);
   });
 
   group('more notes than the newest page', () {

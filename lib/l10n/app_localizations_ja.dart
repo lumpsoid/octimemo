@@ -36,9 +36,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get overviewGlobalInputHint => 'メモを入力…';
 
   @override
-  String get overviewNotificationEmptyText => 'メモを入力してください';
-
-  @override
   String get overviewNoNotesText => 'メモがありません';
 
   @override

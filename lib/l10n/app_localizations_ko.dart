@@ -36,9 +36,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get overviewGlobalInputHint => '메모를 입력하세요…';
 
   @override
-  String get overviewNotificationEmptyText => '메모 내용을 입력하세요';
-
-  @override
   String get overviewNoNotesText => '메모가 없습니다';
 
   @override

@@ -150,9 +150,13 @@ class _GlobalInputFieldState extends State<GlobalInputField> {
                 icon: const Icon(Icons.cancel_outlined),
               )
             : null,
-        suffixIcon: IconButton(
-          onPressed: _submit,
-          icon: const Icon(Icons.send),
+        suffixIcon: SelectedBuilder<OverviewState, bool>(
+          valueListenable: controller.state,
+          selector: (state) => state.input.canSubmit,
+          builder: (context, canSubmit, _) => IconButton(
+            onPressed: canSubmit ? _submit : null,
+            icon: const Icon(Icons.send),
+          ),
         ),
       ),
     );

@@ -36,9 +36,6 @@ class AppLocalizationsNl extends AppLocalizations {
   String get overviewGlobalInputHint => 'Typ een notitie…';
 
   @override
-  String get overviewNotificationEmptyText => 'Typ eerst iets';
-
-  @override
   String get overviewNoNotesText => 'Geen notities';
 
   @override

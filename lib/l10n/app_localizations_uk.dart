@@ -36,9 +36,6 @@ class AppLocalizationsUk extends AppLocalizations {
   String get overviewGlobalInputHint => 'Введіть нотатку…';
 
   @override
-  String get overviewNotificationEmptyText => 'Спочатку введіть текст';
-
-  @override
   String get overviewNoNotesText => 'Немає нотаток';
 
   @override
