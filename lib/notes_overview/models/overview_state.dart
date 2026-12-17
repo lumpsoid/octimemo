@@ -8,6 +8,7 @@ import 'package:octimemo/notes_overview/models/note_filters.dart';
 import 'package:octimemo/notes_overview/models/notes_load.dart';
 import 'package:octimemo/notes_overview/models/save_visibility.dart';
 import 'package:octimemo/notes_overview/models/submission.dart';
+import 'package:octimemo/notes_overview/models/undoable_change.dart';
 
 /// Everything the overview screen shows. Immutable: every change is a
 /// transition method returning a new state. Pure: no IO, no clock, no
@@ -19,7 +20,7 @@ final class OverviewState extends Equatable {
     this.input = const Composing(),
     this.filters = const NoteFilters(),
     this.searchOpen = false,
-    this.lastDeleted,
+    this.lastChange = const NothingToUndo(),
   });
 
   final NotesLoad load;
@@ -31,8 +32,8 @@ final class OverviewState extends Equatable {
   final NoteFilters filters;
   final bool searchOpen;
 
-  /// The note the last delete removed, for undo.
-  final Note? lastDeleted;
+  /// What undo would take back.
+  final UndoableChange lastChange;
 
   /// Whether a back gesture may leave the screen: only when there is nothing
   /// to close (search) or clear (filters) first.
@@ -141,7 +142,7 @@ final class OverviewState extends Equatable {
           // The note vanished while being edited: keep the text as a new note.
           null => SaveNote(Note.create(body: text, now: now)),
           final note when note.body == text => const UnchangedNote(),
-          final note => SaveNote(note.edited(text, now)),
+          final note => SaveEdit(note.edited(text, now), before: note),
         },
     };
   }
@@ -179,7 +180,12 @@ final class OverviewState extends Equatable {
     );
   }
 
-  /// [note] deleted: gone from [notes], kept as [lastDeleted] for undo, and
+  /// [edited] (from [SaveEdit]) stored over [before]; undo can bring
+  /// [before] back.
+  OverviewState withEdited(Note edited, {required Note before}) =>
+      withSaved(edited)._copy(lastChange: EditedNote(before));
+
+  /// [note] deleted: gone from [notes], kept in [lastChange] for undo, and
   /// no longer being edited.
   OverviewState withRemoved(Note note) => _copy(
         notes: notes.removeWhere((other) => other.id == note.id),
@@ -187,17 +193,15 @@ final class OverviewState extends Equatable {
           Editing(:final noteId) when noteId == note.id => input.finished(),
           _ => input,
         },
-        lastDeleted: () => note,
+        lastChange: DeletedNote(note),
       );
 
   /// The note undo would store, or `null` when there is nothing to undo.
-  /// It keeps its id, so it comes back where it was: its row is gone, so
-  /// the id is free.
-  Note? restoration() => lastDeleted;
+  Note? restoration() => lastChange.restoration;
 
   /// [note] (from [restoration]) stored again; nothing left to undo.
   OverviewState withRestored(Note note) =>
-      withSaved(note)._copy(lastDeleted: () => null);
+      withSaved(note)._copy(lastChange: const NothingToUndo());
 
   // Filters and search
 
@@ -234,7 +238,7 @@ final class OverviewState extends Equatable {
     InputMode? input,
     NoteFilters? filters,
     bool? searchOpen,
-    Note? Function()? lastDeleted,
+    UndoableChange? lastChange,
   }) =>
       OverviewState(
         load: load ?? this.load,
@@ -242,7 +246,7 @@ final class OverviewState extends Equatable {
         input: input ?? this.input,
         filters: filters ?? this.filters,
         searchOpen: searchOpen ?? this.searchOpen,
-        lastDeleted: lastDeleted == null ? this.lastDeleted : lastDeleted(),
+        lastChange: lastChange ?? this.lastChange,
       );
 
   /// The index of the first note whose id is not below [id].
@@ -277,5 +281,5 @@ final class OverviewState extends Equatable {
 
   @override
   List<Object?> get props =>
-      [load, notes, input, filters, searchOpen, lastDeleted];
+      [load, notes, input, filters, searchOpen, lastChange];
 }

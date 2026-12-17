@@ -24,6 +24,11 @@ final class SavedButHidden extends OverviewOutcome {
   const SavedButHidden();
 }
 
+/// An edit was saved; undo is available.
+final class NoteEdited extends OverviewOutcome {
+  const NoteEdited();
+}
+
 /// A note was deleted; undo is available.
 final class NoteDeleted extends OverviewOutcome {
   const NoteDeleted();

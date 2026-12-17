@@ -79,5 +79,6 @@
     "overviewDateFilterClear": "Сбросить фильтр по дате",
     "overviewNotificationSavedHidden": "Сохранено, скрыто текущим фильтром",
     "overviewNotificationShowButton": "Показать",
-    "noteActionEdit": "Редактировать"
+    "noteActionEdit": "Редактировать",
+    "overviewNotificationEditedText": "Заметка изменена"
 }

@@ -268,4 +268,7 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get noteActionEdit => 'Уреди';
+
+  @override
+  String get overviewNotificationEditedText => 'Белешка је измењена';
 }

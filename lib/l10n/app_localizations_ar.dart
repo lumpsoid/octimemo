@@ -265,4 +265,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get noteActionEdit => 'تحرير';
+
+  @override
+  String get overviewNotificationEditedText => 'تم تحديث الملاحظة';
 }

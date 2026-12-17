@@ -256,4 +256,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get noteActionEdit => '편집';
+
+  @override
+  String get overviewNotificationEditedText => '메모를 수정했습니다';
 }

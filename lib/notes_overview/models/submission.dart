@@ -16,9 +16,17 @@ final class UnchangedNote extends Submission {
   const UnchangedNote();
 }
 
-/// Save [note]: a new note, or an edited one under its existing id.
+/// Save [note]: a new note, or one whose edited note is gone.
 final class SaveNote extends Submission {
   const SaveNote(this.note);
 
   final Note note;
+}
+
+/// Save [note], an edit of [before] under the same id.
+final class SaveEdit extends Submission {
+  const SaveEdit(this.note, {required this.before});
+
+  final Note note;
+  final Note before;
 }

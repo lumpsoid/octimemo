@@ -79,5 +79,6 @@
     "overviewDateFilterClear": "إزالة تصفية التاريخ",
     "overviewNotificationSavedHidden": "تم الحفظ، لكن التصفية الحالية تخفيها",
     "overviewNotificationShowButton": "إظهار",
-    "noteActionEdit": "تحرير"
+    "noteActionEdit": "تحرير",
+    "overviewNotificationEditedText": "تم تحديث الملاحظة"
 }

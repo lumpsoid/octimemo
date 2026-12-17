@@ -152,13 +152,35 @@ void main() {
       controller
         ..startEdit(a)
         ..changeInput('changed');
-      expect(await controller.submit(), isA<Done>());
+      expect(await controller.submit(), isA<NoteEdited>());
 
       final edited =
           Note(id: 1, body: 'changed', dateCreated: 1, dateModified: micros);
       expect(store.stored, [edited, b]);
       expect(state().notes, [edited, b]);
       expect(state().input, const Composing());
+    });
+
+    test('undo after an edit restores the old note', () async {
+      controller
+        ..startEdit(a)
+        ..changeInput('changed');
+      await controller.submit();
+
+      expect(await controller.undo(), isA<Done>());
+      expect(store.stored, [a, b]);
+      expect(state().notes, [a, b]);
+    });
+
+    test('a failed edit save keeps the edit and nothing to undo', () async {
+      controller
+        ..startEdit(a)
+        ..changeInput('changed');
+      store.failWrites = true;
+
+      expect(await controller.submit(), isA<ActionFailed>());
+      expect(state().input, const Editing(noteId: 1, text: 'changed'));
+      expect(state().lastChange, const NothingToUndo());
     });
 
     test('a new note the search hides says so', () async {
@@ -227,29 +249,29 @@ void main() {
       store.failWrites = true;
       expect(await controller.delete(1), isA<ActionFailed>());
       expect(state().notes, [a, b]);
-      expect(state().lastDeleted, isNull);
+      expect(state().lastChange, const NothingToUndo());
     });
 
     test('undo restores the note in its place', () async {
       await controller.delete(1);
-      expect(await controller.undoDelete(), isA<Done>());
+      expect(await controller.undo(), isA<Done>());
 
       expect(store.stored, [a, b]);
       expect(state().notes, [a, b]);
-      expect(state().lastDeleted, isNull);
+      expect(state().lastChange, const NothingToUndo());
     });
 
     test('undo with nothing deleted does nothing', () async {
-      expect(await controller.undoDelete(), isA<Done>());
+      expect(await controller.undo(), isA<Done>());
       expect(store.stored, [a, b]);
     });
 
     test('a failed undo keeps it undoable', () async {
       await controller.delete(1);
       store.failWrites = true;
-      expect(await controller.undoDelete(), isA<ActionFailed>());
+      expect(await controller.undo(), isA<ActionFailed>());
       expect(state().notes, [b]);
-      expect(state().lastDeleted, a);
+      expect(state().lastChange, DeletedNote(a));
     });
   });
 

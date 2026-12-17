@@ -79,5 +79,6 @@
     "overviewDateFilterClear": "日付フィルタを解除",
     "overviewNotificationSavedHidden": "保存しました（現在のフィルタで非表示）",
     "overviewNotificationShowButton": "表示",
-    "noteActionEdit": "編集"
+    "noteActionEdit": "編集",
+    "overviewNotificationEditedText": "メモを更新しました"
 }

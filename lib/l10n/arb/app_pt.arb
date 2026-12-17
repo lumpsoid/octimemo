@@ -79,5 +79,6 @@
     "overviewDateFilterClear": "Remover filtro de data",
     "overviewNotificationSavedHidden": "Salva, oculta pelo filtro atual",
     "overviewNotificationShowButton": "Mostrar",
-    "noteActionEdit": "Editar"
+    "noteActionEdit": "Editar",
+    "overviewNotificationEditedText": "Nota atualizada"
 }

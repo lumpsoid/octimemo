@@ -79,5 +79,6 @@
     "overviewDateFilterClear": "Retirer le filtre de date",
     "overviewNotificationSavedHidden": "Enregistrée, masquée par le filtre actuel",
     "overviewNotificationShowButton": "Afficher",
-    "noteActionEdit": "Modifier"
+    "noteActionEdit": "Modifier",
+    "overviewNotificationEditedText": "Note modifiée"
 }

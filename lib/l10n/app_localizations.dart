@@ -603,6 +603,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Edit'**
   String get noteActionEdit;
+
+  /// Snackbar after an edit is saved; it offers Undo
+  ///
+  /// In en, this message translates to:
+  /// **'Note updated'**
+  String get overviewNotificationEditedText;
 }
 
 class _AppLocalizationsDelegate
