@@ -73,5 +73,6 @@
     "settingsCompactListSubtitle": "Menos espaço entre as notas",
     "discardEditQuestion": "Descartar as alterações na nota em edição?",
     "discardEditButton": "Descartar",
-    "keepEditingButton": "Continuar editando"
+    "keepEditingButton": "Continuar editando",
+    "overviewEditingLabel": "Editando nota · {date}"
 }

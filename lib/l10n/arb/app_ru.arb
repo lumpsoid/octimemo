@@ -73,5 +73,6 @@
     "settingsCompactListSubtitle": "Меньше места между заметками",
     "discardEditQuestion": "Не сохранять изменения в редактируемой заметке?",
     "discardEditButton": "Не сохранять",
-    "keepEditingButton": "Продолжить"
+    "keepEditingButton": "Продолжить",
+    "overviewEditingLabel": "Редактирование заметки · {date}"
 }

@@ -73,5 +73,6 @@
     "settingsCompactListSubtitle": "مسافة أقل بين الملاحظات",
     "discardEditQuestion": "تجاهل تغييراتك على الملاحظة قيد التحرير؟",
     "discardEditButton": "تجاهل",
-    "keepEditingButton": "متابعة التحرير"
+    "keepEditingButton": "متابعة التحرير",
+    "overviewEditingLabel": "تحرير ملاحظة · {date}"
 }

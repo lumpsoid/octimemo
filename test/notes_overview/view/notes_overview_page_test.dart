@@ -144,6 +144,52 @@ void main() {
     expect(inputText(), 'other note');
   });
 
+  group('the editing label', () {
+    final label = find.textContaining('Editing note');
+
+    Future<void> startEditing(WidgetTester tester, FakeNotesStore store) async {
+      useFakeDeps(notes: store);
+      await tester.pumpApp(overviewScreen());
+      await tester.pumpAndSettle();
+      expect(label, findsNothing);
+      await tester.drag(find.text('stored note'), const Offset(500, 0));
+      await tester.pumpAndSettle();
+      expect(label, findsOneWidget);
+    }
+
+    testWidgets('names the note by date and goes on save', (tester) async {
+      final created = DateTime(2026, 12, 1, 9, 5).microsecondsSinceEpoch;
+      await startEditing(
+        tester,
+        FakeNotesStore([note.copyWith(dateCreated: created)]),
+      );
+      expect(find.text('Editing note · 2026-12-01 09:05'), findsOneWidget);
+
+      await tester.enterText(find.byType(TextField).first, 'changed');
+      await tester.tap(find.byIcon(Icons.send));
+      await tester.pumpAndSettle();
+      expect(label, findsNothing);
+    });
+
+    testWidgets('goes on cancel', (tester) async {
+      await startEditing(tester, FakeNotesStore([note]));
+      await tester.tap(find.byIcon(Icons.cancel_outlined));
+      await tester.pumpAndSettle();
+      expect(label, findsNothing);
+    });
+
+    testWidgets('goes when the note is deleted', (tester) async {
+      await startEditing(tester, FakeNotesStore([note]));
+      final card = find.descendant(
+        of: find.byType(NoteCard),
+        matching: find.text('stored note'),
+      );
+      await tester.drag(card, const Offset(-500, 0));
+      await tester.pumpAndSettle();
+      expect(label, findsNothing);
+    });
+  });
+
   testWidgets('a short fast flick left does not delete', (tester) async {
     final store = FakeNotesStore([note]);
     useFakeDeps(notes: store);

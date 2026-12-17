@@ -247,4 +247,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get keepEditingButton => 'Продолжить';
+
+  @override
+  String overviewEditingLabel(String date) {
+    return 'Редактирование заметки · $date';
+  }
 }

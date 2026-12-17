@@ -73,5 +73,6 @@
     "settingsCompactListSubtitle": "Мање простора између белешки",
     "discardEditQuestion": "Одбацити измене белешке која се уређује?",
     "discardEditButton": "Одбаци",
-    "keepEditingButton": "Настави уређивање"
+    "keepEditingButton": "Настави уређивање",
+    "overviewEditingLabel": "Уређивање белешке · {date}"
 }

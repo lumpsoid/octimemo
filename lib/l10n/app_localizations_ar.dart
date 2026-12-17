@@ -244,4 +244,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get keepEditingButton => 'متابعة التحرير';
+
+  @override
+  String overviewEditingLabel(String date) {
+    return 'تحرير ملاحظة · $date';
+  }
 }

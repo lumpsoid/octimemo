@@ -246,4 +246,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get keepEditingButton => 'Continua a modificare';
+
+  @override
+  String overviewEditingLabel(String date) {
+    return 'Modifica nota · $date';
+  }
 }
