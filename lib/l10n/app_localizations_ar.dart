@@ -294,4 +294,7 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get failedImportStoreText =>
       'تعذّر تخزين الملاحظات المستوردة، لذلك لم يتغير شيء. حاول مرة أخرى.';
+
+  @override
+  String get overviewAboutOptionText => 'حول التطبيق';
 }

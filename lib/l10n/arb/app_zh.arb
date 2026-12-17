@@ -87,5 +87,6 @@
     "failedCopyText": "无法将笔记复制到剪贴板，请重试。",
     "failedFileWriteText": "无法写入备份文件。请重试，或选择其他保存位置。",
     "failedFileReadText": "无法读取该文件。请重试，或选择其他文件。",
-    "failedImportStoreText": "无法存储导入的笔记，因此没有任何更改。请重试。"
+    "failedImportStoreText": "无法存储导入的笔记，因此没有任何更改。请重试。",
+    "overviewAboutOptionText": "关于"
 }

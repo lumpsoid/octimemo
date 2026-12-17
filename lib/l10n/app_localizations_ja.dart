@@ -283,4 +283,7 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get failedImportStoreText =>
       'インポートしたメモを保存できなかったため、何も変更されていません。もう一度お試しください。';
+
+  @override
+  String get overviewAboutOptionText => 'このアプリについて';
 }

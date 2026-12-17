@@ -87,5 +87,6 @@
     "failedCopyText": "Impossible de copier la note dans le presse-papiers. Réessayez.",
     "failedFileWriteText": "Impossible d'écrire le fichier de sauvegarde. Réessayez ou choisissez un autre emplacement.",
     "failedFileReadText": "Impossible de lire ce fichier. Réessayez ou choisissez un autre fichier.",
-    "failedImportStoreText": "Impossible d'enregistrer les notes importées ; rien n'a changé. Réessayez."
+    "failedImportStoreText": "Impossible d'enregistrer les notes importées ; rien n'a changé. Réessayez.",
+    "overviewAboutOptionText": "À propos"
 }

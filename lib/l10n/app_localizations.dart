@@ -651,6 +651,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn\'t store the imported notes, so nothing changed. Try again.'**
   String get failedImportStoreText;
+
+  /// Options sheet entry that shows the app's name, version and licences
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get overviewAboutOptionText;
 }
 
 class _AppLocalizationsDelegate

@@ -299,4 +299,7 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get failedImportStoreText =>
       'No se pudieron guardar las notas importadas, así que no cambió nada. Inténtalo de nuevo.';
+
+  @override
+  String get overviewAboutOptionText => 'Acerca de';
 }

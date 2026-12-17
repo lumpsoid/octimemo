@@ -87,5 +87,6 @@
     "failedCopyText": "Die Notiz konnte nicht in die Zwischenablage kopiert werden. Versuchen Sie es erneut.",
     "failedFileWriteText": "Die Sicherungsdatei konnte nicht geschrieben werden. Versuchen Sie es erneut oder wählen Sie einen anderen Speicherort.",
     "failedFileReadText": "Die Datei konnte nicht gelesen werden. Versuchen Sie es erneut oder wählen Sie eine andere Datei.",
-    "failedImportStoreText": "Die importierten Notizen konnten nicht gespeichert werden; nichts wurde geändert. Versuchen Sie es erneut."
+    "failedImportStoreText": "Die importierten Notizen konnten nicht gespeichert werden; nichts wurde geändert. Versuchen Sie es erneut.",
+    "overviewAboutOptionText": "Über"
 }

@@ -87,5 +87,6 @@
     "failedCopyText": "Impossibile copiare la nota negli appunti. Riprova.",
     "failedFileWriteText": "Impossibile scrivere il file di backup. Riprova o scegli un'altra posizione.",
     "failedFileReadText": "Impossibile leggere il file. Riprova o scegli un altro file.",
-    "failedImportStoreText": "Impossibile salvare le note importate, quindi non è cambiato nulla. Riprova."
+    "failedImportStoreText": "Impossibile salvare le note importate, quindi non è cambiato nulla. Riprova.",
+    "overviewAboutOptionText": "Informazioni"
 }

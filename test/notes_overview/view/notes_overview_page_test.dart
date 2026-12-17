@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:octimemo/app/app.dart';
 import 'package:octimemo/models/note.dart';
 import 'package:octimemo/notes_overview/notes_overview.dart';
 import 'package:octimemo/settings/settings.dart';
@@ -429,6 +430,20 @@ void main() {
       expect(find.text('stored note'), findsOneWidget);
       expect(store.stored, [note]);
     });
+  });
+
+  testWidgets('About shows the app name and version', (tester) async {
+    useFakeDeps();
+    await tester.pumpApp(overviewScreen());
+    await tester.pumpAndSettle();
+    await tester.tap(find.byIcon(Icons.more_vert));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('About'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(AboutDialog), findsOneWidget);
+    expect(find.text('Octimemo'), findsOneWidget);
+    expect(find.text(appVersion()), findsOneWidget);
   });
 
   testWidgets('a short fast flick left does not delete', (tester) async {

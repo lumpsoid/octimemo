@@ -279,4 +279,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get failedImportStoreText => '无法存储导入的笔记，因此没有任何更改。请重试。';
+
+  @override
+  String get overviewAboutOptionText => '关于';
 }
