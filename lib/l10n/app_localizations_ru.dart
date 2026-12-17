@@ -50,11 +50,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get transferFailedBackupUnsupported =>
-      'Эта резервная копия создана более новой версией приложения';
-
-  @override
-  String get overviewNotificationActionFailed =>
-      'Что-то пошло не так. Попробуйте ещё раз.';
+      'Эта резервная копия создана более новой версией приложения. Обновите приложение, чтобы импортировать её.';
 
   @override
   String get overviewLoadFailedText => 'Не удалось загрузить заметки';
@@ -274,4 +270,31 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get retry => 'Повторить';
+
+  @override
+  String get failedSaveText =>
+      'Не удалось сохранить заметку. Текст остался в поле; попробуйте ещё раз.';
+
+  @override
+  String get failedDeleteText =>
+      'Не удалось удалить заметку. Она вернулась в список; попробуйте ещё раз.';
+
+  @override
+  String get failedUndoText => 'Не удалось отменить. Нажмите «Повторить».';
+
+  @override
+  String get failedCopyText =>
+      'Не удалось скопировать заметку в буфер обмена. Попробуйте ещё раз.';
+
+  @override
+  String get failedFileWriteText =>
+      'Не удалось записать файл резервной копии. Попробуйте ещё раз или выберите другое место.';
+
+  @override
+  String get failedFileReadText =>
+      'Не удалось прочитать файл. Попробуйте ещё раз или выберите другой файл.';
+
+  @override
+  String get failedImportStoreText =>
+      'Не удалось сохранить импортированные заметки, ничего не изменилось. Попробуйте ещё раз.';
 }

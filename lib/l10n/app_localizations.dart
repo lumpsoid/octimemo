@@ -205,14 +205,8 @@ abstract class AppLocalizations {
   /// No description provided for @transferFailedBackupUnsupported.
   ///
   /// In en, this message translates to:
-  /// **'This backup was made by a newer version of the app'**
+  /// **'This backup was made by a newer version of the app. Update the app to import it.'**
   String get transferFailedBackupUnsupported;
-
-  /// No description provided for @overviewNotificationActionFailed.
-  ///
-  /// In en, this message translates to:
-  /// **'Something went wrong. Please try again.'**
-  String get overviewNotificationActionFailed;
 
   /// No description provided for @overviewLoadFailedText.
   ///
@@ -615,6 +609,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Retry'**
   String get retry;
+
+  /// Snackbar: storing a new note or an edit failed; the text is still in the input
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save the note. Your text is still in the field; try again.'**
+  String get failedSaveText;
+
+  /// Snackbar: deleting a note failed; the note is back in the list
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t delete the note. It\'s back in the list; try again.'**
+  String get failedDeleteText;
+
+  /// Snackbar: undoing a delete or edit failed; it offers Retry
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t undo. Tap Retry to try again.'**
+  String get failedUndoText;
+
+  /// Snackbar: copying a note to the clipboard failed
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t copy the note to the clipboard. Try again.'**
+  String get failedCopyText;
+
+  /// Transfer page: writing the export file failed
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t write the backup file. Try again, or choose another place to save it.'**
+  String get failedFileWriteText;
+
+  /// Transfer page: reading the picked backup file failed
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t read that file. Try again, or choose another file.'**
+  String get failedFileReadText;
+
+  /// Transfer page: storing the imported notes failed; none were stored
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t store the imported notes, so nothing changed. Try again.'**
+  String get failedImportStoreText;
 }
 
 class _AppLocalizationsDelegate

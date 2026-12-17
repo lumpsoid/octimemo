@@ -50,11 +50,7 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get transferFailedBackupUnsupported =>
-      'Ова резервна копија је направљена новијом верзијом апликације';
-
-  @override
-  String get overviewNotificationActionFailed =>
-      'Дошло је до грешке. Покушајте поново.';
+      'Ова резервна копија је направљена новијом верзијом апликације. Ажурирајте апликацију да бисте је увезли.';
 
   @override
   String get overviewLoadFailedText => 'Није могуће учитати белешке';
@@ -274,4 +270,31 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get retry => 'Покушај поново';
+
+  @override
+  String get failedSaveText =>
+      'Белешка није сачувана. Текст је и даље у пољу; покушајте поново.';
+
+  @override
+  String get failedDeleteText =>
+      'Белешка није обрисана. Враћена је на листу; покушајте поново.';
+
+  @override
+  String get failedUndoText => 'Опозив није успео. Додирните Покушај поново.';
+
+  @override
+  String get failedCopyText =>
+      'Белешка није копирана у оставу. Покушајте поново.';
+
+  @override
+  String get failedFileWriteText =>
+      'Датотека резервне копије није уписана. Покушајте поново или изаберите друго место.';
+
+  @override
+  String get failedFileReadText =>
+      'Датотека није прочитана. Покушајте поново или изаберите другу датотеку.';
+
+  @override
+  String get failedImportStoreText =>
+      'Увезене белешке нису сачуване, па ништа није промењено. Покушајте поново.';
 }

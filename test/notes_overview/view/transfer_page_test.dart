@@ -74,6 +74,33 @@ void main() {
     expect(find.text('This file is not a notes backup'), findsOneWidget);
   });
 
+  testWidgets('a failed export write says so, in the error colour',
+      (tester) async {
+    useFakeDeps(files: FakeFiles()..fail = true);
+    await tester.pumpApp(overviewScreen());
+    await tester.pumpAndSettle();
+
+    await openFromMenu(tester, 'Export');
+
+    expect(
+      find.textContaining("Couldn't write the backup file"),
+      findsOneWidget,
+    );
+    final icon = tester.widget<Icon>(find.byIcon(Icons.error_outline));
+    final context = tester.element(find.byType(TransferPage));
+    expect(icon.color, ColorScheme.of(context).error);
+  });
+
+  testWidgets('an unreadable import file says so', (tester) async {
+    useFakeDeps(files: FakeFiles()..fail = true);
+    await tester.pumpApp(overviewScreen());
+    await tester.pumpAndSettle();
+
+    await openFromMenu(tester, 'Import');
+
+    expect(find.textContaining("Couldn't read that file"), findsOneWidget);
+  });
+
   testWidgets('closes when the file dialog is cancelled', (tester) async {
     useFakeDeps(notes: FakeNotesStore([stored]));
     await tester.pumpApp(overviewScreen());

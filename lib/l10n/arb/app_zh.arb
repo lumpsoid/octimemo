@@ -13,8 +13,7 @@
     "close": "关闭",
     "overviewNotificationNoteCopied": "已复制到剪贴板",
     "transferFailedBackupMalformed": "此文件不是笔记备份",
-    "transferFailedBackupUnsupported": "此备份由更新版本的应用创建",
-    "overviewNotificationActionFailed": "出了点问题，请重试。",
+    "transferFailedBackupUnsupported": "此备份由更新版本的应用创建。请更新应用后再导入。",
     "overviewLoadFailedText": "无法加载笔记",
     "overviewExportDialogTitle": "选择备份的保存位置",
     "overviewImportDialogTitle": "选择要导入的笔记备份",
@@ -81,5 +80,12 @@
     "overviewNotificationShowButton": "显示",
     "noteActionEdit": "编辑",
     "overviewNotificationEditedText": "笔记已更新",
-    "retry": "重试"
+    "retry": "重试",
+    "failedSaveText": "无法保存笔记。文字仍在输入框中，请重试。",
+    "failedDeleteText": "无法删除笔记。笔记已回到列表中，请重试。",
+    "failedUndoText": "无法撤销。点按“重试”再试一次。",
+    "failedCopyText": "无法将笔记复制到剪贴板，请重试。",
+    "failedFileWriteText": "无法写入备份文件。请重试，或选择其他保存位置。",
+    "failedFileReadText": "无法读取该文件。请重试，或选择其他文件。",
+    "failedImportStoreText": "无法存储导入的笔记，因此没有任何更改。请重试。"
 }

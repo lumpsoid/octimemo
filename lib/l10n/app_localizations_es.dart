@@ -50,11 +50,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get transferFailedBackupUnsupported =>
-      'Esta copia de seguridad se creó con una versión más reciente de la aplicación';
-
-  @override
-  String get overviewNotificationActionFailed =>
-      'Algo salió mal. Inténtalo de nuevo.';
+      'Esta copia de seguridad se creó con una versión más reciente de la aplicación. Actualiza la aplicación para importarla.';
 
   @override
   String get overviewLoadFailedText => 'No se pudieron cargar las notas';
@@ -275,4 +271,32 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get retry => 'Reintentar';
+
+  @override
+  String get failedSaveText =>
+      'No se pudo guardar la nota. Tu texto sigue en el campo; inténtalo de nuevo.';
+
+  @override
+  String get failedDeleteText =>
+      'No se pudo eliminar la nota. Ha vuelto a la lista; inténtalo de nuevo.';
+
+  @override
+  String get failedUndoText =>
+      'No se pudo deshacer. Toca Reintentar para volver a intentarlo.';
+
+  @override
+  String get failedCopyText =>
+      'No se pudo copiar la nota al portapapeles. Inténtalo de nuevo.';
+
+  @override
+  String get failedFileWriteText =>
+      'No se pudo escribir el archivo de copia de seguridad. Inténtalo de nuevo o elige otro lugar para guardarlo.';
+
+  @override
+  String get failedFileReadText =>
+      'No se pudo leer ese archivo. Inténtalo de nuevo o elige otro archivo.';
+
+  @override
+  String get failedImportStoreText =>
+      'No se pudieron guardar las notas importadas, así que no cambió nada. Inténtalo de nuevo.';
 }

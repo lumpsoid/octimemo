@@ -133,13 +133,13 @@ final class OverviewController {
         return const Done();
       case SaveNote(:final note):
         if (!await _attempt('Saving a note', () => _notes.save(note))) {
-          return const ActionFailed();
+          return const ActionFailed(FailedAction.save);
         }
         _current = _current.withSaved(note).withInputFinished();
         return _savedOutcome(note, shown: const Done());
       case SaveEdit(:final note, :final before):
         if (!await _attempt('Saving an edit', () => _notes.save(note))) {
-          return const ActionFailed();
+          return const ActionFailed(FailedAction.save);
         }
         _current =
             _current.withEdited(note, before: before).withInputFinished();
@@ -162,7 +162,7 @@ final class OverviewController {
     _current = _current.withRemoved(note);
     if (!await _attempt('Deleting a note', () => _notes.delete(id))) {
       _current = _current.withRestored(note);
-      return const ActionFailed();
+      return const ActionFailed(FailedAction.delete);
     }
     return const NoteDeleted();
   }
@@ -172,7 +172,7 @@ final class OverviewController {
     final note = _current.restoration();
     if (note == null) return const Done();
     if (!await _attempt('Restoring a note', () => _notes.save(note))) {
-      return const ActionFailed();
+      return const ActionFailed(FailedAction.undo);
     }
     _current = _current.withRestored(note);
     return const Done();
@@ -180,7 +180,7 @@ final class OverviewController {
 
   Future<OverviewOutcome> copy(Note note) async {
     if (!await _attempt('Copying a note', () => _copyText(note.body))) {
-      return const ActionFailed();
+      return const ActionFailed(FailedAction.copy);
     }
     return const NoteCopied();
   }

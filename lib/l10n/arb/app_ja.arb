@@ -13,8 +13,7 @@
     "close": "閉じる",
     "overviewNotificationNoteCopied": "クリップボードにコピーしました",
     "transferFailedBackupMalformed": "このファイルはメモのバックアップではありません",
-    "transferFailedBackupUnsupported": "このバックアップは新しいバージョンのアプリで作成されています",
-    "overviewNotificationActionFailed": "問題が発生しました。もう一度お試しください。",
+    "transferFailedBackupUnsupported": "このバックアップは新しいバージョンのアプリで作成されています。インポートするにはアプリを更新してください。",
     "overviewLoadFailedText": "メモを読み込めませんでした",
     "overviewExportDialogTitle": "バックアップの保存先を選択してください",
     "overviewImportDialogTitle": "インポートするメモのバックアップを選択してください",
@@ -81,5 +80,12 @@
     "overviewNotificationShowButton": "表示",
     "noteActionEdit": "編集",
     "overviewNotificationEditedText": "メモを更新しました",
-    "retry": "再試行"
+    "retry": "再試行",
+    "failedSaveText": "メモを保存できませんでした。テキストは入力欄に残っています。もう一度お試しください。",
+    "failedDeleteText": "メモを削除できませんでした。メモは一覧に戻っています。もう一度お試しください。",
+    "failedUndoText": "元に戻せませんでした。「再試行」をタップしてください。",
+    "failedCopyText": "メモをクリップボードにコピーできませんでした。もう一度お試しください。",
+    "failedFileWriteText": "バックアップファイルを書き込めませんでした。もう一度試すか、別の保存先を選んでください。",
+    "failedFileReadText": "ファイルを読み込めませんでした。もう一度試すか、別のファイルを選んでください。",
+    "failedImportStoreText": "インポートしたメモを保存できなかったため、何も変更されていません。もう一度お試しください。"
 }

@@ -87,6 +87,12 @@ enum TransferFailure {
   /// The picked backup was written by a newer app.
   backupUnsupported,
 
-  /// Reading or writing a file, or storing the notes, failed.
-  ioFailed,
+  /// Writing the export file failed.
+  fileNotWritten,
+
+  /// Reading the picked file failed.
+  fileNotRead,
+
+  /// Storing the imported notes failed; none were stored.
+  notesNotStored,
 }

@@ -79,8 +79,20 @@ class _NotesOverviewScreenState extends State<NotesOverviewScreen> {
       case NoteCopied():
         message = l10n.overviewNotificationNoteCopied;
         action = null;
-      case ActionFailed():
-        message = l10n.overviewNotificationActionFailed;
+      case ActionFailed(action: FailedAction.save):
+        message = l10n.failedSaveText;
+        action = null;
+      case ActionFailed(action: FailedAction.delete):
+        message = l10n.failedDeleteText;
+        action = null;
+      case ActionFailed(action: FailedAction.undo):
+        message = l10n.failedUndoText;
+        action = SnackBarAction(
+          label: l10n.retry,
+          onPressed: () async => _report(await controller.undo()),
+        );
+      case ActionFailed(action: FailedAction.copy):
+        message = l10n.failedCopyText;
         action = null;
     }
     ScaffoldMessenger.of(context)

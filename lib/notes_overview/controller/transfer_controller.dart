@@ -60,7 +60,7 @@ final class TransferController {
       );
     } on Exception catch (error, stack) {
       _log.severe('Exporting notes failed', error, stack);
-      _show(const TransferFailed(TransferFailure.ioFailed));
+      _show(const TransferFailed(TransferFailure.fileNotWritten));
       return;
     }
     _show(
@@ -82,7 +82,7 @@ final class TransferController {
       );
     } on Exception catch (error, stack) {
       _log.severe('Reading the backup failed', error, stack);
-      _show(const TransferFailed(TransferFailure.ioFailed));
+      _show(const TransferFailed(TransferFailure.fileNotRead));
       return;
     }
     if (file == null) {
@@ -115,7 +115,7 @@ final class TransferController {
     final added = await _overview.importNotes(incoming);
     _show(
       added == null
-          ? const TransferFailed(TransferFailure.ioFailed)
+          ? const TransferFailed(TransferFailure.notesNotStored)
           : Imported(
               fileName: file.name,
               inFile: incoming.length,

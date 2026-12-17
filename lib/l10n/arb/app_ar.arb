@@ -13,8 +13,7 @@
     "close": "إغلاق",
     "overviewNotificationNoteCopied": "تم النسخ إلى الحافظة",
     "transferFailedBackupMalformed": "هذا الملف ليس نسخة احتياطية للملاحظات",
-    "transferFailedBackupUnsupported": "تم إنشاء هذه النسخة الاحتياطية بإصدار أحدث من التطبيق",
-    "overviewNotificationActionFailed": "حدث خطأ ما. يرجى المحاولة مرة أخرى.",
+    "transferFailedBackupUnsupported": "تم إنشاء هذه النسخة الاحتياطية بإصدار أحدث من التطبيق. حدّث التطبيق لاستيرادها.",
     "overviewLoadFailedText": "تعذر تحميل الملاحظات",
     "overviewExportDialogTitle": "اختر مكان حفظ النسخة الاحتياطية",
     "overviewImportDialogTitle": "اختر نسخة احتياطية للملاحظات لاستيرادها",
@@ -81,5 +80,12 @@
     "overviewNotificationShowButton": "إظهار",
     "noteActionEdit": "تحرير",
     "overviewNotificationEditedText": "تم تحديث الملاحظة",
-    "retry": "إعادة المحاولة"
+    "retry": "إعادة المحاولة",
+    "failedSaveText": "تعذّر حفظ الملاحظة. لا يزال نصك في الحقل؛ حاول مرة أخرى.",
+    "failedDeleteText": "تعذّر حذف الملاحظة. عادت إلى القائمة؛ حاول مرة أخرى.",
+    "failedUndoText": "تعذّر التراجع. اضغط إعادة المحاولة للمحاولة مرة أخرى.",
+    "failedCopyText": "تعذّر نسخ الملاحظة إلى الحافظة. حاول مرة أخرى.",
+    "failedFileWriteText": "تعذّرت كتابة ملف النسخة الاحتياطية. حاول مرة أخرى أو اختر مكانًا آخر لحفظه.",
+    "failedFileReadText": "تعذّرت قراءة هذا الملف. حاول مرة أخرى أو اختر ملفًا آخر.",
+    "failedImportStoreText": "تعذّر تخزين الملاحظات المستوردة، لذلك لم يتغير شيء. حاول مرة أخرى."
 }

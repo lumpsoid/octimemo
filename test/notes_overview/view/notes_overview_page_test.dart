@@ -358,6 +358,79 @@ void main() {
     expect(store.stored, [note]);
   });
 
+  testWidgets('a swipe delete that fails puts the card back', (tester) async {
+    useFakeDeps(notes: FakeNotesStore([note])..failWrites = true);
+    await tester.pumpApp(overviewScreen());
+    await tester.pumpAndSettle();
+    await tester.drag(find.text('stored note'), const Offset(-500, 0));
+    await tester.pumpAndSettle();
+
+    expect(tester.takeException(), isNull);
+    expect(find.text('stored note'), findsOneWidget);
+  });
+
+  group('failures say what failed', () {
+    testWidgets('a failed save keeps the text and says so', (tester) async {
+      final store = FakeNotesStore()..failWrites = true;
+      useFakeDeps(notes: store);
+      await tester.pumpApp(overviewScreen());
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField).first, 'keep me');
+      await tester.pump();
+      await tester.tap(find.byIcon(Icons.send));
+      await tester.pumpAndSettle();
+
+      expect(find.textContaining("Couldn't save the note"), findsOneWidget);
+      expect(find.text('keep me'), findsOneWidget);
+    });
+
+    testWidgets('a failed copy says so', (tester) async {
+      useFakeDeps(
+        notes: FakeNotesStore([note]),
+        clipboard: FakeClipboard()..fail = true,
+      );
+      await tester.pumpApp(overviewScreen());
+      await tester.pumpAndSettle();
+      await tester.longPress(find.text('stored note'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Copy'));
+      await tester.pumpAndSettle();
+
+      expect(find.textContaining("Couldn't copy"), findsOneWidget);
+    });
+
+    testWidgets('a failed delete puts the note back and says so',
+        (tester) async {
+      useFakeDeps(notes: FakeNotesStore([note])..failWrites = true);
+      await tester.pumpApp(overviewScreen());
+      await tester.pumpAndSettle();
+      await tester.drag(find.text('stored note'), const Offset(-500, 0));
+      await tester.pumpAndSettle();
+
+      expect(find.textContaining("Couldn't delete"), findsOneWidget);
+      expect(find.text('stored note'), findsOneWidget);
+    });
+
+    testWidgets('a failed undo offers Retry, which works', (tester) async {
+      final store = FakeNotesStore([note]);
+      useFakeDeps(notes: store);
+      await tester.pumpApp(overviewScreen());
+      await tester.pumpAndSettle();
+      await tester.drag(find.text('stored note'), const Offset(-500, 0));
+      await tester.pumpAndSettle();
+      store.failWrites = true;
+      await tester.tap(find.text('Undo'));
+      await tester.pumpAndSettle();
+
+      expect(find.textContaining("Couldn't undo"), findsOneWidget);
+      store.failWrites = false;
+      await tester.tap(find.text('Retry'));
+      await tester.pumpAndSettle();
+      expect(find.text('stored note'), findsOneWidget);
+      expect(store.stored, [note]);
+    });
+  });
+
   testWidgets('a short fast flick left does not delete', (tester) async {
     final store = FakeNotesStore([note]);
     useFakeDeps(notes: store);

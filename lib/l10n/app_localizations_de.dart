@@ -50,11 +50,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get transferFailedBackupUnsupported =>
-      'Diese Sicherung wurde mit einer neueren Version der App erstellt';
-
-  @override
-  String get overviewNotificationActionFailed =>
-      'Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.';
+      'Diese Sicherung wurde mit einer neueren Version der App erstellt. Aktualisieren Sie die App, um sie zu importieren.';
 
   @override
   String get overviewLoadFailedText => 'Notizen konnten nicht geladen werden';
@@ -276,4 +272,32 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get retry => 'Erneut versuchen';
+
+  @override
+  String get failedSaveText =>
+      'Die Notiz konnte nicht gespeichert werden. Ihr Text steht noch im Feld; versuchen Sie es erneut.';
+
+  @override
+  String get failedDeleteText =>
+      'Die Notiz konnte nicht gelöscht werden. Sie ist wieder in der Liste; versuchen Sie es erneut.';
+
+  @override
+  String get failedUndoText =>
+      'Rückgängig machen fehlgeschlagen. Tippen Sie auf „Erneut versuchen“.';
+
+  @override
+  String get failedCopyText =>
+      'Die Notiz konnte nicht in die Zwischenablage kopiert werden. Versuchen Sie es erneut.';
+
+  @override
+  String get failedFileWriteText =>
+      'Die Sicherungsdatei konnte nicht geschrieben werden. Versuchen Sie es erneut oder wählen Sie einen anderen Speicherort.';
+
+  @override
+  String get failedFileReadText =>
+      'Die Datei konnte nicht gelesen werden. Versuchen Sie es erneut oder wählen Sie eine andere Datei.';
+
+  @override
+  String get failedImportStoreText =>
+      'Die importierten Notizen konnten nicht gespeichert werden; nichts wurde geändert. Versuchen Sie es erneut.';
 }

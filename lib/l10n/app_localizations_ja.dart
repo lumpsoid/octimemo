@@ -49,10 +49,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get transferFailedBackupUnsupported =>
-      'このバックアップは新しいバージョンのアプリで作成されています';
-
-  @override
-  String get overviewNotificationActionFailed => '問題が発生しました。もう一度お試しください。';
+      'このバックアップは新しいバージョンのアプリで作成されています。インポートするにはアプリを更新してください。';
 
   @override
   String get overviewLoadFailedText => 'メモを読み込めませんでした';
@@ -263,4 +260,27 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get retry => '再試行';
+
+  @override
+  String get failedSaveText => 'メモを保存できませんでした。テキストは入力欄に残っています。もう一度お試しください。';
+
+  @override
+  String get failedDeleteText => 'メモを削除できませんでした。メモは一覧に戻っています。もう一度お試しください。';
+
+  @override
+  String get failedUndoText => '元に戻せませんでした。「再試行」をタップしてください。';
+
+  @override
+  String get failedCopyText => 'メモをクリップボードにコピーできませんでした。もう一度お試しください。';
+
+  @override
+  String get failedFileWriteText =>
+      'バックアップファイルを書き込めませんでした。もう一度試すか、別の保存先を選んでください。';
+
+  @override
+  String get failedFileReadText => 'ファイルを読み込めませんでした。もう一度試すか、別のファイルを選んでください。';
+
+  @override
+  String get failedImportStoreText =>
+      'インポートしたメモを保存できなかったため、何も変更されていません。もう一度お試しください。';
 }

@@ -50,11 +50,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get transferFailedBackupUnsupported =>
-      'ข้อมูลสำรองนี้สร้างจากแอปเวอร์ชันที่ใหม่กว่า';
-
-  @override
-  String get overviewNotificationActionFailed =>
-      'เกิดข้อผิดพลาด โปรดลองอีกครั้ง';
+      'ข้อมูลสำรองนี้สร้างจากแอปเวอร์ชันที่ใหม่กว่า อัปเดตแอปเพื่อนำเข้า';
 
   @override
   String get overviewLoadFailedText => 'โหลดบันทึกไม่ได้';
@@ -270,4 +266,30 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get retry => 'ลองอีกครั้ง';
+
+  @override
+  String get failedSaveText =>
+      'บันทึกโน้ตไม่สำเร็จ ข้อความยังอยู่ในช่อง ลองอีกครั้ง';
+
+  @override
+  String get failedDeleteText =>
+      'ลบโน้ตไม่สำเร็จ โน้ตกลับมาอยู่ในรายการแล้ว ลองอีกครั้ง';
+
+  @override
+  String get failedUndoText => 'เลิกทำไม่สำเร็จ แตะลองอีกครั้ง';
+
+  @override
+  String get failedCopyText => 'คัดลอกโน้ตไปยังคลิปบอร์ดไม่สำเร็จ ลองอีกครั้ง';
+
+  @override
+  String get failedFileWriteText =>
+      'เขียนไฟล์สำรองข้อมูลไม่สำเร็จ ลองอีกครั้งหรือเลือกที่บันทึกอื่น';
+
+  @override
+  String get failedFileReadText =>
+      'อ่านไฟล์นั้นไม่สำเร็จ ลองอีกครั้งหรือเลือกไฟล์อื่น';
+
+  @override
+  String get failedImportStoreText =>
+      'จัดเก็บโน้ตที่นำเข้าไม่สำเร็จ จึงไม่มีอะไรเปลี่ยนแปลง ลองอีกครั้ง';
 }
