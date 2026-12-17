@@ -243,4 +243,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get overviewCancelEditTooltip => '取消编辑';
+
+  @override
+  String get overviewDateFilterClear => '清除日期筛选';
 }

@@ -337,6 +337,41 @@ void main() {
     semantics.dispose();
   });
 
+  testWidgets('an active date filter shows as a chip that clears it',
+      (tester) async {
+    useFakeDeps(notes: FakeNotesStore([note]));
+    final today = DateTime.now();
+    final day = '${today.year}-${today.month.toString().padLeft(2, '0')}'
+        '-${today.day.toString().padLeft(2, '0')}';
+
+    await tester.pumpApp(overviewScreen());
+    await tester.pumpAndSettle();
+    expect(find.byType(InputChip), findsNothing);
+    expect(find.byTooltip('Filter by date'), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Filter by date'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('OK'));
+    await tester.pumpAndSettle();
+
+    expect(find.widgetWithText(InputChip, day), findsOneWidget);
+    // The date button now clears, and says so.
+    expect(find.byTooltip('Filter by date'), findsNothing);
+    expect(find.byIcon(Icons.event_busy), findsOneWidget);
+    expect(
+      find.ancestor(
+        of: find.byIcon(Icons.event_busy),
+        matching: find.byTooltip('Clear date filter'),
+      ),
+      findsOneWidget,
+    );
+
+    await tester.tap(find.text(day));
+    await tester.pumpAndSettle();
+    expect(find.byType(InputChip), findsNothing);
+    expect(find.byTooltip('Filter by date'), findsOneWidget);
+  });
+
   testWidgets('Enter on an empty input does nothing', (tester) async {
     final store = FakeNotesStore();
     useFakeDeps(notes: store);

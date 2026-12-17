@@ -75,5 +75,6 @@
     "keepEditingButton": "แก้ไขต่อ",
     "overviewEditingLabel": "กำลังแก้ไขโน้ต · {date}",
     "overviewSendTooltip": "บันทึกโน้ต",
-    "overviewCancelEditTooltip": "ยกเลิกการแก้ไข"
+    "overviewCancelEditTooltip": "ยกเลิกการแก้ไข",
+    "overviewDateFilterClear": "ล้างตัวกรองวันที่"
 }

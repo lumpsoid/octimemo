@@ -251,4 +251,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get overviewCancelEditTooltip => 'ยกเลิกการแก้ไข';
+
+  @override
+  String get overviewDateFilterClear => 'ล้างตัวกรองวันที่';
 }

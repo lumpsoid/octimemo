@@ -75,5 +75,6 @@
     "keepEditingButton": "Verder bewerken",
     "overviewEditingLabel": "Notitie bewerken · {date}",
     "overviewSendTooltip": "Notitie opslaan",
-    "overviewCancelEditTooltip": "Bewerken annuleren"
+    "overviewCancelEditTooltip": "Bewerken annuleren",
+    "overviewDateFilterClear": "Datumfilter wissen"
 }

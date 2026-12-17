@@ -255,4 +255,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get overviewCancelEditTooltip => 'Отменить редактирование';
+
+  @override
+  String get overviewDateFilterClear => 'Сбросить фильтр по дате';
 }

@@ -143,5 +143,9 @@
     "overviewCancelEditTooltip": "Cancel editing",
     "@overviewCancelEditTooltip": {
         "description": "Tooltip and screen-reader label of the button that stops editing a note without saving"
+    },
+    "overviewDateFilterClear": "Clear date filter",
+    "@overviewDateFilterClear": {
+        "description": "Tooltip of the date filter chip and of the date button while a date filter is active: tapping removes the filter"
     }
 }

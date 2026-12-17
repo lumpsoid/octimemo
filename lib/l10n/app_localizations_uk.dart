@@ -256,4 +256,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get overviewCancelEditTooltip => 'Скасувати редагування';
+
+  @override
+  String get overviewDateFilterClear => 'Скинути фільтр за датою';
 }

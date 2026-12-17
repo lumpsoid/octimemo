@@ -18,6 +18,13 @@ enum DateStyle {
 
   static const _recent = Duration(days: 7);
 
+  /// The calendar [day] alone, as this style writes dates: `2026-12-10`
+  /// for [iso], the language's medium date (`Dec 10, 2026`) otherwise.
+  String formatDay(DateTime day, {required String locale}) => switch (this) {
+        iso => DateFormat('yyyy-MM-dd').format(day),
+        regional || relative => DateFormat.yMMMd(locale).format(day),
+      };
+
   /// [created] in this style, as read at [now] in [locale]. [use24h] is the
   /// phone's 24-hour setting; when false the language decides.
   String format(

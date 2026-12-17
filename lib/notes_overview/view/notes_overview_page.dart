@@ -222,6 +222,10 @@ class _NotesOverviewScreenState extends State<NotesOverviewScreen> {
             ),
           ),
         ),
+        DateFilterChip(
+          controller: controller,
+          settings: widget.settings.state,
+        ),
         Container(
           height: 1,
           width: width,

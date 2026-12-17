@@ -24,6 +24,13 @@ void main() {
         l10n: en,
       );
 
+  test('formatDay writes the day alone', () {
+    final day = DateTime(2026, 3, 4);
+    expect(DateStyle.iso.formatDay(day, locale: 'en'), '2026-03-04');
+    expect(DateStyle.regional.formatDay(day, locale: 'en'), 'Mar 4, 2026');
+    expect(DateStyle.relative.formatDay(day, locale: 'en'), 'Mar 4, 2026');
+  });
+
   test('iso pads every field', () {
     expect(
       format(DateStyle.iso, DateTime(2026, 3, 4, 7, 5)),
