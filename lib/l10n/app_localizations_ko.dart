@@ -259,4 +259,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get overviewNotificationEditedText => '메모를 수정했습니다';
+
+  @override
+  String get retry => '다시 시도';
 }

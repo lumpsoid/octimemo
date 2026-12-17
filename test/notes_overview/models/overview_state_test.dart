@@ -81,6 +81,14 @@ void main() {
     test('loadFailed', () {
       expect(const OverviewState().loadFailed().load, const LoadFailed());
     });
+
+    test('retryingLoad starts over only after a failed load', () {
+      expect(
+        const OverviewState().loadFailed().retryingLoad().load,
+        const LoadingNotes(),
+      );
+      expect(ready.retryingLoad(), ready);
+    });
   });
 
   group('input', () {

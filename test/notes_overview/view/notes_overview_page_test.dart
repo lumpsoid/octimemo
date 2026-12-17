@@ -35,6 +35,34 @@ void main() {
     expect(find.text('No matching notes'), findsNothing);
   });
 
+  testWidgets('a failed load offers retry, which loads the notes',
+      (tester) async {
+    final store = FakeNotesStore([note])..failLoad = true;
+    useFakeDeps(notes: store);
+
+    await tester.pumpApp(overviewScreen());
+    await tester.pumpAndSettle();
+    expect(find.text("Couldn't load notes"), findsOneWidget);
+    expect(find.text('stored note'), findsNothing);
+
+    store.failLoad = false;
+    await tester.tap(find.text('Retry'));
+    await tester.pumpAndSettle();
+    expect(find.text("Couldn't load notes"), findsNothing);
+    expect(find.text('stored note'), findsOneWidget);
+  });
+
+  testWidgets('a failed load still reaches the settings', (tester) async {
+    useFakeDeps(notes: FakeNotesStore()..failLoad = true);
+
+    await tester.pumpApp(overviewScreen());
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Settings'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(SettingsPage), findsOneWidget);
+  });
+
   testWidgets('works again after the page is unmounted and remounted',
       (tester) async {
     useFakeDeps(notes: FakeNotesStore([note]));

@@ -80,5 +80,6 @@
     "overviewNotificationSavedHidden": "保存しました（現在のフィルタで非表示）",
     "overviewNotificationShowButton": "表示",
     "noteActionEdit": "編集",
-    "overviewNotificationEditedText": "メモを更新しました"
+    "overviewNotificationEditedText": "メモを更新しました",
+    "retry": "再試行"
 }

@@ -258,4 +258,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get overviewNotificationEditedText => '笔记已更新';
+
+  @override
+  String get retry => '重试';
 }

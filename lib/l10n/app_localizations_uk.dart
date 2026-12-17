@@ -272,4 +272,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get overviewNotificationEditedText => 'Нотатку змінено';
+
+  @override
+  String get retry => 'Повторити';
 }

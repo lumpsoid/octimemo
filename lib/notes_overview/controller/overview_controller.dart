@@ -67,6 +67,13 @@ final class OverviewController {
     await (_olderLoad = _loadOlder());
   }
 
+  /// Loads again after [load] failed; does nothing otherwise.
+  Future<void> retryLoad() async {
+    if (_current.load is! LoadFailed) return;
+    _current = _current.retryingLoad();
+    await load();
+  }
+
   /// Loads the older notes again if they failed; otherwise waits for the
   /// load already under way, if any.
   Future<void> retryOlder() {

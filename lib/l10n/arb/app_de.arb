@@ -80,5 +80,6 @@
     "overviewNotificationSavedHidden": "Gespeichert, vom aktuellen Filter ausgeblendet",
     "overviewNotificationShowButton": "Anzeigen",
     "noteActionEdit": "Bearbeiten",
-    "overviewNotificationEditedText": "Notiz aktualisiert"
+    "overviewNotificationEditedText": "Notiz aktualisiert",
+    "retry": "Erneut versuchen"
 }

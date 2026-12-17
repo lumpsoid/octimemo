@@ -135,6 +135,10 @@ class _NotesOverviewScreenState extends State<NotesOverviewScreen> {
   /// Closes the options sheet and opens the settings page.
   void _openSettings(BuildContext sheetContext) {
     Navigator.pop(sheetContext);
+    _openSettingsPage();
+  }
+
+  void _openSettingsPage() {
     unawaited(
       Navigator.of(context).push(
         MaterialPageRoute<void>(
@@ -206,8 +210,10 @@ class _NotesOverviewScreenState extends State<NotesOverviewScreen> {
             builder: (context, shown, _) => switch (shown) {
               _Shown.spinner =>
                 const Center(child: CircularProgressIndicator()),
-              _Shown.failure =>
-                Center(child: Text(context.l10n.overviewLoadFailedText)),
+              _Shown.failure => _LoadFailure(
+                  onRetry: () => unawaited(controller.retryLoad()),
+                  onSettings: _openSettingsPage,
+                ),
               _Shown.notes => _body(context),
             },
           ),
@@ -299,6 +305,41 @@ class _SizedText extends StatelessWidget {
         child: child!,
       ),
       child: child,
+    );
+  }
+}
+
+/// Shown when the notes could not load: says so, and offers a retry and
+/// the settings, which work without notes.
+class _LoadFailure extends StatelessWidget {
+  const _LoadFailure({required this.onRetry, required this.onSettings});
+
+  final VoidCallback onRetry;
+  final VoidCallback onSettings;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(Icons.error_outline, color: ColorScheme.of(context).error),
+            const SizedBox(height: 12),
+            Text(l10n.overviewLoadFailedText, textAlign: TextAlign.center),
+            const SizedBox(height: 16),
+            FilledButton(onPressed: onRetry, child: Text(l10n.retry)),
+            const SizedBox(height: 8),
+            TextButton.icon(
+              onPressed: onSettings,
+              icon: const Icon(Icons.settings_outlined),
+              label: Text(l10n.overviewSettingsOptionText),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

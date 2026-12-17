@@ -80,5 +80,6 @@
     "overviewNotificationSavedHidden": "Opgeslagen, verborgen door het huidige filter",
     "overviewNotificationShowButton": "Tonen",
     "noteActionEdit": "Bewerken",
-    "overviewNotificationEditedText": "Notitie bijgewerkt"
+    "overviewNotificationEditedText": "Notitie bijgewerkt",
+    "retry": "Opnieuw proberen"
 }

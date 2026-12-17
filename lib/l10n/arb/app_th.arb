@@ -80,5 +80,6 @@
     "overviewNotificationSavedHidden": "บันทึกแล้ว แต่ถูกซ่อนโดยตัวกรองปัจจุบัน",
     "overviewNotificationShowButton": "แสดง",
     "noteActionEdit": "แก้ไข",
-    "overviewNotificationEditedText": "อัปเดตโน้ตแล้ว"
+    "overviewNotificationEditedText": "อัปเดตโน้ตแล้ว",
+    "retry": "ลองอีกครั้ง"
 }

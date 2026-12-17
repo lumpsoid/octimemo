@@ -271,4 +271,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get overviewNotificationEditedText => 'Notitie bijgewerkt';
+
+  @override
+  String get retry => 'Opnieuw proberen';
 }

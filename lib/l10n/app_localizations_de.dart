@@ -273,4 +273,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get overviewNotificationEditedText => 'Notiz aktualisiert';
+
+  @override
+  String get retry => 'Erneut versuchen';
 }
