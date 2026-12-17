@@ -250,4 +250,10 @@ class AppLocalizationsUk extends AppLocalizations {
   String overviewEditingLabel(String date) {
     return 'Редагування нотатки · $date';
   }
+
+  @override
+  String get overviewSendTooltip => 'Зберегти нотатку';
+
+  @override
+  String get overviewCancelEditTooltip => 'Скасувати редагування';
 }

@@ -73,5 +73,7 @@
     "discardEditQuestion": "Не сохранять изменения в редактируемой заметке?",
     "discardEditButton": "Не сохранять",
     "keepEditingButton": "Продолжить",
-    "overviewEditingLabel": "Редактирование заметки · {date}"
+    "overviewEditingLabel": "Редактирование заметки · {date}",
+    "overviewSendTooltip": "Сохранить заметку",
+    "overviewCancelEditTooltip": "Отменить редактирование"
 }

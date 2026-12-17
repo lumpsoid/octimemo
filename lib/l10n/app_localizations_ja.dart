@@ -239,4 +239,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String overviewEditingLabel(String date) {
     return 'メモを編集中 · $date';
   }
+
+  @override
+  String get overviewSendTooltip => 'メモを保存';
+
+  @override
+  String get overviewCancelEditTooltip => '編集をキャンセル';
 }

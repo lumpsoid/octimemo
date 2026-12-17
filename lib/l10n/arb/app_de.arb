@@ -73,5 +73,7 @@
     "discardEditQuestion": "Änderungen an der bearbeiteten Notiz verwerfen?",
     "discardEditButton": "Verwerfen",
     "keepEditingButton": "Weiter bearbeiten",
-    "overviewEditingLabel": "Notiz bearbeiten · {date}"
+    "overviewEditingLabel": "Notiz bearbeiten · {date}",
+    "overviewSendTooltip": "Notiz speichern",
+    "overviewCancelEditTooltip": "Bearbeitung abbrechen"
 }

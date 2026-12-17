@@ -567,6 +567,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Editing note · {date}'**
   String overviewEditingLabel(String date);
+
+  /// Tooltip and screen-reader label of the send button that saves the input as a note
+  ///
+  /// In en, this message translates to:
+  /// **'Save note'**
+  String get overviewSendTooltip;
+
+  /// Tooltip and screen-reader label of the button that stops editing a note without saving
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel editing'**
+  String get overviewCancelEditTooltip;
 }
 
 class _AppLocalizationsDelegate

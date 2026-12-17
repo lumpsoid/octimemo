@@ -249,4 +249,10 @@ class AppLocalizationsNl extends AppLocalizations {
   String overviewEditingLabel(String date) {
     return 'Notitie bewerken · $date';
   }
+
+  @override
+  String get overviewSendTooltip => 'Notitie opslaan';
+
+  @override
+  String get overviewCancelEditTooltip => 'Bewerken annuleren';
 }

@@ -135,5 +135,13 @@
                 "type": "String"
             }
         }
+    },
+    "overviewSendTooltip": "Save note",
+    "@overviewSendTooltip": {
+        "description": "Tooltip and screen-reader label of the send button that saves the input as a note"
+    },
+    "overviewCancelEditTooltip": "Cancel editing",
+    "@overviewCancelEditTooltip": {
+        "description": "Tooltip and screen-reader label of the button that stops editing a note without saving"
     }
 }

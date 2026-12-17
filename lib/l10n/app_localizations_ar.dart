@@ -246,4 +246,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String overviewEditingLabel(String date) {
     return 'تحرير ملاحظة · $date';
   }
+
+  @override
+  String get overviewSendTooltip => 'حفظ الملاحظة';
+
+  @override
+  String get overviewCancelEditTooltip => 'إلغاء التحرير';
 }

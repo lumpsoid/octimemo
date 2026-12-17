@@ -73,5 +73,7 @@
     "discardEditQuestion": "編集中のメモの変更を破棄しますか？",
     "discardEditButton": "破棄",
     "keepEditingButton": "編集を続ける",
-    "overviewEditingLabel": "メモを編集中 · {date}"
+    "overviewEditingLabel": "メモを編集中 · {date}",
+    "overviewSendTooltip": "メモを保存",
+    "overviewCancelEditTooltip": "編集をキャンセル"
 }

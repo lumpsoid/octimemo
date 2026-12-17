@@ -249,4 +249,10 @@ class AppLocalizationsSr extends AppLocalizations {
   String overviewEditingLabel(String date) {
     return 'Уређивање белешке · $date';
   }
+
+  @override
+  String get overviewSendTooltip => 'Сачувај белешку';
+
+  @override
+  String get overviewCancelEditTooltip => 'Откажи уређивање';
 }

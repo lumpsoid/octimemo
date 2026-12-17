@@ -73,5 +73,7 @@
     "discardEditQuestion": "Не зберігати зміни в нотатці, що редагується?",
     "discardEditButton": "Не зберігати",
     "keepEditingButton": "Продовжити",
-    "overviewEditingLabel": "Редагування нотатки · {date}"
+    "overviewEditingLabel": "Редагування нотатки · {date}",
+    "overviewSendTooltip": "Зберегти нотатку",
+    "overviewCancelEditTooltip": "Скасувати редагування"
 }

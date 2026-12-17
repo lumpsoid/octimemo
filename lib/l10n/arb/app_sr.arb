@@ -73,5 +73,7 @@
     "discardEditQuestion": "Одбацити измене белешке која се уређује?",
     "discardEditButton": "Одбаци",
     "keepEditingButton": "Настави уређивање",
-    "overviewEditingLabel": "Уређивање белешке · {date}"
+    "overviewEditingLabel": "Уређивање белешке · {date}",
+    "overviewSendTooltip": "Сачувај белешку",
+    "overviewCancelEditTooltip": "Откажи уређивање"
 }

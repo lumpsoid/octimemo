@@ -251,4 +251,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String overviewEditingLabel(String date) {
     return 'Notiz bearbeiten · $date';
   }
+
+  @override
+  String get overviewSendTooltip => 'Notiz speichern';
+
+  @override
+  String get overviewCancelEditTooltip => 'Bearbeitung abbrechen';
 }

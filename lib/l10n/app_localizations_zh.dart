@@ -237,4 +237,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String overviewEditingLabel(String date) {
     return '正在编辑笔记 · $date';
   }
+
+  @override
+  String get overviewSendTooltip => '保存笔记';
+
+  @override
+  String get overviewCancelEditTooltip => '取消编辑';
 }
