@@ -297,4 +297,7 @@ class AppLocalizationsSr extends AppLocalizations {
   @override
   String get failedImportStoreText =>
       'Увезене белешке нису сачуване, па ништа није промењено. Покушајте поново.';
+
+  @override
+  String get overviewAboutOptionText => 'О апликацији';
 }

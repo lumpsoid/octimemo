@@ -194,5 +194,9 @@
     "failedImportStoreText": "Couldn't store the imported notes, so nothing changed. Try again.",
     "@failedImportStoreText": {
         "description": "Transfer page: storing the imported notes failed; none were stored"
+    },
+    "overviewAboutOptionText": "About",
+    "@overviewAboutOptionText": {
+        "description": "Options sheet entry that shows the app's name, version and licences"
     }
 }

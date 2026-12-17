@@ -292,4 +292,7 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get failedImportStoreText =>
       'จัดเก็บโน้ตที่นำเข้าไม่สำเร็จ จึงไม่มีอะไรเปลี่ยนแปลง ลองอีกครั้ง';
+
+  @override
+  String get overviewAboutOptionText => 'เกี่ยวกับ';
 }

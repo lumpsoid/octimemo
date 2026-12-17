@@ -298,4 +298,7 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get failedImportStoreText =>
       'De geïmporteerde notities konden niet worden opgeslagen; er is niets veranderd. Probeer het opnieuw.';
+
+  @override
+  String get overviewAboutOptionText => 'Over';
 }

@@ -87,5 +87,6 @@
     "failedCopyText": "Não foi possível copiar a nota para a área de transferência. Tente novamente.",
     "failedFileWriteText": "Não foi possível gravar o arquivo de backup. Tente novamente ou escolha outro local.",
     "failedFileReadText": "Não foi possível ler esse arquivo. Tente novamente ou escolha outro arquivo.",
-    "failedImportStoreText": "Não foi possível salvar as notas importadas, então nada mudou. Tente novamente."
+    "failedImportStoreText": "Não foi possível salvar as notas importadas, então nada mudou. Tente novamente.",
+    "overviewAboutOptionText": "Sobre"
 }

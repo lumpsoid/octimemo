@@ -298,4 +298,7 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get failedImportStoreText =>
       'Не вдалося зберегти імпортовані нотатки, тож нічого не змінилося. Спробуйте ще раз.';
+
+  @override
+  String get overviewAboutOptionText => 'Про застосунок';
 }

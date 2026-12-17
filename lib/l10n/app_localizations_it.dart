@@ -297,4 +297,7 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get failedImportStoreText =>
       'Impossibile salvare le note importate, quindi non è cambiato nulla. Riprova.';
+
+  @override
+  String get overviewAboutOptionText => 'Informazioni';
 }

@@ -87,5 +87,6 @@
     "failedCopyText": "No se pudo copiar la nota al portapapeles. Inténtalo de nuevo.",
     "failedFileWriteText": "No se pudo escribir el archivo de copia de seguridad. Inténtalo de nuevo o elige otro lugar para guardarlo.",
     "failedFileReadText": "No se pudo leer ese archivo. Inténtalo de nuevo o elige otro archivo.",
-    "failedImportStoreText": "No se pudieron guardar las notas importadas, así que no cambió nada. Inténtalo de nuevo."
+    "failedImportStoreText": "No se pudieron guardar las notas importadas, así que no cambió nada. Inténtalo de nuevo.",
+    "overviewAboutOptionText": "Acerca de"
 }

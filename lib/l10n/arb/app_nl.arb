@@ -87,5 +87,6 @@
     "failedCopyText": "De notitie kon niet naar het klembord worden gekopieerd. Probeer het opnieuw.",
     "failedFileWriteText": "Het back-upbestand kon niet worden geschreven. Probeer het opnieuw of kies een andere plek.",
     "failedFileReadText": "Dat bestand kon niet worden gelezen. Probeer het opnieuw of kies een ander bestand.",
-    "failedImportStoreText": "De geïmporteerde notities konden niet worden opgeslagen; er is niets veranderd. Probeer het opnieuw."
+    "failedImportStoreText": "De geïmporteerde notities konden niet worden opgeslagen; er is niets veranderd. Probeer het opnieuw.",
+    "overviewAboutOptionText": "Over"
 }

@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:octimemo/app/app_version.dart';
 import 'package:octimemo/common/selected_builder.dart';
 import 'package:octimemo/deps.dart';
 import 'package:octimemo/l10n/l10n.dart';
@@ -160,6 +161,20 @@ class _NotesOverviewScreenState extends State<NotesOverviewScreen> {
     );
   }
 
+  /// Closes the options sheet and shows the app's name, version and
+  /// licences.
+  void _showAbout(BuildContext sheetContext) {
+    Navigator.pop(sheetContext);
+    showAboutDialog(
+      context: context,
+      applicationName: _appName,
+      applicationVersion: appVersion(),
+    );
+  }
+
+  /// The app's name, as the launcher shows the production build.
+  static const _appName = 'Octimemo';
+
   void _showOptionsBottomSheet() {
     final l10n = context.l10n;
 
@@ -187,6 +202,11 @@ class _NotesOverviewScreenState extends State<NotesOverviewScreen> {
                 leading: const Icon(Icons.settings_outlined),
                 title: Text(l10n.overviewSettingsOptionText),
                 onTap: () => _openSettings(sheetContext),
+              ),
+              ListTile(
+                leading: const Icon(Icons.info_outline),
+                title: Text(l10n.overviewAboutOptionText),
+                onTap: () => _showAbout(sheetContext),
               ),
             ],
           ),

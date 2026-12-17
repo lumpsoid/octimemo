@@ -283,4 +283,7 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get failedImportStoreText =>
       '가져온 메모를 저장하지 못해 아무것도 바뀌지 않았습니다. 다시 시도하세요.';
+
+  @override
+  String get overviewAboutOptionText => '정보';
 }

@@ -297,4 +297,7 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get failedImportStoreText =>
       'Не удалось сохранить импортированные заметки, ничего не изменилось. Попробуйте ещё раз.';
+
+  @override
+  String get overviewAboutOptionText => 'О приложении';
 }
