@@ -208,10 +208,10 @@ final class OverviewState extends Equatable {
   OverviewState withSearchClosed() =>
       _copy(searchOpen: false, filters: filters.withQuery(''));
 
-  /// A back gesture that did not leave the screen: closes search and clears
-  /// every filter.
-  OverviewState back() =>
-      _copy(searchOpen: false, filters: const NoteFilters());
+  /// A back gesture that did not leave the screen: undoes one layer, the
+  /// last one put on. Search closes first (its query goes with it), then
+  /// the date filter clears; the next back leaves.
+  OverviewState back() => searchOpen ? withSearchClosed() : withoutDate();
 
   OverviewState _copy({
     NotesLoad? load,
