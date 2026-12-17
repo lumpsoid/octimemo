@@ -76,5 +76,7 @@
     "overviewEditingLabel": "메모 편집 중 · {date}",
     "overviewSendTooltip": "메모 저장",
     "overviewCancelEditTooltip": "편집 취소",
-    "overviewDateFilterClear": "날짜 필터 해제"
+    "overviewDateFilterClear": "날짜 필터 해제",
+    "overviewNotificationSavedHidden": "저장됨, 현재 필터로 숨겨짐",
+    "overviewNotificationShowButton": "보기"
 }

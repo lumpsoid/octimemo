@@ -89,7 +89,8 @@ void main() {
       controller
         ..changeQuery('note')
         ..changeInput('new');
-      expect(await controller.submit(), isA<Done>());
+      // Saved, though the query hides it.
+      expect(await controller.submit(), isA<SavedButHidden>());
 
       release.complete();
       await controller.retryOlder();
@@ -158,6 +159,18 @@ void main() {
       expect(store.stored, [edited, b]);
       expect(state().notes, [edited, b]);
       expect(state().input, const Composing());
+    });
+
+    test('a new note the search hides says so', () async {
+      controller
+        ..openSearch()
+        ..changeQuery('alp')
+        ..changeInput('new');
+      expect(await controller.submit(), isA<SavedButHidden>());
+
+      controller.clearFilters();
+      expect(state().searchOpen, isFalse);
+      expect(state().visibleNotes.last.body, 'new');
     });
 
     test('a failed write keeps state and input', () async {

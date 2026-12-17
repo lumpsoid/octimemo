@@ -147,5 +147,13 @@
     "overviewDateFilterClear": "Clear date filter",
     "@overviewDateFilterClear": {
         "description": "Tooltip of the date filter chip and of the date button while a date filter is active: tapping removes the filter"
+    },
+    "overviewNotificationSavedHidden": "Saved, hidden by the current filter",
+    "@overviewNotificationSavedHidden": {
+        "description": "Snackbar after saving a note that the active search or date filter hides from the list"
+    },
+    "overviewNotificationShowButton": "Show",
+    "@overviewNotificationShowButton": {
+        "description": "Snackbar action that clears search and the date filter so the saved note shows"
     }
 }

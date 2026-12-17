@@ -76,5 +76,7 @@
     "overviewEditingLabel": "Редагування нотатки · {date}",
     "overviewSendTooltip": "Зберегти нотатку",
     "overviewCancelEditTooltip": "Скасувати редагування",
-    "overviewDateFilterClear": "Скинути фільтр за датою"
+    "overviewDateFilterClear": "Скинути фільтр за датою",
+    "overviewNotificationSavedHidden": "Збережено, приховано поточним фільтром",
+    "overviewNotificationShowButton": "Показати"
 }

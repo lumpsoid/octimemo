@@ -254,4 +254,11 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get overviewDateFilterClear => 'ล้างตัวกรองวันที่';
+
+  @override
+  String get overviewNotificationSavedHidden =>
+      'บันทึกแล้ว แต่ถูกซ่อนโดยตัวกรองปัจจุบัน';
+
+  @override
+  String get overviewNotificationShowButton => 'แสดง';
 }

@@ -257,4 +257,11 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get overviewDateFilterClear => 'Rimuovi filtro data';
+
+  @override
+  String get overviewNotificationSavedHidden =>
+      'Salvata, nascosta dal filtro attuale';
+
+  @override
+  String get overviewNotificationShowButton => 'Mostra';
 }

@@ -76,5 +76,7 @@
     "overviewEditingLabel": "Modifica nota · {date}",
     "overviewSendTooltip": "Salva nota",
     "overviewCancelEditTooltip": "Annulla modifica",
-    "overviewDateFilterClear": "Rimuovi filtro data"
+    "overviewDateFilterClear": "Rimuovi filtro data",
+    "overviewNotificationSavedHidden": "Salvata, nascosta dal filtro attuale",
+    "overviewNotificationShowButton": "Mostra"
 }

@@ -76,5 +76,7 @@
     "overviewEditingLabel": "Редактирование заметки · {date}",
     "overviewSendTooltip": "Сохранить заметку",
     "overviewCancelEditTooltip": "Отменить редактирование",
-    "overviewDateFilterClear": "Сбросить фильтр по дате"
+    "overviewDateFilterClear": "Сбросить фильтр по дате",
+    "overviewNotificationSavedHidden": "Сохранено, скрыто текущим фильтром",
+    "overviewNotificationShowButton": "Показать"
 }

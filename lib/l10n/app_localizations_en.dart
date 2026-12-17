@@ -255,4 +255,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get overviewDateFilterClear => 'Clear date filter';
+
+  @override
+  String get overviewNotificationSavedHidden =>
+      'Saved, hidden by the current filter';
+
+  @override
+  String get overviewNotificationShowButton => 'Show';
 }

@@ -259,4 +259,11 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get overviewDateFilterClear => 'Скинути фільтр за датою';
+
+  @override
+  String get overviewNotificationSavedHidden =>
+      'Збережено, приховано поточним фільтром';
+
+  @override
+  String get overviewNotificationShowButton => 'Показати';
 }

@@ -5,6 +5,7 @@ import 'package:octimemo/notes_overview/models/edit_request.dart';
 import 'package:octimemo/notes_overview/models/input_mode.dart';
 import 'package:octimemo/notes_overview/models/note_filters.dart';
 import 'package:octimemo/notes_overview/models/notes_load.dart';
+import 'package:octimemo/notes_overview/models/save_visibility.dart';
 import 'package:octimemo/notes_overview/models/submission.dart';
 
 /// Everything the overview screen shows. Immutable: every change is a
@@ -146,6 +147,10 @@ final class OverviewState extends Equatable {
 
   // Notes
 
+  /// Whether [note], once saved, shows under the active filters.
+  SaveVisibility visibilityOf(Note note) =>
+      filters.matches(note) ? const SavedShown() : const SavedHidden();
+
   /// [note] stored: replaces the note with its id, or adds it in id order.
   /// No sort: a new note has the largest id, so it is appended; an edited
   /// one is replaced in place.
@@ -207,6 +212,10 @@ final class OverviewState extends Equatable {
   /// Search closed; its query goes with it.
   OverviewState withSearchClosed() =>
       _copy(searchOpen: false, filters: filters.withQuery(''));
+
+  /// Search closed and every filter cleared: every note shows.
+  OverviewState withoutFilters() =>
+      _copy(searchOpen: false, filters: const NoteFilters());
 
   /// A back gesture that did not leave the screen: undoes one layer, the
   /// last one put on. Search closes first (its query goes with it), then

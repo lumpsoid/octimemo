@@ -299,6 +299,20 @@ void main() {
       expect(state.filters, const NoteFilters().withDate(now));
     });
 
+    test('visibilityOf: hidden only when a filter misses the note', () {
+      expect(ready.visibilityOf(a), isA<SavedShown>());
+      expect(ready.withQuery('alp').visibilityOf(a), isA<SavedShown>());
+      expect(ready.withQuery('zzz').visibilityOf(a), isA<SavedHidden>());
+      expect(ready.withDate(now).visibilityOf(a), isA<SavedHidden>());
+    });
+
+    test('withoutFilters closes search and clears every filter', () {
+      final state =
+          ready.withSearchOpen().withQuery('x').withDate(now).withoutFilters();
+      expect(state.searchOpen, isFalse);
+      expect(state.filters.isEmpty, isTrue);
+    });
+
     test('back closes search first, keeping the date filter', () {
       final state = ready.withSearchOpen().withQuery('x').withDate(now).back();
       expect(state.searchOpen, isFalse);

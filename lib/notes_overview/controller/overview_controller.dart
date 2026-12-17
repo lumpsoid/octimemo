@@ -129,7 +129,10 @@ final class OverviewController {
           return const ActionFailed();
         }
         _current = _current.withSaved(note).withInputFinished();
-        return const Done();
+        return switch (_current.visibilityOf(note)) {
+          SavedShown() => const Done(),
+          SavedHidden() => const SavedButHidden(),
+        };
     }
   }
 
@@ -193,6 +196,9 @@ final class OverviewController {
   void selectDate(DateTime date) => _current = _current.withDate(date);
 
   void clearDate() => _current = _current.withoutDate();
+
+  /// Closes search and clears the date filter, so every note shows.
+  void clearFilters() => _current = _current.withoutFilters();
 
   void openSearch() => _current = _current.withSearchOpen();
 

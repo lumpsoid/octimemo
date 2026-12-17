@@ -585,6 +585,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Clear date filter'**
   String get overviewDateFilterClear;
+
+  /// Snackbar after saving a note that the active search or date filter hides from the list
+  ///
+  /// In en, this message translates to:
+  /// **'Saved, hidden by the current filter'**
+  String get overviewNotificationSavedHidden;
+
+  /// Snackbar action that clears search and the date filter so the saved note shows
+  ///
+  /// In en, this message translates to:
+  /// **'Show'**
+  String get overviewNotificationShowButton;
 }
 
 class _AppLocalizationsDelegate

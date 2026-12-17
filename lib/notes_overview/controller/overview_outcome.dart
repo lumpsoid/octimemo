@@ -19,6 +19,11 @@ final class UnsavedEdit extends OverviewOutcome {
   final Note note;
 }
 
+/// A note was saved, but search or the date filter hides it.
+final class SavedButHidden extends OverviewOutcome {
+  const SavedButHidden();
+}
+
 /// A note was deleted; undo is available.
 final class NoteDeleted extends OverviewOutcome {
   const NoteDeleted();

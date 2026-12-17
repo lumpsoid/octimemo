@@ -76,5 +76,7 @@
     "overviewEditingLabel": "تحرير ملاحظة · {date}",
     "overviewSendTooltip": "حفظ الملاحظة",
     "overviewCancelEditTooltip": "إلغاء التحرير",
-    "overviewDateFilterClear": "إزالة تصفية التاريخ"
+    "overviewDateFilterClear": "إزالة تصفية التاريخ",
+    "overviewNotificationSavedHidden": "تم الحفظ، لكن التصفية الحالية تخفيها",
+    "overviewNotificationShowButton": "إظهار"
 }

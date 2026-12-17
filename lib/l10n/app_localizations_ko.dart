@@ -247,4 +247,10 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get overviewDateFilterClear => '날짜 필터 해제';
+
+  @override
+  String get overviewNotificationSavedHidden => '저장됨, 현재 필터로 숨겨짐';
+
+  @override
+  String get overviewNotificationShowButton => '보기';
 }

@@ -76,5 +76,7 @@
     "overviewEditingLabel": "Notitie bewerken · {date}",
     "overviewSendTooltip": "Notitie opslaan",
     "overviewCancelEditTooltip": "Bewerken annuleren",
-    "overviewDateFilterClear": "Datumfilter wissen"
+    "overviewDateFilterClear": "Datumfilter wissen",
+    "overviewNotificationSavedHidden": "Opgeslagen, verborgen door het huidige filter",
+    "overviewNotificationShowButton": "Tonen"
 }
