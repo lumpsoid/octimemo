@@ -88,5 +88,15 @@
     "failedFileWriteText": "Impossible d'écrire le fichier de sauvegarde. Réessayez ou choisissez un autre emplacement.",
     "failedFileReadText": "Impossible de lire ce fichier. Réessayez ou choisissez un autre fichier.",
     "failedImportStoreText": "Impossible d'enregistrer les notes importées ; rien n'a changé. Réessayez.",
-    "overviewAboutOptionText": "À propos"
+    "overviewAboutOptionText": "À propos",
+    "howItWorksTitle": "Mode d'emploi",
+    "howItWorksIntro": "Voici comment fonctionne Octimemo :",
+    "howItWorksWrite": "Écrivez dans le champ en bas, puis touchez la flèche pour enregistrer. Entrée commence une nouvelle ligne.",
+    "howItWorksWriteEnterSends": "Écrivez dans le champ en bas, puis appuyez sur Entrée ou touchez la flèche pour enregistrer.",
+    "howItWorksUndo": "Annuler, dans le message qui suit, rétablit une note supprimée.",
+    "howItWorksLongPress": "Appuyez longuement sur une note pour la modifier, la copier ou la supprimer.",
+    "howItWorksOptions": "Options dans la barre du bas : sauvegarde, paramètres et ce guide.",
+    "howItWorksSearch": "Recherchez dans vos notes.",
+    "howItWorksDate": "Affichez seulement les notes d'un jour.",
+    "overviewClearFiltersButton": "Effacer les filtres"
 }

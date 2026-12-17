@@ -88,5 +88,15 @@
     "failedFileWriteText": "Die Sicherungsdatei konnte nicht geschrieben werden. Versuchen Sie es erneut oder wählen Sie einen anderen Speicherort.",
     "failedFileReadText": "Die Datei konnte nicht gelesen werden. Versuchen Sie es erneut oder wählen Sie eine andere Datei.",
     "failedImportStoreText": "Die importierten Notizen konnten nicht gespeichert werden; nichts wurde geändert. Versuchen Sie es erneut.",
-    "overviewAboutOptionText": "Über"
+    "overviewAboutOptionText": "Über",
+    "howItWorksTitle": "So funktioniert's",
+    "howItWorksIntro": "So funktioniert Octimemo:",
+    "howItWorksWrite": "Schreiben Sie in das Feld unten und tippen Sie zum Speichern auf den Pfeil. Die Eingabetaste beginnt eine neue Zeile.",
+    "howItWorksWriteEnterSends": "Schreiben Sie in das Feld unten und drücken Sie zum Speichern die Eingabetaste oder tippen Sie auf den Pfeil.",
+    "howItWorksUndo": "„Rückgängig“ in der folgenden Meldung holt eine gelöschte Notiz zurück.",
+    "howItWorksLongPress": "Halten Sie eine Notiz gedrückt, um sie zu bearbeiten, zu kopieren oder zu löschen.",
+    "howItWorksOptions": "Optionen in der Leiste unten: Sicherung, Einstellungen und diese Anleitung.",
+    "howItWorksSearch": "Notizen durchsuchen.",
+    "howItWorksDate": "Nur die Notizen eines Tages anzeigen.",
+    "overviewClearFiltersButton": "Filter entfernen"
 }

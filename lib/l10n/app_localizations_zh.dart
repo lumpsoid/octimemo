@@ -282,4 +282,34 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get overviewAboutOptionText => '关于';
+
+  @override
+  String get howItWorksTitle => '使用说明';
+
+  @override
+  String get howItWorksIntro => 'Octimemo 的使用方法：';
+
+  @override
+  String get howItWorksWrite => '在底部的输入框中书写，然后点按箭头保存。Enter 键换行。';
+
+  @override
+  String get howItWorksWriteEnterSends => '在底部的输入框中书写，然后按 Enter 键或点按箭头保存。';
+
+  @override
+  String get howItWorksUndo => '随后出现的消息中的“撤销”可恢复已删除的笔记。';
+
+  @override
+  String get howItWorksLongPress => '长按笔记可编辑、复制或删除。';
+
+  @override
+  String get howItWorksOptions => '下方栏中的选项：备份、设置和本说明。';
+
+  @override
+  String get howItWorksSearch => '搜索笔记。';
+
+  @override
+  String get howItWorksDate => '只显示某一天的笔记。';
+
+  @override
+  String get overviewClearFiltersButton => '清除筛选';
 }

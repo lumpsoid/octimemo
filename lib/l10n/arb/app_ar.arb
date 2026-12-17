@@ -88,5 +88,15 @@
     "failedFileWriteText": "تعذّرت كتابة ملف النسخة الاحتياطية. حاول مرة أخرى أو اختر مكانًا آخر لحفظه.",
     "failedFileReadText": "تعذّرت قراءة هذا الملف. حاول مرة أخرى أو اختر ملفًا آخر.",
     "failedImportStoreText": "تعذّر تخزين الملاحظات المستوردة، لذلك لم يتغير شيء. حاول مرة أخرى.",
-    "overviewAboutOptionText": "حول التطبيق"
+    "overviewAboutOptionText": "حول التطبيق",
+    "howItWorksTitle": "طريقة الاستخدام",
+    "howItWorksIntro": "إليك طريقة عمل Octimemo:",
+    "howItWorksWrite": "اكتب في الحقل بالأسفل، ثم اضغط على السهم للحفظ. مفتاح الإدخال يبدأ سطرًا جديدًا.",
+    "howItWorksWriteEnterSends": "اكتب في الحقل بالأسفل، ثم اضغط مفتاح الإدخال أو السهم للحفظ.",
+    "howItWorksUndo": "زر التراجع في الرسالة التالية يعيد الملاحظة المحذوفة.",
+    "howItWorksLongPress": "اضغط مطولًا على ملاحظة لتحريرها أو نسخها أو حذفها.",
+    "howItWorksOptions": "الخيارات في الشريط بالأسفل: النسخ الاحتياطي والإعدادات وهذا الدليل.",
+    "howItWorksSearch": "ابحث في ملاحظاتك.",
+    "howItWorksDate": "اعرض ملاحظات يوم واحد فقط.",
+    "overviewClearFiltersButton": "مسح عوامل التصفية"
 }

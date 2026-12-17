@@ -300,4 +300,39 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get overviewAboutOptionText => 'О апликацији';
+
+  @override
+  String get howItWorksTitle => 'Како функционише';
+
+  @override
+  String get howItWorksIntro => 'Ево како Octimemo функционише:';
+
+  @override
+  String get howItWorksWrite =>
+      'Пишите у пољу на дну, па додирните стрелицу да сачувате. Enter почиње нови ред.';
+
+  @override
+  String get howItWorksWriteEnterSends =>
+      'Пишите у пољу на дну, па притисните Enter или додирните стрелицу да сачувате.';
+
+  @override
+  String get howItWorksUndo =>
+      'Опозови у поруци која следи враћа обрисану белешку.';
+
+  @override
+  String get howItWorksLongPress =>
+      'Дуго притисните белешку да бисте је уредили, копирали или обрисали.';
+
+  @override
+  String get howItWorksOptions =>
+      'Опције на траци испод: резервна копија, подешавања и ово упутство.';
+
+  @override
+  String get howItWorksSearch => 'Претражите белешке.';
+
+  @override
+  String get howItWorksDate => 'Прикажите само белешке једног дана.';
+
+  @override
+  String get overviewClearFiltersButton => 'Уклони филтере';
 }

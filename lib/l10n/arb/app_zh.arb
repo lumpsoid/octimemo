@@ -88,5 +88,15 @@
     "failedFileWriteText": "无法写入备份文件。请重试，或选择其他保存位置。",
     "failedFileReadText": "无法读取该文件。请重试，或选择其他文件。",
     "failedImportStoreText": "无法存储导入的笔记，因此没有任何更改。请重试。",
-    "overviewAboutOptionText": "关于"
+    "overviewAboutOptionText": "关于",
+    "howItWorksTitle": "使用说明",
+    "howItWorksIntro": "Octimemo 的使用方法：",
+    "howItWorksWrite": "在底部的输入框中书写，然后点按箭头保存。Enter 键换行。",
+    "howItWorksWriteEnterSends": "在底部的输入框中书写，然后按 Enter 键或点按箭头保存。",
+    "howItWorksUndo": "随后出现的消息中的“撤销”可恢复已删除的笔记。",
+    "howItWorksLongPress": "长按笔记可编辑、复制或删除。",
+    "howItWorksOptions": "下方栏中的选项：备份、设置和本说明。",
+    "howItWorksSearch": "搜索笔记。",
+    "howItWorksDate": "只显示某一天的笔记。",
+    "overviewClearFiltersButton": "清除筛选"
 }

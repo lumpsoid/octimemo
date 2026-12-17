@@ -302,4 +302,39 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get overviewAboutOptionText => 'À propos';
+
+  @override
+  String get howItWorksTitle => 'Mode d\'emploi';
+
+  @override
+  String get howItWorksIntro => 'Voici comment fonctionne Octimemo :';
+
+  @override
+  String get howItWorksWrite =>
+      'Écrivez dans le champ en bas, puis touchez la flèche pour enregistrer. Entrée commence une nouvelle ligne.';
+
+  @override
+  String get howItWorksWriteEnterSends =>
+      'Écrivez dans le champ en bas, puis appuyez sur Entrée ou touchez la flèche pour enregistrer.';
+
+  @override
+  String get howItWorksUndo =>
+      'Annuler, dans le message qui suit, rétablit une note supprimée.';
+
+  @override
+  String get howItWorksLongPress =>
+      'Appuyez longuement sur une note pour la modifier, la copier ou la supprimer.';
+
+  @override
+  String get howItWorksOptions =>
+      'Options dans la barre du bas : sauvegarde, paramètres et ce guide.';
+
+  @override
+  String get howItWorksSearch => 'Recherchez dans vos notes.';
+
+  @override
+  String get howItWorksDate => 'Affichez seulement les notes d\'un jour.';
+
+  @override
+  String get overviewClearFiltersButton => 'Effacer les filtres';
 }

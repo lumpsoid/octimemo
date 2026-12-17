@@ -286,4 +286,34 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get overviewAboutOptionText => 'このアプリについて';
+
+  @override
+  String get howItWorksTitle => '使い方';
+
+  @override
+  String get howItWorksIntro => 'Octimemo の使い方：';
+
+  @override
+  String get howItWorksWrite => '下の欄に入力し、矢印をタップして保存します。Enter キーで改行します。';
+
+  @override
+  String get howItWorksWriteEnterSends => '下の欄に入力し、Enter キーを押すか矢印をタップして保存します。';
+
+  @override
+  String get howItWorksUndo => '続いて表示されるメッセージの「元に戻す」で、削除したメモを戻せます。';
+
+  @override
+  String get howItWorksLongPress => 'メモを長押しすると、編集・コピー・削除ができます。';
+
+  @override
+  String get howItWorksOptions => '下のバーのオプション：バックアップ、設定、このガイド。';
+
+  @override
+  String get howItWorksSearch => 'メモを検索します。';
+
+  @override
+  String get howItWorksDate => '1 日分のメモだけを表示します。';
+
+  @override
+  String get overviewClearFiltersButton => 'フィルタを解除';
 }

@@ -300,4 +300,39 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get overviewAboutOptionText => 'О приложении';
+
+  @override
+  String get howItWorksTitle => 'Как это работает';
+
+  @override
+  String get howItWorksIntro => 'Вот как работает Octimemo:';
+
+  @override
+  String get howItWorksWrite =>
+      'Напишите текст в поле внизу и нажмите стрелку, чтобы сохранить. Enter начинает новую строку.';
+
+  @override
+  String get howItWorksWriteEnterSends =>
+      'Напишите текст в поле внизу и нажмите Enter или стрелку, чтобы сохранить.';
+
+  @override
+  String get howItWorksUndo =>
+      'Кнопка «Отменить» в появившемся сообщении вернёт удалённую заметку.';
+
+  @override
+  String get howItWorksLongPress =>
+      'Нажмите на заметку и удерживайте, чтобы изменить, скопировать или удалить её.';
+
+  @override
+  String get howItWorksOptions =>
+      'Меню на панели внизу: резервная копия, настройки и эта справка.';
+
+  @override
+  String get howItWorksSearch => 'Поиск по заметкам.';
+
+  @override
+  String get howItWorksDate => 'Показать заметки только за один день.';
+
+  @override
+  String get overviewClearFiltersButton => 'Сбросить фильтры';
 }

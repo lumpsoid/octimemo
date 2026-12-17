@@ -88,5 +88,15 @@
     "failedFileWriteText": "バックアップファイルを書き込めませんでした。もう一度試すか、別の保存先を選んでください。",
     "failedFileReadText": "ファイルを読み込めませんでした。もう一度試すか、別のファイルを選んでください。",
     "failedImportStoreText": "インポートしたメモを保存できなかったため、何も変更されていません。もう一度お試しください。",
-    "overviewAboutOptionText": "このアプリについて"
+    "overviewAboutOptionText": "このアプリについて",
+    "howItWorksTitle": "使い方",
+    "howItWorksIntro": "Octimemo の使い方：",
+    "howItWorksWrite": "下の欄に入力し、矢印をタップして保存します。Enter キーで改行します。",
+    "howItWorksWriteEnterSends": "下の欄に入力し、Enter キーを押すか矢印をタップして保存します。",
+    "howItWorksUndo": "続いて表示されるメッセージの「元に戻す」で、削除したメモを戻せます。",
+    "howItWorksLongPress": "メモを長押しすると、編集・コピー・削除ができます。",
+    "howItWorksOptions": "下のバーのオプション：バックアップ、設定、このガイド。",
+    "howItWorksSearch": "メモを検索します。",
+    "howItWorksDate": "1 日分のメモだけを表示します。",
+    "overviewClearFiltersButton": "フィルタを解除"
 }
