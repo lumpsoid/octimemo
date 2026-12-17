@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:octimemo/models/note.dart';
@@ -256,6 +257,53 @@ void main() {
       await tester.tap(find.text('Delete').last);
       await tester.pumpAndSettle();
       expect(store.stored, isEmpty);
+    });
+  });
+
+  group('screen reader actions on a card', () {
+    Future<void> perform(WidgetTester tester, String label) async {
+      final node = tester.getSemantics(find.byType(NoteCard));
+      final action = CustomSemanticsAction(label: label);
+      expect(
+        node.getSemanticsData().customSemanticsActionIds,
+        contains(CustomSemanticsAction.getIdentifier(action)),
+      );
+      node.owner!.performAction(
+        node.id,
+        SemanticsAction.customAction,
+        CustomSemanticsAction.getIdentifier(action),
+      );
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('offer edit, copy and delete, each working', (tester) async {
+      final store = FakeNotesStore([note]);
+      final clipboard = FakeClipboard();
+      useFakeDeps(notes: store, clipboard: clipboard);
+      final semantics = tester.ensureSemantics();
+      await tester.pumpApp(overviewScreen());
+      await tester.pumpAndSettle();
+
+      expect(
+        tester.getSemantics(find.byType(NoteCard)),
+        isSemantics(
+          customActions: [
+            const CustomSemanticsAction(label: 'Edit'),
+            const CustomSemanticsAction(label: 'Copy'),
+            const CustomSemanticsAction(label: 'Delete'),
+          ],
+        ),
+      );
+
+      await perform(tester, 'Copy');
+      expect(clipboard.copied, ['stored note']);
+
+      await perform(tester, 'Edit');
+      expect(find.textContaining('Editing note'), findsOneWidget);
+
+      await perform(tester, 'Delete');
+      expect(store.stored, isEmpty);
+      semantics.dispose();
     });
   });
 
