@@ -239,4 +239,14 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get settingsCompactListSubtitle => 'Weniger Abstand zwischen Notizen';
+
+  @override
+  String get discardEditQuestion =>
+      'Änderungen an der bearbeiteten Notiz verwerfen?';
+
+  @override
+  String get discardEditButton => 'Verwerfen';
+
+  @override
+  String get keepEditingButton => 'Weiter bearbeiten';
 }

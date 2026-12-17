@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:octimemo/common/selected_builder.dart';
 import 'package:octimemo/deps.dart';
 import 'package:octimemo/l10n/l10n.dart';
+import 'package:octimemo/models/note.dart';
 import 'package:octimemo/notes_overview/notes_overview.dart';
 import 'package:octimemo/notes_overview/widgets/action_row.dart';
 import 'package:octimemo/settings/settings.dart';
@@ -54,6 +55,9 @@ class _NotesOverviewScreenState extends State<NotesOverviewScreen> {
     switch (outcome) {
       case Done():
         return;
+      case UnsavedEdit(:final note):
+        unawaited(_askSwitchEdit(note));
+        return;
       case NoteDeleted():
         message = l10n.overviewNotificationDeleteText;
         action = SnackBarAction(
@@ -83,6 +87,28 @@ class _NotesOverviewScreenState extends State<NotesOverviewScreen> {
           ),
         ),
       );
+  }
+
+  /// Asks whether to drop the open edit's changes and edit [note] instead.
+  Future<void> _askSwitchEdit(Note note) async {
+    final l10n = context.l10n;
+    final discard = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        content: Text(l10n.discardEditQuestion),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: Text(l10n.keepEditingButton),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: Text(l10n.discardEditButton),
+          ),
+        ],
+      ),
+    );
+    if (discard ?? false) controller.switchEdit(note);
   }
 
   /// Closes the options sheet and opens the export or import page.

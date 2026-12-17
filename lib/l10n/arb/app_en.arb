@@ -121,5 +121,11 @@
     "settingsTextSizeLarge": "Large",
     "settingsTextSizeLargest": "Largest",
     "settingsCompactListTitle": "Compact list",
-    "settingsCompactListSubtitle": "Less space between notes"
+    "settingsCompactListSubtitle": "Less space between notes",
+    "discardEditQuestion": "Discard your changes to the note being edited?",
+    "@discardEditQuestion": {
+        "description": "Dialog shown when the user starts editing another note while the open edit has unsaved changes"
+    },
+    "discardEditButton": "Discard",
+    "keepEditingButton": "Keep editing"
 }

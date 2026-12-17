@@ -70,5 +70,8 @@
     "settingsTextSizeLarge": "Groot",
     "settingsTextSizeLargest": "Zeer groot",
     "settingsCompactListTitle": "Compacte lijst",
-    "settingsCompactListSubtitle": "Minder ruimte tussen notities"
+    "settingsCompactListSubtitle": "Minder ruimte tussen notities",
+    "discardEditQuestion": "Wijzigingen aan de notitie die je bewerkt negeren?",
+    "discardEditButton": "Negeren",
+    "keepEditingButton": "Verder bewerken"
 }

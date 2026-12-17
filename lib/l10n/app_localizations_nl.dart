@@ -237,4 +237,14 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get settingsCompactListSubtitle => 'Minder ruimte tussen notities';
+
+  @override
+  String get discardEditQuestion =>
+      'Wijzigingen aan de notitie die je bewerkt negeren?';
+
+  @override
+  String get discardEditButton => 'Negeren';
+
+  @override
+  String get keepEditingButton => 'Verder bewerken';
 }

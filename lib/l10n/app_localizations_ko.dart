@@ -227,4 +227,13 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get settingsCompactListSubtitle => '메모 사이 간격을 줄입니다';
+
+  @override
+  String get discardEditQuestion => '편집 중인 메모의 변경 사항을 삭제할까요?';
+
+  @override
+  String get discardEditButton => '버리기';
+
+  @override
+  String get keepEditingButton => '계속 편집';
 }

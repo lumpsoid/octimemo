@@ -549,6 +549,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Less space between notes'**
   String get settingsCompactListSubtitle;
+
+  /// Dialog shown when the user starts editing another note while the open edit has unsaved changes
+  ///
+  /// In en, this message translates to:
+  /// **'Discard your changes to the note being edited?'**
+  String get discardEditQuestion;
+
+  /// No description provided for @discardEditButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get discardEditButton;
+
+  /// No description provided for @keepEditingButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep editing'**
+  String get keepEditingButton;
 }
 
 class _AppLocalizationsDelegate

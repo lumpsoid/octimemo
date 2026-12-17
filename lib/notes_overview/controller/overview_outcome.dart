@@ -1,3 +1,5 @@
+import 'package:octimemo/models/note.dart';
+
 /// What an `OverviewController` action ended in, for the page to tell the
 /// user. The controller decides what happened; the page decides how it reads.
 sealed class OverviewOutcome {
@@ -7,6 +9,14 @@ sealed class OverviewOutcome {
 /// Nothing to tell the user.
 final class Done extends OverviewOutcome {
   const Done();
+}
+
+/// Editing [note] would drop unsaved changes to the note being edited:
+/// the user decides (`OverviewController.switchEdit`).
+final class UnsavedEdit extends OverviewOutcome {
+  const UnsavedEdit(this.note);
+
+  final Note note;
 }
 
 /// Send was pressed on an empty input field.

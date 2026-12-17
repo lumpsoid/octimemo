@@ -238,4 +238,13 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get settingsCompactListSubtitle => 'Мање простора између белешки';
+
+  @override
+  String get discardEditQuestion => 'Одбацити измене белешке која се уређује?';
+
+  @override
+  String get discardEditButton => 'Одбаци';
+
+  @override
+  String get keepEditingButton => 'Настави уређивање';
 }

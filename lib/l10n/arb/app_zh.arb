@@ -70,5 +70,8 @@
     "settingsTextSizeLarge": "大",
     "settingsTextSizeLargest": "特大",
     "settingsCompactListTitle": "紧凑列表",
-    "settingsCompactListSubtitle": "减小笔记间距"
+    "settingsCompactListSubtitle": "减小笔记间距",
+    "discardEditQuestion": "放弃对正在编辑的笔记所做的更改？",
+    "discardEditButton": "放弃",
+    "keepEditingButton": "继续编辑"
 }

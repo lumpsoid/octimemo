@@ -238,4 +238,14 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get settingsCompactListSubtitle => 'Menos espaço entre as notas';
+
+  @override
+  String get discardEditQuestion =>
+      'Descartar as alterações na nota em edição?';
+
+  @override
+  String get discardEditButton => 'Descartar';
+
+  @override
+  String get keepEditingButton => 'Continuar editando';
 }

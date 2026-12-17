@@ -114,7 +114,7 @@ class _NoteCardState extends State<NoteCard> {
             if (!_releasedPastThreshold) return false;
             final swipe = widget.settings.swipe;
             if (direction == swipe.edit) {
-              widget.controller.startEdit(note);
+              widget.report(widget.controller.startEdit(note));
               return false;
             }
             if (direction != swipe.delete) return false;

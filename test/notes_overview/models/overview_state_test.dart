@@ -96,8 +96,65 @@ void main() {
       expect(ready.editing(a).input, const Editing(noteId: 1, text: 'alpha'));
     });
 
-    test('withInputCleared goes back to an empty Composing', () {
-      expect(ready.editing(a).withInputCleared().input, const Composing());
+    test('withInputFinished goes back to an empty Composing', () {
+      expect(ready.editing(a).withInputFinished().input, const Composing());
+      expect(
+        ready.withInputText('x').withInputFinished().input,
+        const Composing(),
+      );
+    });
+
+    test('compose, edit, cancel: the draft comes back', () {
+      final editing = ready.withInputText('draft').editing(a);
+      expect(
+        editing.input,
+        const Editing(noteId: 1, text: 'alpha', draft: 'draft'),
+      );
+      expect(editing.withInputFinished().input, const Composing('draft'));
+    });
+
+    test('compose, edit, save: the draft comes back', () {
+      final state = ready.withInputText('draft').editing(a).withInputText('x');
+      final saved = (state.submission(now) as SaveNote).note;
+      expect(
+        state.withSaved(saved).withInputFinished().input,
+        const Composing('draft'),
+      );
+    });
+
+    test('deleting the edited note gives the draft back', () {
+      expect(
+        ready.withInputText('draft').editing(a).withRemoved(a).input,
+        const Composing('draft'),
+      );
+    });
+
+    test('editing the note already being edited keeps what was typed', () {
+      final state = ready.editing(a).withInputText('typed');
+      expect(state.editing(a), state);
+      expect(state.editRequest(a), isA<StartEdit>());
+    });
+
+    test('edit to edit: the draft carries over, the old edit goes', () {
+      expect(
+        ready.withInputText('draft').editing(a).editing(b).input,
+        const Editing(noteId: 2, text: 'beta', draft: 'draft'),
+      );
+    });
+
+    test('editRequest asks only when an edit of another note changed', () {
+      expect(ready.editRequest(a), isA<StartEdit>());
+      expect(ready.withInputText('draft').editRequest(a), isA<StartEdit>());
+      expect(ready.editing(a).editRequest(b), isA<StartEdit>());
+      expect(
+        ready.editing(a).withInputText('changed').editRequest(b),
+        isA<EditDiscardsChanges>(),
+      );
+    });
+
+    test('editRequest asks when the edited note is gone', () {
+      final state = ready.editing(a).withRemoved(a).editing(a);
+      expect(state.editRequest(b), isA<EditDiscardsChanges>());
     });
   });
 

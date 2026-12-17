@@ -1,6 +1,7 @@
 import 'package:equatable/equatable.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:octimemo/models/note.dart';
+import 'package:octimemo/notes_overview/models/edit_request.dart';
 import 'package:octimemo/notes_overview/models/input_mode.dart';
 import 'package:octimemo/notes_overview/models/note_filters.dart';
 import 'package:octimemo/notes_overview/models/notes_load.dart';
@@ -101,10 +102,27 @@ final class OverviewState extends Equatable {
   OverviewState withInputText(String text) =>
       _copy(input: input.withText(text));
 
-  OverviewState editing(Note note) =>
-      _copy(input: Editing(noteId: note.id, text: note.body));
+  /// What asking to edit [note] should do: an open edit of another note
+  /// whose text differs from what is stored would lose that text.
+  EditRequest editRequest(Note note) => switch (input) {
+        Editing(:final noteId, :final text)
+            when noteId != note.id && noteById(noteId)?.body != text =>
+          const EditDiscardsChanges(),
+        _ => const StartEdit(),
+      };
 
-  OverviewState withInputCleared() => _copy(input: const Composing());
+  /// [note] in the input for editing. The new note being written stays as
+  /// the edit's draft; an open edit of another note is dropped (see
+  /// [editRequest]); an open edit of [note] itself is kept as typed.
+  OverviewState editing(Note note) => switch (input) {
+        Editing(:final noteId) when noteId == note.id => this,
+        Editing(:final draft) || Composing(text: final draft) => _copy(
+            input: Editing(noteId: note.id, text: note.body, draft: draft),
+          ),
+      };
+
+  /// The note in the input saved or given up (see [InputMode.finished]).
+  OverviewState withInputFinished() => _copy(input: input.finished());
 
   /// What sending the input field's text should do at [now].
   Submission submission(DateTime now) {
@@ -154,7 +172,7 @@ final class OverviewState extends Equatable {
   OverviewState withRemoved(Note note) => _copy(
         notes: notes.removeWhere((other) => other.id == note.id),
         input: switch (input) {
-          Editing(:final noteId) when noteId == note.id => const Composing(),
+          Editing(:final noteId) when noteId == note.id => input.finished(),
           _ => input,
         },
         lastDeleted: () => note,
