@@ -567,6 +567,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Keep editing'**
   String get keepEditingButton;
+
+  /// Shown above the input while a note is being edited; date is the note's creation date in the user's date style
+  ///
+  /// In en, this message translates to:
+  /// **'Editing note · {date}'**
+  String overviewEditingLabel(String date);
 }
 
 class _AppLocalizationsDelegate

@@ -73,5 +73,6 @@
     "settingsCompactListSubtitle": "Meno spazio tra le note",
     "discardEditQuestion": "Scartare le modifiche alla nota in modifica?",
     "discardEditButton": "Scarta",
-    "keepEditingButton": "Continua a modificare"
+    "keepEditingButton": "Continua a modificare",
+    "overviewEditingLabel": "Modifica nota · {date}"
 }

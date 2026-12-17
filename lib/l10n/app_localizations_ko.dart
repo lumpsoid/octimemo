@@ -236,4 +236,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get keepEditingButton => '계속 편집';
+
+  @override
+  String overviewEditingLabel(String date) {
+    return '메모 편집 중 · $date';
+  }
 }

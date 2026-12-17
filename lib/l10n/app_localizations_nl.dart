@@ -247,4 +247,9 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get keepEditingButton => 'Verder bewerken';
+
+  @override
+  String overviewEditingLabel(String date) {
+    return 'Notitie bewerken · $date';
+  }
 }

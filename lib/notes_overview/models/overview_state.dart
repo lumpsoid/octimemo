@@ -42,6 +42,12 @@ final class OverviewState extends Equatable {
   /// Whether [notes] holds every stored note.
   bool get hasEveryNote => load is AllLoaded;
 
+  /// The note the input is editing, while it is loaded.
+  Note? get editedNote => switch (input) {
+        Editing(:final noteId) => noteById(noteId),
+        Composing() => null,
+      };
+
   Note? noteById(int id) {
     final i = _lowerBound(id);
     return i < notes.length && notes[i].id == id ? notes[i] : null;

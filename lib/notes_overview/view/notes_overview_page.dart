@@ -241,6 +241,7 @@ class _NotesOverviewScreenState extends State<NotesOverviewScreen> {
           child: GlobalInputField(
             controller: controller,
             settings: widget.settings.state,
+            now: _now,
             report: _report,
           ),
         ),

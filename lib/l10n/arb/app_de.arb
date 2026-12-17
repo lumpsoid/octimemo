@@ -73,5 +73,6 @@
     "settingsCompactListSubtitle": "Weniger Abstand zwischen Notizen",
     "discardEditQuestion": "Änderungen an der bearbeiteten Notiz verwerfen?",
     "discardEditButton": "Verwerfen",
-    "keepEditingButton": "Weiter bearbeiten"
+    "keepEditingButton": "Weiter bearbeiten",
+    "overviewEditingLabel": "Notiz bearbeiten · {date}"
 }

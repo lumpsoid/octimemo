@@ -237,4 +237,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get keepEditingButton => '編集を続ける';
+
+  @override
+  String overviewEditingLabel(String date) {
+    return 'メモを編集中 · $date';
+  }
 }

@@ -235,4 +235,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get keepEditingButton => '继续编辑';
+
+  @override
+  String overviewEditingLabel(String date) {
+    return '正在编辑笔记 · $date';
+  }
 }

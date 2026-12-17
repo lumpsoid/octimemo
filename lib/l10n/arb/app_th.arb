@@ -73,5 +73,6 @@
     "settingsCompactListSubtitle": "ลดระยะห่างระหว่างบันทึก",
     "discardEditQuestion": "ทิ้งการเปลี่ยนแปลงของโน้ตที่กำลังแก้ไขหรือไม่",
     "discardEditButton": "ทิ้ง",
-    "keepEditingButton": "แก้ไขต่อ"
+    "keepEditingButton": "แก้ไขต่อ",
+    "overviewEditingLabel": "กำลังแก้ไขโน้ต · {date}"
 }

@@ -243,4 +243,9 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get keepEditingButton => 'แก้ไขต่อ';
+
+  @override
+  String overviewEditingLabel(String date) {
+    return 'กำลังแก้ไขโน้ต · $date';
+  }
 }

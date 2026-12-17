@@ -247,4 +247,9 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get keepEditingButton => 'Настави уређивање';
+
+  @override
+  String overviewEditingLabel(String date) {
+    return 'Уређивање белешке · $date';
+  }
 }

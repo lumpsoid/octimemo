@@ -127,5 +127,14 @@
         "description": "Dialog shown when the user starts editing another note while the open edit has unsaved changes"
     },
     "discardEditButton": "Discard",
-    "keepEditingButton": "Keep editing"
+    "keepEditingButton": "Keep editing",
+    "overviewEditingLabel": "Editing note · {date}",
+    "@overviewEditingLabel": {
+        "description": "Shown above the input while a note is being edited; date is the note's creation date in the user's date style",
+        "placeholders": {
+            "date": {
+                "type": "String"
+            }
+        }
+    }
 }

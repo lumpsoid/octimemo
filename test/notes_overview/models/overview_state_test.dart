@@ -92,6 +92,11 @@ void main() {
       );
     });
 
+    test('editedNote is the note being edited', () {
+      expect(ready.editedNote, isNull);
+      expect(ready.editing(a).editedNote, a);
+    });
+
     test('editing fills the input with the note', () {
       expect(ready.editing(a).input, const Editing(noteId: 1, text: 'alpha'));
     });
