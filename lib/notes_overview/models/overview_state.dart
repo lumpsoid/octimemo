@@ -1,6 +1,7 @@
 import 'package:equatable/equatable.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:octimemo/models/note.dart';
+import 'package:octimemo/notes_overview/models/date_pick.dart';
 import 'package:octimemo/notes_overview/models/edit_request.dart';
 import 'package:octimemo/notes_overview/models/input_mode.dart';
 import 'package:octimemo/notes_overview/models/note_filters.dart';
@@ -206,6 +207,10 @@ final class OverviewState extends Equatable {
       _copy(filters: filters.withDate(date));
 
   OverviewState withoutDate() => _copy(filters: filters.withoutDate());
+
+  /// What the date filter's picker offers at [now].
+  DatePick datePick(DateTime now) =>
+      DatePick(notes, now: now, active: filters.date?.date);
 
   OverviewState withSearchOpen() => _copy(searchOpen: true);
 

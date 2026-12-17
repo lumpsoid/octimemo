@@ -7,10 +7,14 @@ class ActionRowOrFilter extends StatefulWidget {
   const ActionRowOrFilter({
     required this.controller,
     required this.onOpenMenu,
+    required this.now,
     super.key,
   });
 
   final OverviewController controller;
+
+  /// The clock, for the date picker.
+  final DateTime Function() now;
   final VoidCallback onOpenMenu;
 
   @override
@@ -125,7 +129,10 @@ class _ActionRowOrFilterState extends State<ActionRowOrFilter>
                       // Right side: Date picker with nice animation
                       Row(
                         children: [
-                          DatePickerButton(controller: controller),
+                          DatePickerButton(
+                            controller: controller,
+                            now: widget.now,
+                          ),
                           const SizedBox(width: 8),
                           _SearchToggleButton(
                             onTap: controller.openSearch,
