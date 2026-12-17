@@ -244,4 +244,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get overviewCancelEditTooltip => '편집 취소';
+
+  @override
+  String get overviewDateFilterClear => '날짜 필터 해제';
 }

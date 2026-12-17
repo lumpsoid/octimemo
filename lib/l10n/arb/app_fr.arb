@@ -75,5 +75,6 @@
     "keepEditingButton": "Continuer",
     "overviewEditingLabel": "Modification de la note · {date}",
     "overviewSendTooltip": "Enregistrer la note",
-    "overviewCancelEditTooltip": "Annuler la modification"
+    "overviewCancelEditTooltip": "Annuler la modification",
+    "overviewDateFilterClear": "Retirer le filtre de date"
 }

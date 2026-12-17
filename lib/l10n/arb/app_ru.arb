@@ -75,5 +75,6 @@
     "keepEditingButton": "Продолжить",
     "overviewEditingLabel": "Редактирование заметки · {date}",
     "overviewSendTooltip": "Сохранить заметку",
-    "overviewCancelEditTooltip": "Отменить редактирование"
+    "overviewCancelEditTooltip": "Отменить редактирование",
+    "overviewDateFilterClear": "Сбросить фильтр по дате"
 }

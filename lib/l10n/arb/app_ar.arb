@@ -75,5 +75,6 @@
     "keepEditingButton": "متابعة التحرير",
     "overviewEditingLabel": "تحرير ملاحظة · {date}",
     "overviewSendTooltip": "حفظ الملاحظة",
-    "overviewCancelEditTooltip": "إلغاء التحرير"
+    "overviewCancelEditTooltip": "إلغاء التحرير",
+    "overviewDateFilterClear": "إزالة تصفية التاريخ"
 }

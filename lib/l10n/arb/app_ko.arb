@@ -75,5 +75,6 @@
     "keepEditingButton": "계속 편집",
     "overviewEditingLabel": "메모 편집 중 · {date}",
     "overviewSendTooltip": "메모 저장",
-    "overviewCancelEditTooltip": "편집 취소"
+    "overviewCancelEditTooltip": "편집 취소",
+    "overviewDateFilterClear": "날짜 필터 해제"
 }

@@ -255,4 +255,7 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get overviewCancelEditTooltip => 'Откажи уређивање';
+
+  @override
+  String get overviewDateFilterClear => 'Уклони филтер по датуму';
 }

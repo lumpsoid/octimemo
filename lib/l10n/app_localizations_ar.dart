@@ -252,4 +252,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get overviewCancelEditTooltip => 'إلغاء التحرير';
+
+  @override
+  String get overviewDateFilterClear => 'إزالة تصفية التاريخ';
 }

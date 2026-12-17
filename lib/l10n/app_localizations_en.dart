@@ -252,4 +252,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get overviewCancelEditTooltip => 'Cancel editing';
+
+  @override
+  String get overviewDateFilterClear => 'Clear date filter';
 }

@@ -255,4 +255,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get overviewCancelEditTooltip => 'Bewerken annuleren';
+
+  @override
+  String get overviewDateFilterClear => 'Datumfilter wissen';
 }

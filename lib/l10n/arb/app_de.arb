@@ -75,5 +75,6 @@
     "keepEditingButton": "Weiter bearbeiten",
     "overviewEditingLabel": "Notiz bearbeiten · {date}",
     "overviewSendTooltip": "Notiz speichern",
-    "overviewCancelEditTooltip": "Bearbeitung abbrechen"
+    "overviewCancelEditTooltip": "Bearbeitung abbrechen",
+    "overviewDateFilterClear": "Datumsfilter entfernen"
 }

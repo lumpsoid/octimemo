@@ -579,6 +579,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Cancel editing'**
   String get overviewCancelEditTooltip;
+
+  /// Tooltip of the date filter chip and of the date button while a date filter is active: tapping removes the filter
+  ///
+  /// In en, this message translates to:
+  /// **'Clear date filter'**
+  String get overviewDateFilterClear;
 }
 
 class _AppLocalizationsDelegate

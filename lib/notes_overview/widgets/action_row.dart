@@ -125,11 +125,7 @@ class _ActionRowOrFilterState extends State<ActionRowOrFilter>
                       // Right side: Date picker with nice animation
                       Row(
                         children: [
-                          _ActionButton(
-                            icon: Icons.date_range,
-                            label: l10n.overviewDatePickerLabel,
-                            child: DatePickerButton(controller: controller),
-                          ),
+                          DatePickerButton(controller: controller),
                           const SizedBox(width: 8),
                           _SearchToggleButton(
                             onTap: controller.openSearch,
@@ -226,29 +222,22 @@ class _ActionButton extends StatelessWidget {
   const _ActionButton({
     required this.icon,
     required this.label,
-    this.onTap,
-    this.child,
+    required this.onTap,
   });
   final IconData icon;
   final String label;
-  final Widget? child;
-  final VoidCallback? onTap;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-
-    return Tooltip(
-      message: label,
-      child: child ??
-          IconButton(
-            icon: Icon(icon),
-            onPressed: onTap,
-            style: IconButton.styleFrom(
-              backgroundColor: ColorScheme.of(context).surfaceContainerLow,
-              foregroundColor: theme.colorScheme.onSurface,
-            ),
-          ),
+    return IconButton(
+      icon: Icon(icon),
+      onPressed: onTap,
+      tooltip: label,
+      style: IconButton.styleFrom(
+        backgroundColor: ColorScheme.of(context).surfaceContainerLow,
+        foregroundColor: ColorScheme.of(context).onSurface,
+      ),
     );
   }
 }

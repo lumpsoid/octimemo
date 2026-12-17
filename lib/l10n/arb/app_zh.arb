@@ -75,5 +75,6 @@
     "keepEditingButton": "继续编辑",
     "overviewEditingLabel": "正在编辑笔记 · {date}",
     "overviewSendTooltip": "保存笔记",
-    "overviewCancelEditTooltip": "取消编辑"
+    "overviewCancelEditTooltip": "取消编辑",
+    "overviewDateFilterClear": "清除日期筛选"
 }
