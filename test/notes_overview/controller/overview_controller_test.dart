@@ -279,6 +279,11 @@ void main() {
     expect(state().visibleNotes, [a]);
 
     controller.back();
+    expect(state().searchOpen, isFalse);
+    expect(state().filters.date, isNotNull);
+    expect(state().canPop, isFalse);
+
+    controller.back();
     expect(state().canPop, isTrue);
     expect(state().visibleNotes, [a, b]);
   });

@@ -299,9 +299,26 @@ void main() {
       expect(state.filters, const NoteFilters().withDate(now));
     });
 
-    test('back closes search and clears every filter', () {
+    test('back closes search first, keeping the date filter', () {
       final state = ready.withSearchOpen().withQuery('x').withDate(now).back();
       expect(state.searchOpen, isFalse);
+      expect(state.filters, NoteFilters(date: DateFilter(now)));
+      expect(state.canPop, isFalse);
+
+      final cleared = state.back();
+      expect(cleared.filters.isEmpty, isTrue);
+      expect(cleared.canPop, isTrue);
+    });
+
+    test('back with only search open closes it; then it may pop', () {
+      final state = ready.withSearchOpen().withQuery('x').back();
+      expect(state.searchOpen, isFalse);
+      expect(state.filters.isEmpty, isTrue);
+      expect(state.canPop, isTrue);
+    });
+
+    test('back with only a date filter clears it; then it may pop', () {
+      final state = ready.withDate(now).back();
       expect(state.filters.isEmpty, isTrue);
       expect(state.canPop, isTrue);
     });
